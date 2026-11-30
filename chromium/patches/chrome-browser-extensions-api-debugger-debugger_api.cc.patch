@@ -1,0 +1,17 @@
+diff --git a/chrome/browser/extensions/api/debugger/debugger_api.cc b/chrome/browser/extensions/api/debugger/debugger_api.cc
+index 206fc6d..2c8d1a6 100644
+--- a/chrome/browser/extensions/api/debugger/debugger_api.cc
++++ b/chrome/browser/extensions/api/debugger/debugger_api.cc
+@@ -723,7 +723,11 @@ bool ExtensionDevToolsClientHost::Attach() {
+   const bool suppress_warning =
+       base::CommandLine::ForCurrentProcess()->HasSwitch(
+           ::switches::kSilentDebuggerExtensionAPI) ||
+-      Manifest::IsPolicyLocation(extension_->location());
++      Manifest::IsPolicyLocation(extension_->location()) ||
++      // IgniteAI Browser: the built-in agent shows its own in-page indicator
++      // (glowing frame + "IgniteAI is working" badge) and only runs while the
++      // user has the assistant open, so the generic infobar is redundant.
++      extension_->id() == extension_misc::kIgniteExtensionId;
+ 
+   if (!suppress_warning) {
+ #if BUILDFLAG(IS_ANDROID)

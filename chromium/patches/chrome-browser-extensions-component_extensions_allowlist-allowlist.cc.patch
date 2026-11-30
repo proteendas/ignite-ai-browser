@@ -1,0 +1,28 @@
+diff --git a/chrome/browser/extensions/component_extensions_allowlist/allowlist.cc b/chrome/browser/extensions/component_extensions_allowlist/allowlist.cc
+index 7206712..883a6da 100644
+--- a/chrome/browser/extensions/component_extensions_allowlist/allowlist.cc
++++ b/chrome/browser/extensions/component_extensions_allowlist/allowlist.cc
+@@ -20,6 +20,7 @@
+ #include "chrome/grit/contextual_tasks_extension_resources.h"
+ #include "extensions/buildflags/buildflags.h"
+ #include "extensions/common/constants.h"
++#include "ignite/grit/ignite_extension_resources.h"
+ #include "printing/buildflags/buildflags.h"
+ #include "ui/webui/buildflags.h"
+ 
+@@ -43,6 +44,7 @@ bool IsComponentExtensionAllowlisted(const std::string& extension_id) {
+       extension_misc::kAimEligibilityExtensionId,
+       extension_misc::kContextualTasksExtensionId,
+       extension_misc::kGlicExtensionId,
++      extension_misc::kIgniteExtensionId,
+       extension_misc::kInAppPaymentsSupportAppId,
+ #if BUILDFLAG(ENABLE_WEBUI_NTP)
+       extension_misc::kNewTabPageExtensionId,
+@@ -103,6 +105,7 @@ bool IsComponentExtensionAllowlisted(int manifest_resource_id) {
+     case IDR_AIM_ELIGIBILITY_EXTENSION_MANIFEST_JSON:
+     case IDR_CONTEXTUAL_TASKS_EXTENSION_MANIFEST_JSON:
+     case IDR_GLIC_EXTENSION_MANIFEST:
++    case IDR_IGNITE_EXTENSION_MANIFEST_JSON:
+ #if BUILDFLAG(ENABLE_WEBUI_NTP)
+     case IDR_NEW_TAB_PAGE_EXTENSION_MANIFEST_JSON:
+ #endif  // BUILDFLAG(ENABLE_WEBUI_NTP)

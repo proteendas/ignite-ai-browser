@@ -1,0 +1,19 @@
+diff --git a/chrome/chrome_paks.gni b/chrome/chrome_paks.gni
+index 631fbe8..199b016 100644
+--- a/chrome/chrome_paks.gni
++++ b/chrome/chrome_paks.gni
+@@ -549,12 +549,14 @@ template("chrome_extra_paks") {
+         "$root_gen_dir/extensions/extensions_renderer_generated_resources.pak",
+         "$root_gen_dir/extensions/extensions_renderer_resources.pak",
+         "$root_gen_dir/extensions/extensions_resources.pak",
++        "$root_gen_dir/ignite/ignite_extension_resources.pak",
+       ]
+       deps += [
+         "//chrome/browser/resources/contextual_tasks/extension:resources",
+         "//chrome/browser/resources/extensions:resources",
+         "//chrome/browser/resources/omnibox_internals/aim_eligibility_extension:resources",
+         "//extensions:extensions_resources",
++        "//ignite/extension:resources",
+       ]
+       if (enable_webui_ntp) {
+         sources +=

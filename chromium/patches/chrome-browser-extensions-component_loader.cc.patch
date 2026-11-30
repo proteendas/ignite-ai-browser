@@ -1,0 +1,25 @@
+diff --git a/chrome/browser/extensions/component_loader.cc b/chrome/browser/extensions/component_loader.cc
+index e88059b..55427d4 100644
+--- a/chrome/browser/extensions/component_loader.cc
++++ b/chrome/browser/extensions/component_loader.cc
+@@ -64,6 +64,7 @@
+ #include "extensions/common/extension_l10n_util.h"
+ #include "extensions/common/file_util.h"
+ #include "extensions/common/manifest_constants.h"
++#include "ignite/grit/ignite_extension_resources.h"
+ #include "pdf/buildflags.h"
+ #include "printing/buildflags/buildflags.h"
+ #include "ui/accessibility/accessibility_features.h"
+@@ -821,6 +822,12 @@ void ComponentLoader::AddDefaultComponentExtensionsWithBackgroundPages(
+   AddGlicExtension();
+   AddContextualTasksExtension();
+ 
++  // IgniteAI Browser: the built-in IgniteAI extension (new-tab chat, assistant
++  // side panel, in-browser agent, IgniteAI Studio account sync). Packed into
++  // resources.pak from //ignite/extension.
++  Add(IDR_IGNITE_EXTENSION_MANIFEST_JSON,
++      base::FilePath(FILE_PATH_LITERAL("ignite_extension")));
++
+ // http://crbug.com/41070702
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && !BUILDFLAG(IS_CHROMEOS)
+   AddNetworkSpeechSynthesisExtension();

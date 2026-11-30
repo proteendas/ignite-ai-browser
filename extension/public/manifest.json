@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "IgniteAI",
+  "short_name": "IgniteAI",
+  "version": "0.1.0",
+  "description": "Chat on every new tab, an assistant that can act on pages, and sync with your IgniteAI Studio account.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv2jbctCv0QAgKWGv9E6PIwjw9yAaXLuOmWgGLP5J+zYR7zpIzmxZ+OKDjZkeczIhp/L4kRM2f6HMZACS+8mvsXpcj1Ha8gUWpbVJwUqOktn8LM9njJZ+2ltsZ4kh650KZS2AQKInTywHMgGGUgbJc6YRpvOjoeL3W+MG7+M7odTuyHGs6SBDw4hg5Y7Sml71LexK5JHHT7vSnPRnnfP0CpsO37XKIGmzBQw0vb/+CM7E5Dae+HPxWcCJJ/FYpL04yAjydUvNq0IuKrcu3/+A9imZ4/7UbMN0BozJ5GhjGyzq+txoT5/vtOkBrB8KkGA+uSZS/svwUFi6FuE11vxzEwIDAQAB",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "IgniteAI Assistant",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+  "omnibox": {
+    "keyword": "ai"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "sidePanel",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "debugger",
+    "contextMenus",
+    "alarms",
+    "cookies",
+    "favicon",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Space",
+        "mac": "MacCtrl+Shift+Space"
+      },
+      "description": "Open the IgniteAI assistant"
+    },
+    "new-chat": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Start a new IgniteAI chat"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
+  }
+}

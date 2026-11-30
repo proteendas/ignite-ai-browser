@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/extensions/BUILD.gn b/chrome/browser/extensions/BUILD.gn
+index 6f01913..3371cad 100644
+--- a/chrome/browser/extensions/BUILD.gn
++++ b/chrome/browser/extensions/BUILD.gn
+@@ -546,6 +546,7 @@ source_set("extensions") {
+     "//chrome/browser/resources/contextual_tasks/extension:resources",
+     "//chrome/browser/resources/omnibox_internals/aim_eligibility_extension:resources",
+     "//chrome/browser/safe_browsing",
++    "//ignite/extension:resources",
+     "//chrome/browser/safe_browsing:metrics_collector",
+     "//chrome/browser/search",
+     "//chrome/browser/sessions",

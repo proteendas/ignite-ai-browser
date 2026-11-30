@@ -1,0 +1,17 @@
+diff --git a/tools/gritsettings/resource_ids.spec b/tools/gritsettings/resource_ids.spec
+index 0ec9775..076d6c0 100644
+--- a/tools/gritsettings/resource_ids.spec
++++ b/tools/gritsettings/resource_ids.spec
+@@ -1815,6 +1815,12 @@
+     "includes": [12000],
+   },
+ 
++  # IgniteAI Browser: the built-in IgniteAI component extension.
++  "ignite/extension/resources.grd": {
++    "META": {"sizes": {"includes": [500]}},
++    "includes": [12800],
++  },
++
+   # END "everything else" section.
+   # Everything but chrome/, components/, content/, and ios/
+ 

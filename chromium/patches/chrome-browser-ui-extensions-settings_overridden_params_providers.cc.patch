@@ -1,0 +1,23 @@
+diff --git a/chrome/browser/ui/extensions/settings_overridden_params_providers.cc b/chrome/browser/ui/extensions/settings_overridden_params_providers.cc
+index 1dc8de7..f1b5826 100644
+--- a/chrome/browser/ui/extensions/settings_overridden_params_providers.cc
++++ b/chrome/browser/ui/extensions/settings_overridden_params_providers.cc
+@@ -31,6 +31,7 @@
+ #include "chrome/browser/ui/extensions/settings_api_bubble_helpers.h"
+ #include "chrome/browser/ui/hats/survey_config.h"
+ #include "chrome/common/chrome_features.h"
++#include "chrome/common/extensions/extension_constants.h"
+ #include "chrome/common/extensions/manifest_handlers/settings_overrides_handler.h"
+ #include "chrome/common/url_constants.h"
+ #include "chrome/common/webui_url_constants.h"
+@@ -418,7 +419,9 @@ std::optional<ExtensionSettingsOverriddenDialog::Params> GetNtpOverriddenParams(
+   const GURL& ntp_url = chrome::ChromeUINewTabURLAsGURL();
+   const extensions::Extension* extension =
+       ExtensionUrlOverrides::GetExtensionControllingURL(ntp_url, profile);
+-  if (!extension) {
++  // IgniteAI Browser: the IgniteAI new-tab page is the browser's own NTP, not a
++  // third-party override, so never offer to "change it back".
++  if (!extension || extension->id() == extension_misc::kIgniteExtensionId) {
+     return std::nullopt;
+   }
+ 

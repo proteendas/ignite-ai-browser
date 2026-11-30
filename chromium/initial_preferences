@@ -1,0 +1,25 @@
+{
+  "distribution": {
+    "skip_first_run_ui": true,
+    "show_welcome_page": false,
+    "import_bookmarks": false,
+    "import_history": false,
+    "import_search_engine": false,
+    "make_chrome_default_for_user": false,
+    "suppress_first_run_default_browser_prompt": true
+  },
+  "homepage_is_newtabpage": true,
+  "browser": {
+    "show_home_button": true,
+    "theme": {
+      "color_scheme2": 2,
+      "is_grayscale2": true
+    }
+  },
+  "side_panel": {
+    "is_right_aligned": true
+  },
+  "extensions": {
+    "pinned_extensions": ["jlemfefmeapccchdbenfapijomhlbolj"]
+  }
+}

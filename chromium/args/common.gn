@@ -1,0 +1,20 @@
+# Release build of IgniteAI Browser. scripts/build.py concatenates this with
+# the platform file and writes out/<dir>/args.gn.
+is_official_build = true
+is_debug = false
+is_component_build = false
+chrome_pgo_phase = 0
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+treat_warnings_as_errors = false
+
+# Media: H.264/AAC playback like other shipping Chromium browsers. Check your
+# codec licensing obligations before distributing.
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+
+# No Google API keys: sync/sign-in to Google is off; IgniteAI account sync
+# replaces it.
+use_official_google_api_keys = false
+enable_hangout_services_extension = false

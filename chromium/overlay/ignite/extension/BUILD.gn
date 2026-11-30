@@ -1,0 +1,21 @@
+# Copyright 2026 IgniteAI. All rights reserved.
+#
+# Packs the prebuilt IgniteAI extension into ignite_extension_resources.pak,
+# which //chrome/chrome_paks.gni merges into resources.pak. ComponentLoader
+# then loads it as a component extension rooted at "ignite_extension".
+#
+# dist/ and resources.grd are not checked in here: scripts/apply.py builds the
+# extension (ignite-ai-browser/extension) and generates both before `gn gen`.
+
+import("//tools/grit/grit_rule.gni")
+
+grit("resources") {
+  source = "resources.grd"
+  outputs = [
+    "grit/ignite_extension_resources.h",
+    "grit/ignite_extension_resources_map.cc",
+    "grit/ignite_extension_resources_map.h",
+    "ignite_extension_resources.pak",
+  ]
+  output_dir = "$root_gen_dir/ignite"
+}

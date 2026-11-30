@@ -1,0 +1,16 @@
+diff --git a/chrome/common/extensions/extension_constants.h b/chrome/common/extensions/extension_constants.h
+index 2520cf5..f63748d 100644
+--- a/chrome/common/extensions/extension_constants.h
++++ b/chrome/common/extensions/extension_constants.h
+@@ -54,6 +54,11 @@ inline constexpr char kPerfettoUIExtensionId[] =
+ inline constexpr char kKeyboardExtensionId[] =
+     "mppnpdlheglhdfmldimlhpnegondlapf";
+ 
++// The extension id of the IgniteAI component extension (IgniteAI Browser):
++// new-tab chat, assistant side panel, in-browser agent and IgniteAI Studio
++// account sync. Sources live in //ignite/extension.
++inline constexpr char kIgniteExtensionId[] = "jlemfefmeapccchdbenfapijomhlbolj";
++
+ // The extension id of the Gemini transition extension.
+ inline constexpr char kGlicExtensionId[] = "admccjkmockfdflocgggjfgdacdodkdf";
+ 

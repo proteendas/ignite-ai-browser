@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/extensions/chrome_component_extension_resource_manager.cc b/chrome/browser/extensions/chrome_component_extension_resource_manager.cc
+index 2f5f748..064c586 100644
+--- a/chrome/browser/extensions/chrome_component_extension_resource_manager.cc
++++ b/chrome/browser/extensions/chrome_component_extension_resource_manager.cc
+@@ -30,6 +30,7 @@
+ #include "extensions/buildflags/buildflags.h"
+ #include "extensions/common/extension_features.h"
+ #include "extensions/common/extension_id.h"
++#include "ignite/grit/ignite_extension_resources_map.h"
+ #include "pdf/buildflags.h"
+ #include "ui/base/resource/resource_bundle.h"
+ #include "ui/webui/buildflags.h"
+@@ -125,6 +126,8 @@ ChromeComponentExtensionResourceManager::Data::Data() {
+ 
+   AddComponentResourceEntries(kComponentExtensionResources);
+   AddComponentResourceEntries(kExtraComponentExtensionResources);
++  // IgniteAI Browser: resources of the built-in IgniteAI extension.
++  AddComponentResourceEntries(kIgniteExtensionResources);
+   if (base::FeatureList::IsEnabled(
+           omnibox::kAimEligibilityComponentExtension)) {
+     AddComponentResourceEntries(kAimEligibilityExtensionResources);

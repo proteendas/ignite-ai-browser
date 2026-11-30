@@ -1,0 +1,30 @@
+diff --git a/chrome/browser/mac/initial_prefs.mm b/chrome/browser/mac/initial_prefs.mm
+index 77e599a..9953e57 100644
+--- a/chrome/browser/mac/initial_prefs.mm
++++ b/chrome/browser/mac/initial_prefs.mm
+@@ -4,6 +4,7 @@
+ 
+ #include "chrome/browser/mac/initial_prefs.h"
+ 
++#include "base/apple/bundle_locations.h"
+ #include "base/apple/foundation_util.h"
+ #include "base/files/file_util.h"
+ #include "build/branding_buildflags.h"
+@@ -38,6 +39,17 @@ const char kLegacyInitialPreferencesFileName[] = "Chromium Master Preferences";
+ namespace initial_prefs {
+ 
+ base::FilePath InitialPrefsPath() {
++  // IgniteAI Browser: first-run defaults ship inside the app bundle
++  // (Contents/Resources/initial_preferences), so a drag-to-Applications
++  // install picks them up without writing to ~/Library.
++  base::FilePath bundled = base::apple::OuterBundlePath()
++                               .Append("Contents")
++                               .Append("Resources")
++                               .Append("initial_preferences");
++  if (base::PathExists(bundled)) {
++    return bundled;
++  }
++
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+   // Don't load initial preferences for the canary.
+   version_info::Channel channel = chrome::GetChannel();
