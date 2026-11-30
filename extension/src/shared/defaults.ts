@@ -5,7 +5,7 @@ import type { AccountState, Settings, SyncState } from './types';
  * VITE_STUDIO_URL (see extension/.env.example) and by users in Settings.
  */
 export const DEFAULT_STUDIO_URL = (
-  import.meta.env.VITE_STUDIO_URL || 'http://ec2-3-27-197-137.ap-southeast-2.compute.amazonaws.com'
+  import.meta.env.VITE_STUDIO_URL || 'https://ignite-ai-studio.vercel.app'
 ).replace(/\/+$/, '');
 
 export const DEFAULT_SETTINGS: Settings = {
