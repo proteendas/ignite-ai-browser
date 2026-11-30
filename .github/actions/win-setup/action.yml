@@ -1,0 +1,27 @@
+name: Windows build setup
+description: Prepares a Windows runner for building Chromium and records the job start time.
+runs:
+  using: composite
+  steps:
+    - name: Record job start
+      shell: pwsh
+      run: |
+        "JOB_START=$((Get-Date).ToUniversalTime().ToString('o'))" >> $env:GITHUB_ENV
+    - name: Git settings for Chromium
+      shell: pwsh
+      run: |
+        git config --global core.longpaths true
+        git config --global core.autocrlf false
+        git config --global core.filemode false
+        git config --global core.preloadindex true
+        git config --global core.fscache true
+    - name: Disk space
+      shell: pwsh
+      run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='Free (GB)';e={[math]::Round($_.Free/1GB,1)}}, @{n='Used (GB)';e={[math]::Round($_.Used/1GB,1)}}
+    - name: Check Windows SDK debugging tools
+      shell: pwsh
+      run: |
+        $dbg = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\Debuggers\x64\dbghelp.dll'
+        if (Test-Path $dbg) { Write-Host "Debugging Tools for Windows: $dbg" }
+        else { Write-Host "::warning::Debugging Tools for Windows not found at $dbg — Chromium's toolchain step needs them." }
+        Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\Include') -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name

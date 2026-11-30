@@ -1,0 +1,283 @@
+# Builds IgniteAI Browser for Windows x64 on GitHub-hosted runners.
+#
+# Chromium takes far longer than the 6-hour job limit on a hosted runner, so
+# the build runs as a chain of stages: each compiles for ~5 hours, saves its
+# progress as an artifact, and the next stage resumes from it. Once compiled,
+# the stage that finishes packages dist/IgniteAI-Browser-<ver>-win-x64.zip.
+#
+# Free and unlimited for public repositories; on private repositories every
+# stage uses Actions minutes (Windows minutes count double).
+
+name: Build Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the zip as a GitHub Release
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-windows
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  IGNITE_CHROMIUM_ROOT: C:\ch
+  DEPOT_TOOLS_WIN_TOOLCHAIN: "0"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  stage-1:
+    name: Stage 1 · sync, patch, compile
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Fetch Chromium (pinned tag, no history)
+        run: python scripts/sync.py
+      - name: Apply IgniteAI (overlay, extension, patches, branding)
+        run: python scripts/apply.py
+      - name: Configure (gn gen)
+        run: python scripts/build.py --no-build
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-2:
+    name: Stage 2 · resume compile
+    needs: stage-1
+    if: needs.stage-1.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-3:
+    name: Stage 3 · resume compile
+    needs: stage-2
+    if: needs.stage-2.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-4:
+    name: Stage 4 · resume compile
+    needs: stage-3
+    if: needs.stage-3.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-5:
+    name: Stage 5 · resume compile
+    needs: stage-4
+    if: needs.stage-4.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-6:
+    name: Stage 6 · resume compile
+    needs: stage-5
+    if: needs.stage-5.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-7:
+    name: Stage 7 · resume compile
+    needs: stage-6
+    if: needs.stage-6.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-8:
+    name: Stage 8 · resume compile
+    needs: stage-7
+    if: needs.stage-7.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-9:
+    name: Stage 9 · resume compile
+    needs: stage-8
+    if: needs.stage-8.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-10:
+    name: Stage 10 · resume compile
+    needs: stage-9
+    if: needs.stage-9.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: chromium-build-state
+          path: C:\state
+      - name: Restore build state
+        run: |
+          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force C:\state
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  release:
+    name: Publish
+    needs: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9, stage-10]
+    if: ${{ always() && inputs.publish && contains(join(needs.*.outputs.done, ','), 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: IgniteAI-Browser-windows-x64
+          path: dist
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(cat CHROMIUM_VERSION)"
+          TAG="windows-${VERSION}-run${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" dist/*.zip \
+            --title "IgniteAI Browser for Windows (Chromium ${VERSION})" \
+            --notes "Portable build: unzip and run chrome.exe. Built by run ${GITHUB_RUN_ID}."

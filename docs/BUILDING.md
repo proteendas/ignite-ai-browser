@@ -38,6 +38,23 @@ Outputs:
 
 The default Studio server compiled into the extension comes from `extension/.env` (`VITE_STUDIO_URL`). Users can change it later in Settings.
 
+## Building on GitHub Actions (Windows)
+
+`.github/workflows/build-windows.yml` builds the Windows x64 browser on GitHub-hosted runners. Start it from **Actions → Build Windows → Run workflow**, or with:
+
+```bash
+gh workflow run build-windows.yml -f publish=true
+```
+
+How it works:
+
+1. **Stage 1** syncs Chromium at `CHROMIUM_VERSION` (shallow, no history), runs `apply.py` and `gn gen`, then starts compiling.
+2. Each stage compiles until about 55 minutes before the 6-hour job limit, then saves the tree (source, toolchains, partial `out/`) as the `chromium-build-state` artifact. The next stage restores it and resumes. Ninja only rebuilds what isn't finished yet.
+3. The stage that finishes packages `IgniteAI-Browser-<ver>-win-x64.zip` and uploads it as the `IgniteAI-Browser-windows-x64` artifact.
+4. With **publish** ticked, a GitHub Release is created with the zip attached. Its download link is stable and direct, and works in the marketing site's `.env.local`.
+
+Expect around 3–6 stages, or 15–30 hours end to end. Hosted runners are free and unlimited for **public** repositories. On a private repository each stage uses Actions minutes, and Windows minutes count double.
+
 ## Releasing
 
 1. **macOS:** `build.py` ad-hoc signs the app. For public downloads, sign with a *Developer ID Application* certificate (`codesign --deep --options runtime --timestamp`) and notarize the DMG with `xcrun notarytool submit --wait`, then `xcrun stapler staple`. Without notarization, Gatekeeper blocks the app.
