@@ -1,13 +1,30 @@
 name: Windows build setup
-description: Prepares a Windows runner for building Chromium and records the job start time.
+description: >
+  Prepares a hosted Windows runner for building Chromium: picks the roomiest
+  drive, installs the exact Windows SDK Chromium requires, checks Visual Studio
+  components, and tunes the OS for a long build.
 runs:
   using: composite
   steps:
-    - name: Record job start
+    - name: Record job start and choose the build drive
       shell: pwsh
       run: |
         "JOB_START=$((Get-Date).ToUniversalTime().ToString('o'))" >> $env:GITHUB_ENV
-    - name: Git settings for Chromium
+
+        # Hosted images differ in where the free space is (e.g. ~26 GB on C: but ~220 GB on D:).
+        Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='Free (GB)';e={[math]::Round($_.Free/1GB,1)}}, @{n='Used (GB)';e={[math]::Round($_.Used/1GB,1)}}
+        $best = Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -gt 0 } | Sort-Object Free -Descending | Select-Object -First 1
+        $freeGB = [math]::Round($best.Free / 1GB)
+        if ($freeGB -lt 110) { throw "The roomiest drive ($($best.Name):) has only $freeGB GB free; a Chromium build needs about 110 GB." }
+        $root = "$($best.Name):\"
+        Write-Host "Using drive $root ($freeGB GB free)"
+        "IGNITE_CHROMIUM_ROOT=${root}ch"   >> $env:GITHUB_ENV
+        "IGNITE_STATE=${root}state"        >> $env:GITHUB_ENV
+        "TEMP=${root}tmp"                  >> $env:GITHUB_ENV
+        "TMP=${root}tmp"                   >> $env:GITHUB_ENV
+        foreach ($d in 'ch','state','tmp') { New-Item -ItemType Directory -Force "${root}$d" | Out-Null }
+
+    - name: Tune Windows and git for a long Chromium build
       shell: pwsh
       run: |
         git config --global core.longpaths true
@@ -15,13 +32,76 @@ runs:
         git config --global core.filemode false
         git config --global core.preloadindex true
         git config --global core.fscache true
-    - name: Disk space
-      shell: pwsh
-      run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='Free (GB)';e={[math]::Round($_.Free/1GB,1)}}, @{n='Used (GB)';e={[math]::Round($_.Used/1GB,1)}}
-    - name: Check Windows SDK debugging tools
+        # Real-time virus scanning slows compilation badly; the runner is disposable.
+        try {
+          Set-MpPreference -DisableRealtimeMonitoring $true -ErrorAction Stop
+          Add-MpPreference -ExclusionPath $env:IGNITE_CHROMIUM_ROOT, $env:IGNITE_STATE, $env:TEMP -ErrorAction Stop
+          Write-Host "Windows Defender real-time scanning disabled"
+        } catch { Write-Host "::warning::Could not adjust Windows Defender: $_" }
+        try {
+          Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled -Value 1 -ErrorAction Stop
+        } catch { Write-Host "::warning::Could not enable long paths: $_" }
+
+    - name: Install Windows SDK 10.0.28000 (what Chromium 159 requires)
       shell: pwsh
       run: |
+        $kits = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10'
+        $marker = Join-Path $kits 'Include\10.0.28000.0\um\windows.h'
+        if (Test-Path $marker) { Write-Host "SDK 10.0.28000.0 is already installed."; exit 0 }
+
+        # Microsoft's SDK bootstrapper. The first URL is the one the Windows Chromium forks use; the
+        # second is the one listed in the winget manifest. Both are Microsoft download-center paths.
+        $urls = @(
+          'https://download.microsoft.com/download/38ab8f6d-3676-4860-ae84-3361308b9d7f/KIT_BUNDLE_WINDOWSSDK_MEDIACREATION/winsdksetup.exe',
+          'https://download.microsoft.com/download/e6cfffdc-0d3e-4c6c-96d7-d491da459a07/KIT_BUNDLE_WINDOWSSDK_MEDIACREATION/winsdksetup.exe'
+        )
+        $features = '/features OptionId.DesktopCPPx64 OptionId.DesktopCPPx86 OptionId.DesktopCPPArm64 OptionId.WindowsDesktopDebuggers OptionId.UWPCPP OptionId.SigningTools /q /norestart /ceip off'
+        $installer = Join-Path $env:TEMP 'winsdksetup.exe'
+        $ok = $false
+        foreach ($url in $urls) {
+          try {
+            Write-Host "Downloading $url"
+            Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
+            $sig = Get-AuthenticodeSignature $installer
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Microsoft Corporation') {
+              Write-Host "::warning::Signature check failed for $url ($($sig.Status)); skipping it."
+              continue
+            }
+            $p = Start-Process -FilePath $installer -ArgumentList $features -PassThru
+            if (-not $p.WaitForExit(30 * 60 * 1000)) { $p.Kill(); Write-Host "::warning::SDK installer timed out"; continue }
+            Write-Host "Installer exit code: $($p.ExitCode)"
+            if (Test-Path $marker) { $ok = $true; break }
+            Write-Host "::warning::SDK 10.0.28000.0 not found after running the installer from $url"
+          } catch { Write-Host "::warning::SDK install attempt failed: $_" }
+        }
+        if (-not $ok) { throw "Could not install Windows SDK 10.0.28000.0." }
+        Get-ChildItem (Join-Path $kits 'Include') | Select-Object -ExpandProperty Name
+
+    - name: Check Visual Studio components Chromium needs
+      shell: pwsh
+      run: |
+        $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+        $vs = & $vswhere -latest -products * -property installationPath
+        if (-not $vs) { throw "Visual Studio was not found on this runner." }
+        Write-Host "Visual Studio: $vs"
+        & $vswhere -latest -products * -property catalog_productDisplayVersion
+
+        $atl = Get-ChildItem -Path (Join-Path $vs 'VC\Tools\MSVC') -Filter atlbase.h -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $atl) {
+          Write-Host "ATL headers are missing; adding the ATL/MFC components."
+          $setup = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\setup.exe'
+          $p = Start-Process -FilePath $setup -PassThru -Wait -ArgumentList @(
+            'modify', '--installPath', "`"$vs`"",
+            '--add', 'Microsoft.VisualStudio.Component.VC.ATL',
+            '--add', 'Microsoft.VisualStudio.Component.VC.ATLMFC',
+            '--quiet', '--norestart', '--noUpdateInstaller')
+          Write-Host "Visual Studio installer exit code: $($p.ExitCode)"
+          $atl = Get-ChildItem -Path (Join-Path $vs 'VC\Tools\MSVC') -Filter atlbase.h -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $atl) { throw "ATL is still missing after installing it; Chromium cannot build without it." }
+        }
+        Write-Host "ATL: $($atl.FullName)"
+        Get-ChildItem (Join-Path $vs 'VC\Tools\MSVC') | Select-Object -ExpandProperty Name
+
         $dbg = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\Debuggers\x64\dbghelp.dll'
-        if (Test-Path $dbg) { Write-Host "Debugging Tools for Windows: $dbg" }
-        else { Write-Host "::warning::Debugging Tools for Windows not found at $dbg — Chromium's toolchain step needs them." }
-        Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\Include') -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name
+        if (-not (Test-Path $dbg)) { throw "Debugging Tools for Windows (dbghelp.dll) is missing at $dbg." }
+        Write-Host "dbghelp.dll: $dbg"

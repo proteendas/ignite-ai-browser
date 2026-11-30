@@ -1,11 +1,20 @@
 name: Windows build stage
 description: >
   Compiles until shortly before the 6-hour job limit. If the build finishes it
-  packages the browser; otherwise it saves the whole tree so the next stage can
-  resume exactly where this one stopped.
+  packages the browser (installer + portable zip); otherwise it saves the whole
+  tree as one zip so the next stage resumes exactly where this one stopped.
+inputs:
+  deadline-seconds:
+    description: Stop compiling after this many seconds (empty = automatic, based on the job start time)
+    required: false
+    default: ''
+  package:
+    description: Package and upload the browser if the build finishes
+    required: false
+    default: 'true'
 outputs:
   done:
-    description: "'true' once the build has completed and been packaged"
+    description: "'true' once the build has completed (and been packaged)"
     value: ${{ steps.compile.outputs.done }}
 runs:
   using: composite
@@ -13,28 +22,36 @@ runs:
     - name: Compile (resumable)
       id: compile
       shell: pwsh
+      env:
+        DEADLINE_OVERRIDE: ${{ inputs.deadline-seconds }}
+        IGNITE_JOBS: '4'
       run: |
         $elapsed = [int]((Get-Date).ToUniversalTime() - [datetime]::Parse($env:JOB_START).ToUniversalTime()).TotalSeconds
-        # 350 min job budget, minus what has run so far, minus ~55 min to save and upload the state.
-        $budget = [math]::Max(600, 350 * 60 - $elapsed - 55 * 60)
-        Write-Host "Elapsed ${elapsed}s, compiling for up to ${budget}s"
+        if ($env:DEADLINE_OVERRIDE) {
+          $budget = [int]$env:DEADLINE_OVERRIDE
+        } else {
+          # Job limit 360 min: finish compiling by minute 295 to leave ~50 min to zip, upload and clean up.
+          $budget = [math]::Max(900, 295 * 60 - $elapsed)
+        }
+        Write-Host "Elapsed ${elapsed}s; compiling for up to ${budget}s"
         python scripts/build.py --skip-configure --timeout $budget
         $code = $LASTEXITCODE
+        Write-Host "build.py exit code: $code"
         if ($code -eq 0) { "done=true" >> $env:GITHUB_OUTPUT }
         elseif ($code -eq 3) { "done=false" >> $env:GITHUB_OUTPUT }
         else { exit $code }
 
     - name: Package
-      if: steps.compile.outputs.done == 'true'
+      if: steps.compile.outputs.done == 'true' && inputs.package == 'true'
       shell: pwsh
       run: python scripts/build.py --package-only
 
-    - name: Upload browser package
-      if: steps.compile.outputs.done == 'true'
+    - name: Upload browser packages
+      if: steps.compile.outputs.done == 'true' && inputs.package == 'true'
       uses: actions/upload-artifact@v4
       with:
         name: IgniteAI-Browser-windows-x64
-        path: dist/*.zip
+        path: dist/*
         compression-level: 0
         if-no-files-found: error
 
@@ -42,17 +59,24 @@ runs:
       if: steps.compile.outputs.done != 'true'
       shell: pwsh
       run: |
-        # Source + toolchains + partial out dir. .git folders and Blink web tests aren't needed to keep building.
-        New-Item -ItemType Directory -Force D:\state | Out-Null
-        7z a -t7z -mx=1 -mmt=on -v3900m -xr!.git -xr!web_tests D:\state\chromium.7z $env:IGNITE_CHROMIUM_ROOT\src | Select-Object -Last 3
-        Get-ChildItem D:\state | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
+        # One zip of the whole tree, minus git metadata and web tests (not needed to keep building).
+        # The tree is saved as it stands; ninja resumes from its own log inside out/Ignite.
+        Start-Sleep -Seconds 5
+        $zip = Join-Path $env:IGNITE_STATE 'chromium-state.zip'
+        Remove-Item $zip -ErrorAction SilentlyContinue
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        7z a -tzip $zip "$env:IGNITE_CHROMIUM_ROOT\src" -mx=1 -mmt=on -mtc=on -xr!.git -xr!web_tests | Select-Object -Last 4
+        if ($LASTEXITCODE -ne 0) { throw "7z failed with exit code $LASTEXITCODE" }
+        Write-Host ("Zipped in {0:n0} min" -f $sw.Elapsed.TotalMinutes)
+        Get-ChildItem $env:IGNITE_STATE | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
 
     - name: Upload build state
       if: steps.compile.outputs.done != 'true'
       uses: actions/upload-artifact@v4
       with:
         name: chromium-build-state
-        path: D:\state
+        path: ${{ env.IGNITE_STATE }}\chromium-state.zip
         compression-level: 0
         overwrite: true
-        retention-days: 2
+        retention-days: 3
+        if-no-files-found: error

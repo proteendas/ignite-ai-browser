@@ -10,8 +10,10 @@ chrome_pgo_phase = 0
 # machine with 32 GB+ RAM.
 use_thin_lto = false
 symbol_level = 0
-blink_symbol_level = 0
-v8_symbol_level = 0
+
+# Classic ninja records progress per finished command, so a build stopped at a
+# CI deadline resumes exactly where it left off (siso can lose that record).
+use_siso = false
 treat_warnings_as_errors = false
 
 # Media: H.264/AAC playback like other shipping Chromium browsers. Check your

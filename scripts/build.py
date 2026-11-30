@@ -3,11 +3,11 @@
 
     python3 scripts/build.py                     # build for this machine
     python3 scripts/build.py --cpu x64           # e.g. Intel Mac from Apple Silicon
-    python3 scripts/build.py --package           # also produce dist/IgniteAI-Browser-<ver>-<os>-<cpu>.(dmg|zip|tar.gz)
+    python3 scripts/build.py --package           # also produce dist/IgniteAI-Browser-<ver>-<os>-<cpu>.*
 
-CI (resumable, see .github/workflows/build-windows.yml):
-    python3 scripts/build.py --no-build          # gn gen only
-    python3 scripts/build.py --skip-configure --timeout 16000   # exit 0 = finished, 3 = deadline hit (resume later)
+Resumable CI mode (see .github/workflows/build-windows.yml):
+    python3 scripts/build.py --no-build                         # write args.gn + gn gen only
+    python3 scripts/build.py --skip-configure --timeout 15000   # exit 0 = finished, 3 = deadline hit (resume later)
     python3 scripts/build.py --package-only
 
 Run scripts/apply.py first. Output goes to src/out/Ignite (override with --out).
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import glob
 import os
 import shutil
 import signal
@@ -24,6 +25,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -43,6 +45,39 @@ from common import (
 
 APP_NAME = "IgniteAI Browser"
 DIST = REPO / "dist"
+EXIT_DEADLINE = 3
+
+# What to ask ninja for. On Windows `mini_installer` builds Chromium's real
+# installer (setup.exe + the compressed payload) in addition to the browser.
+BUILD_TARGETS = {
+    "win": ["chrome", "mini_installer"],
+    "mac": ["chrome"],
+    "linux": ["chrome"],
+}
+
+# A package missing any of these is broken, so packaging fails loudly.
+MUST_HAVE = {
+    "win": ["chrome.exe", "chrome.dll", "chrome_elf.dll", "resources.pak", "chrome_100_percent.pak", "locales/en-US.pak"],
+    "linux": ["chrome", "resources.pak", "chrome_100_percent.pak", "locales/en-US.pak"],
+}
+
+
+# ---------------------------------------------------------------------------
+# Tooling (prefer the copies inside the Chromium checkout, so a resumed CI stage
+# needs nothing but the restored tree)
+
+
+def tool(name: str, plat: str) -> str:
+    exe = ".exe" if plat == "win" else ""
+    candidates = {
+        "gn": src_dir() / "buildtools" / {"win": "win", "mac": "mac", "linux": "linux64"}[plat] / f"gn{exe}",
+        "ninja": src_dir() / "third_party" / "ninja" / f"ninja{exe}",
+    }
+    path = candidates[name]
+    if path.exists():
+        return str(path)
+    ensure_depot_tools()  # falls back to depot_tools' gn / ninja on PATH
+    return name
 
 
 def write_args(out: Path, plat: str, cpu: str, extra: list[str]) -> None:
@@ -53,30 +88,102 @@ def write_args(out: Path, plat: str, cpu: str, extra: list[str]) -> None:
     (out / "args.gn").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
+def ensure_temp_dirs() -> None:
+    """Chromium's tools need TMP/TEMP to exist (CI points them at the big drive)."""
+    for var in ("TMP", "TEMP", "TMPDIR"):
+        value = os.environ.get(var)
+        if value:
+            Path(value).mkdir(parents=True, exist_ok=True)
+
+
+# ---------------------------------------------------------------------------
+# Building
+
+
+def stop_process_tree(proc: subprocess.Popen, plat: str) -> None:
+    """Asks ninja to stop cleanly (it removes half-written outputs), then forces it."""
+    if plat == "win":
+        import ctypes
+
+        for _ in range(3):  # CTRL_BREAK_EVENT to the whole process group, like Ctrl+Break
+            ctypes.windll.kernel32.GenerateConsoleCtrlEvent(1, proc.pid)
+            time.sleep(1)
+        try:
+            proc.wait(60)
+            return
+        except subprocess.TimeoutExpired:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], check=False)
+    else:
+        os.killpg(proc.pid, signal.SIGINT)
+        try:
+            proc.wait(60)
+            return
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+    proc.wait()
+
+
+def build_with_deadline(plat: str, out: str, timeout: int | None, jobs: str | None) -> int:
+    cmd = [tool("ninja", plat)]
+    if jobs:
+        cmd += ["-j", jobs]
+    cmd += ["-C", out, *BUILD_TARGETS[plat]]
+    print(f"  $ {' '.join(cmd)}" + (f"   (deadline {timeout}s)" if timeout else ""), flush=True)
+    kwargs: dict = {"cwd": src_dir()}
+    if plat == "win":
+        kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kwargs["start_new_session"] = True
+    proc = subprocess.Popen(cmd, **kwargs)
+    try:
+        return proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        log("Deadline reached — stopping ninja so this stage can save its progress")
+        stop_process_tree(proc, plat)
+        return EXIT_DEADLINE
+
+
+# ---------------------------------------------------------------------------
+# Packaging
+
+
 def files_cfg_entries(plat: str, out: Path) -> list[str]:
-    """Runtime files from Chromium's own archive manifest (chrome/tools/build/<os>/FILES.cfg)."""
+    """Runtime files of the browser itself, taken from Chromium's own FILES.cfg.
+
+    FILES.cfg is Google's full release manifest — installer, remoting host,
+    symbols and more. The browser's own payload is the entries that go into the
+    default archive (no `archive`/`direct_archive` key) and aren't debug symbols.
+    Entries may be globs (e.g. *.manifest); missing optional files are normal.
+    """
     cfg = src_dir() / "chrome/tools/build" / plat / "FILES.cfg"
-    tree = ast.parse(cfg.read_text())
+    tree = ast.parse(cfg.read_text(encoding="utf-8"))
     files: list[dict] = []
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "FILES" for t in node.targets):
             files = ast.literal_eval(node.value)
-    names = []
+    names: list[str] = []
     for entry in files:
-        if "archive" in entry:  # symbols / separate archives
+        name = entry["filename"]
+        if "archive" in entry or "direct_archive" in entry:
             continue
         if "official" not in entry.get("buildtype", []):
             continue
-        path = out / entry["filename"]
-        if path.exists():
-            names.append(entry["filename"])
+        if name.endswith((".pdb", "_tests.exe")) or name.startswith("gen/"):
+            continue
+        matches = sorted(glob.glob(str(out / name)))
+        if matches:
+            names += [Path(m).relative_to(out).as_posix() for m in matches]
         elif "optional" not in entry:
-            print(f"  ! missing {entry['filename']}")
+            print(f"  note: {name} is not in the build output")
     return names
 
 
 def stage(plat: str, out: Path, staging: Path) -> None:
-    for name in files_cfg_entries(plat, out):
+    names = files_cfg_entries(plat, out)
+    missing = [m for m in MUST_HAVE.get(plat, []) if m not in names and not (out / m).exists()]
+    if missing:
+        die(f"Build output is incomplete, missing: {', '.join(missing)}")
+    for name in dict.fromkeys(names):
         src = out / name
         dest = staging / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -85,9 +192,11 @@ def stage(plat: str, out: Path, staging: Path) -> None:
         else:
             shutil.copy2(src, dest)
     shutil.copy2(INITIAL_PREFS, staging / "initial_preferences")
+    total = sum(f.stat().st_size for f in staging.rglob("*") if f.is_file())
+    log(f"Staged {len(list(staging.rglob('*')))} entries ({total / 1e6:.0f} MB)")
 
 
-def package_mac(out: Path, cpu: str) -> Path:
+def package_mac(out: Path, cpu: str) -> list[Path]:
     app = out / f"{APP_NAME}.app"
     if not app.exists():
         die(f"{app} not found — did the build finish?")
@@ -103,22 +212,35 @@ def package_mac(out: Path, cpu: str) -> Path:
         (root / "Applications").symlink_to("/Applications")
         dmg.unlink(missing_ok=True)
         run(["hdiutil", "create", "-volname", APP_NAME, "-srcfolder", root, "-ov", "-format", "UDZO", dmg])
-    return dmg
+    return [dmg]
 
 
-def package_win(out: Path, cpu: str) -> Path:
-    DIST.mkdir(exist_ok=True)
-    archive = DIST / f"IgniteAI-Browser-{CHROMIUM_VERSION}-win-{cpu}.zip"
+def package_win(out: Path, cpu: str) -> list[Path]:
+    """An installer (Chromium's mini_installer) and a portable zip."""
+    produced: list[Path] = []
     with tempfile.TemporaryDirectory() as tmp:
         staging = Path(tmp) / "IgniteAI Browser"
-        stage("win", out, staging)
-        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-            for f in staging.rglob("*"):
-                z.write(f, f.relative_to(staging.parent))
-    return archive
+        stage("win", out, staging)  # validates the output first, so a bad build leaves nothing in dist/
+        DIST.mkdir(exist_ok=True)
+
+        installer = out / "mini_installer.exe"
+        if installer.exists():
+            target = DIST / f"IgniteAI-Browser-{CHROMIUM_VERSION}-win-{cpu}-installer.exe"
+            shutil.copy2(installer, target)
+            produced.append(target)
+        else:
+            print("  ! mini_installer.exe was not produced — shipping the portable zip only")
+
+        archive = DIST / f"IgniteAI-Browser-{CHROMIUM_VERSION}-win-{cpu}-portable.zip"
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+            for f in sorted(staging.rglob("*")):
+                if f.is_file():
+                    z.write(f, f.relative_to(staging.parent))
+        produced.append(archive)
+    return produced
 
 
-def package_linux(out: Path, cpu: str) -> Path:
+def package_linux(out: Path, cpu: str) -> list[Path]:
     DIST.mkdir(exist_ok=True)
     archive = DIST / f"IgniteAI-Browser-{CHROMIUM_VERSION}-linux-{cpu}.tar.gz"
     with tempfile.TemporaryDirectory() as tmp:
@@ -132,42 +254,19 @@ def package_linux(out: Path, cpu: str) -> Path:
         )
         with tarfile.open(archive, "w:gz") as t:
             t.add(staging, arcname=staging.name)
-    return archive
+    return [archive]
 
 
-EXIT_DEADLINE = 3
-
-
-def build_with_deadline(out: str, timeout: int | None) -> int:
-    """Runs autoninja; on timeout kills the whole process tree. Ninja resumes cleanly next run."""
-    cmd = ["autoninja", "-C", out, "chrome"]
-    print(f"  $ {' '.join(cmd)}" + (f"  (deadline {timeout}s)" if timeout else ""), flush=True)
-    windows = os.name == "nt"
-    proc = subprocess.Popen(
-        cmd,
-        cwd=src_dir(),
-        shell=windows,
-        start_new_session=not windows,
-        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if windows else 0,
-    )
-    try:
-        return proc.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        log("Deadline reached — stopping the build so this stage can save its progress")
-        if windows:
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], check=False)
-        else:
-            os.killpg(proc.pid, signal.SIGTERM)
-        proc.wait()
-        return EXIT_DEADLINE
+# ---------------------------------------------------------------------------
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--platform", choices=["mac", "win", "linux"], default=host_platform())
-    ap.add_argument("--cpu", choices=["arm64", "x64"], default=host_cpu())
+    ap.add_argument("--cpu", choices=["arm64", "x64"], default=None, help="default: x64 for Windows/Linux, this machine's CPU on macOS")
     ap.add_argument("--out", default="out/Ignite", help="output dir, relative to src/")
     ap.add_argument("--gn-arg", action="append", default=[], help='extra GN arg, e.g. --gn-arg "use_remoteexec=true"')
+    ap.add_argument("-j", dest="jobs", default=os.environ.get("IGNITE_JOBS"), help="parallel jobs for ninja")
     ap.add_argument("--package", action="store_true")
     ap.add_argument("--no-build", action="store_true", help="only write args.gn and run gn gen")
     ap.add_argument("--skip-configure", action="store_true", help="reuse an existing out dir (resumed CI stages)")
@@ -177,27 +276,30 @@ def main() -> None:
 
     if not (src_dir() / "ignite").exists():
         die("src/ignite missing — run scripts/apply.py first.")
-    ensure_depot_tools()
+    if args.platform == "win":
+        os.environ.setdefault("DEPOT_TOOLS_WIN_TOOLCHAIN", "0")
+    ensure_temp_dirs()
     out = src_dir() / args.out
+    args.cpu = args.cpu or (host_cpu() if args.platform == "mac" else "x64")
 
     if not args.package_only:
         if not args.skip_configure:
             write_args(out, args.platform, args.cpu, args.gn_arg)
             log(f"Configuring {out}")
-            run(["gn", "gen", args.out], cwd=src_dir())
+            run([tool("gn", args.platform), "gen", args.out, "--fail-on-unused-args"], cwd=src_dir())
         if args.no_build:
             return
-        log("Building (expect several hours on a fast machine)")
-        code = build_with_deadline(args.out, args.timeout)
+        log("Building (this takes many hours; progress is saved by ninja as it goes)")
+        code = build_with_deadline(args.platform, args.out, args.timeout, args.jobs)
         if code == EXIT_DEADLINE:
             sys.exit(EXIT_DEADLINE)
         if code != 0:
-            die(f"Build failed (exit {code}).")
+            die(f"Build failed (ninja exit code {code}).")
 
     if args.package or args.package_only:
-        artifact = {"mac": package_mac, "win": package_win, "linux": package_linux}[args.platform](out, args.cpu)
-        log(f"Package ready: {artifact}")
-        log("Upload it to Google Drive and set the share link in ignite-ai-studio-site/.env.local")
+        artifacts = {"mac": package_mac, "win": package_win, "linux": package_linux}[args.platform](out, args.cpu)
+        for a in artifacts:
+            log(f"Package ready: {a} ({a.stat().st_size / 1e6:.0f} MB)")
 
 
 if __name__ == "__main__":

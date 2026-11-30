@@ -1,0 +1,75 @@
+# Fast checks (~1 hour) that catch build problems before a multi-day compile:
+# environment, patches, `gn gen`, compiling every C++ file IgniteAI adds or
+# patches, and a dry run of the full build graph. Optionally also proves that a
+# build can be saved after one stage and resumed in the next.
+#
+# Run it on its own (Actions → Preflight Windows) or as the first job of
+# `Build Windows`.
+
+name: Preflight Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      roundtrip:
+        description: Also test saving and resuming build state between stages (adds ~1.5 hours)
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      roundtrip:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  DEPOT_TOOLS_WIN_TOOLCHAIN: "0"
+  PYTHONUNBUFFERED: "1"
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  preflight:
+    name: Preflight
+    runs-on: windows-2025
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Fetch Chromium (pinned tag, no history)
+        run: python scripts/sync.py
+      - name: Apply IgniteAI (overlay, extension, patches, branding)
+        run: python scripts/apply.py
+      - name: Configure (gn gen)
+        run: python scripts/build.py --no-build
+      - name: Preflight checks
+        run: python scripts/preflight.py
+      - name: Save state after a short compile (round-trip test)
+        if: inputs.roundtrip
+        uses: ./.github/actions/win-stage
+        with:
+          deadline-seconds: '240'
+          package: 'false'
+
+  resume:
+    name: Resume from saved state
+    needs: preflight
+    if: inputs.roundtrip
+    runs-on: windows-2025
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
+      - name: Resume compiling (must pick up where the first job stopped)
+        uses: ./.github/actions/win-stage
+        with:
+          deadline-seconds: '240'
+          package: 'false'

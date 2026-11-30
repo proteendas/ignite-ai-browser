@@ -23,16 +23,5 @@ done
 iconutil -c icns "$TMP/app.iconset" -o "$OUT/mac/app.icns"
 
 for s in 16 24 32 48 64 256; do resize "$s" "$TMP/ico_$s.png"; done
-python3 - "$TMP" "$OUT/win/chromium.ico" <<'PY'
-import os, struct, sys
-d, out = sys.argv[1], sys.argv[2]
-sizes = [16, 24, 32, 48, 64, 256]
-blobs = [open(os.path.join(d, f"ico_{s}.png"), "rb").read() for s in sizes]
-offset = 6 + 16 * len(sizes)
-entries = b""
-for s, b in zip(sizes, blobs):
-    entries += struct.pack("<BBBBHHII", s % 256, s % 256, 0, 0, 1, 32, len(b), offset)
-    offset += len(b)
-open(out, "wb").write(struct.pack("<HHH", 0, 1, len(sizes)) + entries + b"".join(blobs))
-PY
+python3 "$ROOT/scripts/make_ico.py" "$OUT/win/chromium.ico" "$TMP"/ico_16.png "$TMP"/ico_24.png "$TMP"/ico_32.png "$TMP"/ico_48.png "$TMP"/ico_64.png "$TMP"/ico_256.png
 echo "Icons regenerated."

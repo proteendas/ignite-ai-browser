@@ -1,21 +1,25 @@
 # Builds IgniteAI Browser for Windows x64 on GitHub-hosted runners.
 #
-# Chromium takes far longer than the 6-hour job limit on a hosted runner, so
-# the build runs as a chain of stages: each compiles for ~5 hours, saves its
-# progress as an artifact, and the next stage resumes from it. Once compiled,
-# the stage that finishes packages dist/IgniteAI-Browser-<ver>-win-x64.zip.
+# Chromium takes far longer than the 6-hour job limit on a hosted runner, so the
+# build runs as a chain of up to 16 stages. Each compiles for ~5 hours, saves the
+# whole tree as one zip artifact, and the next stage restores it and resumes
+# (ninja continues from its own log). Expect roughly 1.5 to 3+ days end to end.
+# The stage that finishes packages the installer and a portable zip.
 #
-# Everything lives on D: (the hosted image leaves ~26 GB free on C: but ~220 GB
-# on D:). Free and unlimited for public repositories; on private repositories every
-# stage uses Actions minutes (Windows minutes count double).
+# A preflight job runs first and stops the run early if the environment, the
+# patches or our C++ would fail. Free and unlimited on public repositories.
 
 name: Build Windows
 
 on:
   workflow_dispatch:
     inputs:
+      preflight:
+        description: Run the preflight checks first (recommended)
+        type: boolean
+        default: true
       publish:
-        description: Publish the zip as a GitHub Release
+        description: Publish the packages as a GitHub Release when done
         type: boolean
         default: false
 
@@ -27,17 +31,24 @@ permissions:
   contents: write
 
 env:
-  IGNITE_CHROMIUM_ROOT: D:\ch
   DEPOT_TOOLS_WIN_TOOLCHAIN: "0"
   PYTHONUNBUFFERED: "1"
   PYTHONUTF8: "1"
   PYTHONIOENCODING: utf-8
 
 jobs:
+  preflight:
+    if: inputs.preflight
+    uses: ./.github/workflows/preflight-windows.yml
+    with:
+      roundtrip: false
+
   stage-1:
     name: Stage 1 · sync, patch, compile
+    needs: preflight
+    if: always() && !cancelled() && (needs.preflight.result == 'success' || needs.preflight.result == 'skipped')
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
@@ -62,21 +73,13 @@ jobs:
     needs: stage-1
     if: needs.stage-1.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -85,21 +88,13 @@ jobs:
     needs: stage-2
     if: needs.stage-2.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -108,21 +103,13 @@ jobs:
     needs: stage-3
     if: needs.stage-3.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -131,21 +118,13 @@ jobs:
     needs: stage-4
     if: needs.stage-4.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -154,21 +133,13 @@ jobs:
     needs: stage-5
     if: needs.stage-5.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -177,21 +148,13 @@ jobs:
     needs: stage-6
     if: needs.stage-6.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -200,21 +163,13 @@ jobs:
     needs: stage-7
     if: needs.stage-7.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -223,21 +178,13 @@ jobs:
     needs: stage-8
     if: needs.stage-8.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -246,27 +193,109 @@ jobs:
     needs: stage-9
     if: needs.stage-9.outputs.done != 'true'
     runs-on: windows-2025
-    timeout-minutes: 358
+    timeout-minutes: 359
     outputs:
       done: ${{ steps.stage.outputs.done }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: actions/download-artifact@v4
-        with:
-          name: chromium-build-state
-          path: D:\state
-      - name: Restore build state
-        run: |
-          New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force D:\state
+      - uses: ./.github/actions/win-restore
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-11:
+    name: Stage 11 · resume compile
+    needs: stage-10
+    if: needs.stage-10.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 359
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-12:
+    name: Stage 12 · resume compile
+    needs: stage-11
+    if: needs.stage-11.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 359
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-13:
+    name: Stage 13 · resume compile
+    needs: stage-12
+    if: needs.stage-12.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 359
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-14:
+    name: Stage 14 · resume compile
+    needs: stage-13
+    if: needs.stage-13.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 359
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-15:
+    name: Stage 15 · resume compile
+    needs: stage-14
+    if: needs.stage-14.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 359
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
+      - id: stage
+        uses: ./.github/actions/win-stage
+
+  stage-16:
+    name: Stage 16 · resume compile
+    needs: stage-15
+    if: needs.stage-15.outputs.done != 'true'
+    runs-on: windows-2025
+    timeout-minutes: 359
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/win-setup
+      - uses: ./.github/actions/win-restore
       - id: stage
         uses: ./.github/actions/win-stage
 
   release:
     name: Publish
-    needs: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9, stage-10]
+    needs: [stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9, stage-10, stage-11, stage-12, stage-13, stage-14, stage-15, stage-16]
     if: ${{ always() && inputs.publish && contains(join(needs.*.outputs.done, ','), 'true') }}
     runs-on: ubuntu-latest
     steps:
@@ -281,6 +310,6 @@ jobs:
         run: |
           VERSION="$(cat CHROMIUM_VERSION)"
           TAG="windows-${VERSION}-run${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" dist/*.zip \
+          gh release create "$TAG" dist/* \
             --title "IgniteAI Browser for Windows (Chromium ${VERSION})" \
-            --notes "Portable build: unzip and run chrome.exe. Built by run ${GITHUB_RUN_ID}."
+            --notes "Installer (.exe) and a portable zip. Built by run ${GITHUB_RUN_ID}."
