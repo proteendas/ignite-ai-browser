@@ -68,10 +68,20 @@ def restore() -> None:
     shutil.rmtree(src / "ignite", ignore_errors=True)
 
 
+def patch_bytes(p: Path) -> bytes:
+    """Patch contents with LF line endings (a Windows checkout may have converted them to CRLF)."""
+    return p.read_bytes().replace(b"\r\n", b"\n")
+
+
+def git_apply(p: Path, *flags: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "apply", *flags, "-"], cwd=src_dir(), input=patch_bytes(p), capture_output=True)
+
+
 def check_patches() -> bool:
     ok = True
     for p in patches():
-        res = subprocess.run(["git", "apply", "--check", str(p)], cwd=src_dir(), capture_output=True, text=True)
+        res = git_apply(p, "--check")
+        res.stderr = res.stderr.decode(errors="replace")
         status = "ok " if res.returncode == 0 else "FAIL"
         print(f"  [{status}] {p.name}")
         if res.returncode:
@@ -125,7 +135,7 @@ def write_grd(ext_dir: Path) -> None:
   </release>
 </grit>
 """
-    (ext_dir / "resources.grd").write_text(grd)
+    (ext_dir / "resources.grd").write_bytes(grd.encode("utf-8"))
     if len(files) > 500:
         die("More than 500 extension files — raise the range in tools-gritsettings-resource_ids.spec.patch.")
     log(f"Packed {len(files)} extension files into resources.grd")
@@ -138,12 +148,24 @@ def apply_overlay(dist: Path) -> None:
     write_grd(src_dir() / "ignite/extension")
 
 
+def explain_failure(p: Path) -> None:
+    """Prints the checkout's actual lines for each target so a failed hunk is easy to diagnose in CI logs."""
+    for target in patch_targets(p):
+        f = src_dir() / target
+        print(f"--- {target}: {'exists' if f.exists() else 'MISSING'}")
+        if f.exists():
+            raw = f.read_bytes()
+            crlf = raw.count(b"\r\n")
+            print(f"    {len(raw.splitlines())} lines, CRLF count: {crlf}")
+
+
 def apply_patches() -> None:
     log(f"Applying {len(patches())} patches")
     for p in patches():
-        res = subprocess.run(["git", "apply", "--whitespace=nowarn", str(p)], cwd=src_dir(), capture_output=True, text=True)
+        res = git_apply(p, "--whitespace=nowarn")
         if res.returncode:
-            die(f"{p.name} does not apply:\n{res.stderr}\nSee docs/REBASING.md (try `git apply --3way`).")
+            explain_failure(p)
+            die(f"{p.name} does not apply:\n{res.stderr.decode(errors='replace')}\nSee docs/REBASING.md (try `git apply --3way`).")
         print(f"  ✓ {p.name}")
 
 
@@ -153,10 +175,10 @@ def rewrite_strings() -> None:
     text_node = re.compile(r">([^<>]+)<")
     count = 0
     for f in string_files(src_dir()):
-        original = f.read_text(encoding="utf-8")
+        original = f.read_bytes().decode("utf-8")
         updated = text_node.sub(lambda m: ">" + word.sub(PRODUCT_NAME, m.group(1)) + "<", original)
         if updated != original:
-            f.write_text(updated, encoding="utf-8")
+            f.write_bytes(updated.encode("utf-8"))  # byte-exact: keep the file's own line endings
             count += 1
     log(f"Rebranded product name in {count} string files")
 

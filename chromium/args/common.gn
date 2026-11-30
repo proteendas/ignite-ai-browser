@@ -4,6 +4,11 @@ is_official_build = true
 is_debug = false
 is_component_build = false
 chrome_pgo_phase = 0
+
+# ThinLTO roughly doubles build time and its chrome.dll link can exhaust the
+# 16 GB of a hosted CI runner. Turn it back on for a final release build on a
+# machine with 32 GB+ RAM.
+use_thin_lto = false
 symbol_level = 0
 blink_symbol_level = 0
 v8_symbol_level = 0

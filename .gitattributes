@@ -1,0 +1,10 @@
+# Always check out text files with LF, on every OS. Chromium patches, Chromium
+# build files and BRANDING must not pick up CRLF on Windows runners.
+* text=auto eol=lf
+*.patch text eol=lf
+*.png binary
+*.jpg binary
+*.icns binary
+*.ico binary
+*.woff binary
+*.woff2 binary

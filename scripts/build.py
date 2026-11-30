@@ -50,7 +50,7 @@ def write_args(out: Path, plat: str, cpu: str, extra: list[str]) -> None:
     lines.append(f'target_cpu = "{cpu}"')  # last assignment wins
     lines += extra
     out.mkdir(parents=True, exist_ok=True)
-    (out / "args.gn").write_text("\n".join(lines) + "\n")
+    (out / "args.gn").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
 def files_cfg_entries(plat: str, out: Path) -> list[str]:

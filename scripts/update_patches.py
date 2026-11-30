@@ -27,7 +27,7 @@ def main() -> None:
         ).stdout
         patch = PATCHES_DIR / (path.replace("/", "-") + ".patch")
         if diff.strip():
-            patch.write_text(diff)
+            patch.write_bytes(diff.replace("\r\n", "\n").encode("utf-8"))  # always LF
             log(f"wrote {patch.name}")
         elif patch.exists():
             patch.unlink()
