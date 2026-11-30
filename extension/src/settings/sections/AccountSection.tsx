@@ -7,13 +7,14 @@ import { Spinner } from '@/ui/components/Glass';
 import { Button, Field, inputClass } from '@/ui/components/controls';
 import { relativeTime } from '@/ui/hooks';
 import { Card, SectionHeader } from '../ui';
+import { Icon } from '@/ui/icons';
 
 const SYNCED = [
-  { icon: 'bi-chat-left-text', label: 'Chat history', detail: 'Chats answered by your account appear here and in Studio’s Chat page.' },
-  { icon: 'bi-sliders', label: 'AI preferences', detail: 'Default provider & model, connection type (cloud / local / auto), tone.' },
-  { icon: 'bi-key', label: 'API keys', detail: 'Keys saved to your account are used server-side; previews show here.' },
-  { icon: 'bi-shield-check', label: 'Agent approvals', detail: 'Which assistant actions run without asking.' },
-  { icon: 'bi-circle-half', label: 'Theme', detail: 'Light, dark or system.' },
+  { icon: 'chat-left-text', label: 'Chat history', detail: 'Chats answered by your account appear here and in Studio’s Chat page.' },
+  { icon: 'sliders', label: 'AI preferences', detail: 'Default provider & model, connection type (cloud / local / auto), tone.' },
+  { icon: 'key', label: 'API keys', detail: 'Keys saved to your account are used server-side; previews show here.' },
+  { icon: 'shield-check', label: 'Agent approvals', detail: 'Which assistant actions run without asking.' },
+  { icon: 'circle-half', label: 'Theme', detail: 'Light, dark or system.' },
 ];
 
 export function AccountSection({ settings, account, sync }: { settings: Settings; account: AccountState; sync: SyncState }) {
@@ -76,7 +77,7 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
             </div>
             <div className="flex flex-wrap gap-2">
               <Button
-                icon={busy ? undefined : 'bi-arrow-repeat'}
+                icon={busy ? undefined : 'arrow-repeat'}
                 onClick={async () => {
                   setBusy(true);
                   await syncNow();
@@ -85,10 +86,10 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
               >
                 {busy && <Spinner />} Sync now
               </Button>
-              <Button icon="bi-box-arrow-up-right" onClick={async () => void chrome.tabs.create({ url: await studio.studioPageUrl() })}>
+              <Button icon="box-arrow-up-right" onClick={async () => void chrome.tabs.create({ url: await studio.studioPageUrl() })}>
                 Open Studio
               </Button>
-              <Button variant="danger" icon="bi-box-arrow-left" onClick={() => void studio.signOut()}>
+              <Button variant="danger" icon="box-arrow-left" onClick={() => void studio.signOut()}>
                 Sign out
               </Button>
             </div>
@@ -96,13 +97,13 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
         </Card>
       ) : (
         <Card>
-          <div className="mb-4 inline-grid grid-cols-2 rounded-full bg-content/[0.06] p-1">
+          <div className="mb-4 inline-grid grid-cols-2 rounded-[10px] bg-content/[0.05] p-0.5">
             {(['signin', 'register'] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`focus-ignite rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                  tab === t ? 'glass-chip text-content' : 'text-content-muted hover:text-content'
+                className={`focus-ignite rounded-lg px-4 py-1.5 text-[12.5px] font-medium transition-colors ${
+                  tab === t ? 'bg-surface-1 text-content shadow-[0_0_0_1px_rgb(var(--c-line)/0.08),0_1px_2px_rgb(0_0_0/0.12)]' : 'text-content-muted hover:text-content'
                 }`}
               >
                 {t === 'signin' ? 'Sign in' : 'Create account'}
@@ -155,7 +156,7 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
               </Button>
               <Button
                 type="button"
-                icon="bi-globe2"
+                icon="globe2"
                 onClick={async () => void chrome.tabs.create({ url: await studio.webLoginUrl() })}
               >
                 Continue on the web
@@ -173,8 +174,8 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
         <ul className="grid gap-3 sm:grid-cols-2">
           {SYNCED.map((s) => (
             <li key={s.label} className="flex gap-3">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ignite/15 text-ignite-light">
-                <i className={`bi ${s.icon}`} aria-hidden="true" />
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-content/[0.06] text-content-muted">
+                <Icon name={s.icon} />
               </span>
               <span>
                 <span className="block text-[13px] font-semibold text-content">{s.label}</span>

@@ -43,6 +43,7 @@ Component extensions are loaded by Chromium itself, have a fixed ID (from the `k
 | `debugger_api.cc` | No "started debugging this browser" infobar for the built-in agent, which shows its own in-page indicator |
 | `settings_overridden_params_providers.cc` | No "change back to Google?" dialog, because our new tab *is* the browser's new tab |
 | `ui_base_features.cc` | `kGlassFrame` enabled by default, so macOS 26 gets Liquid Glass window chrome |
+| `chrome/browser/ui/color/chrome_color_mixers.cc` · `BUILD.gn` | Runs `ignite::AddIgniteColorMixer()` (in `//ignite/browser/ui/color`) after Chromium's own mixers. It overrides 48 Material "sys" tokens with the IgniteAI palette, so every native surface and `chrome://` page re-themes. It does nothing when the user picks a Chrome theme or color, or uses high-contrast/forced colors or GTK. |
 | `mac/initial_prefs.mm` | Read `initial_preferences` from inside the `.app`, so DMG installs get first-run defaults |
 
 ## Extension internals (`extension/src`)
@@ -53,10 +54,12 @@ Component extensions are loaded by Chromium itself, have a fixed ID (from the `k
 | `lib/sync.ts` | Field mapping and two-way preference sync. `updateSettings()` is the single write path |
 | `lib/llm.ts` | Direct providers: one OpenAI-compatible streaming client, model discovery, `cloud`/`local`/`auto` candidate order and failover (same semantics as Studio) |
 | `lib/engine.ts` | Chat orchestration: picks the engine, gathers web and page context, persists the thread to the account or device |
-| `lib/websearch.ts` | Keyless web search (DuckDuckGo HTML, falling back to Bing) and readable-text extraction for citations |
+| `lib/websearch.ts` | Web results (DuckDuckGo HTML, then Bing; or the Brave Search API / SearXNG), readable-text and preview-image extraction, and the Images/Videos tabs (Brave, SearXNG, source images, Wikimedia Commons) |
+| `lib/markdown.ts` | GFM via marked, highlight.js code blocks with copy, wrapped tables, citation chips; all sanitized with DOMPurify |
 | `lib/secrets.ts` | AES-GCM key storage with a non-extractable CryptoKey in IndexedDB |
 | `agent/loop.ts` | ReAct loop with the same strict-JSON protocol as Studio's agent, an approval gate and prompt-injection rules |
-| `agent/tools.ts` · `agent/injected.ts` | Browser tools: DOM snapshot with numbered elements, CDP mouse and keyboard, navigation, the in-page indicator |
+| `agent/tools.ts` · `agent/injected.ts` | 18 browser tools. Snapshots cover every frame and open shadow root, merged into one numbered list. Iframe points are mapped to page coordinates for trusted CDP mouse input. Also keyboard, hover, drag, file upload (via DataTransfer), wait-for-text, tab list/read/switch/close, and the in-page indicator |
+| `lib/workflows.ts` | Saved agent workflows (task and optional start page), stored on the device |
 | `ui/` | Studio's design tokens (identical RGB-triplet CSS variables), Liquid Glass material, shared components |
 
 ### Engine resolution

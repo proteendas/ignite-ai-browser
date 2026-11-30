@@ -20,6 +20,8 @@ export const DEFAULT_SETTINGS: Settings = {
   providers: {},
   webSearch: true,
   searchEngine: 'google',
+  searchProvider: 'duckduckgo',
+  searxngUrl: '',
   agent: {
     maxSteps: 12,
     // Read-only tools run freely; anything that changes a page or navigates asks first.

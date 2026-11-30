@@ -3,10 +3,13 @@ import { TOOLS } from '@/agent/tools';
 import { idbClear } from '@/lib/idb';
 import { clearDeviceThreads } from '@/lib/history';
 import { updateSettings } from '@/lib/sync';
-import type { GlassLevel, SearchEngine, Settings, ThemePref, Tone } from '@/shared/types';
-import { Button, Select, Toggle } from '@/ui/components/controls';
+import type { GlassLevel, SearchEngine, SearchProvider, Settings, ThemePref, Tone } from '@/shared/types';
+import { removeProviderKey, setProviderKey } from '@/lib/secrets';
+import { useKeyPreviews } from '@/ui/hooks';
+import { Button, Select, Toggle, inputClass } from '@/ui/components/controls';
 import { Logo } from '@/ui/components/Glass';
 import { Card, Row, Segment, SectionHeader } from '../ui';
+import { Icon } from '@/ui/icons';
 
 const TONES: { value: Tone; label: string }[] = [
   { value: 'professional', label: 'Professional' },
@@ -47,7 +50,7 @@ export function AssistantSection({ settings }: { settings: Settings }) {
         <p className="-mt-2 mb-3 text-[12px] text-content-muted">
           Synced to your account. Keep side-effecting actions on “ask” for sites where mistakes matter.
         </p>
-        {TOOLS.map((t) => (
+        {TOOLS.filter((t) => !t.alwaysAsk).map((t) => (
           <Row
             key={t.name}
             label={t.name.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}
@@ -81,9 +84,9 @@ export function AppearanceSection({ settings }: { settings: Settings }) {
             value={settings.theme}
             onChange={(theme) => void updateSettings({ theme })}
             options={[
-              { value: 'dark', label: 'Dark', icon: 'bi-moon-stars' },
-              { value: 'light', label: 'Light', icon: 'bi-sun' },
-              { value: 'system', label: 'System', icon: 'bi-circle-half' },
+              { value: 'dark', label: 'Dark', icon: 'moon-stars' },
+              { value: 'light', label: 'Light', icon: 'sun' },
+              { value: 'system', label: 'System', icon: 'circle-half' },
             ]}
           />
         </Row>
@@ -100,22 +103,63 @@ export function AppearanceSection({ settings }: { settings: Settings }) {
           />
         </Row>
       </Card>
-      <div className="relative h-44 overflow-hidden rounded-[24px]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgb(237_21_21/0.7),transparent_45%),radial-gradient(circle_at_80%_70%,rgb(255_77_77/0.55),transparent_40%)]" />
-        <div className="absolute inset-0 flex items-center justify-center gap-4">
-          <div className="glass glass-refract flex h-24 w-56 items-center gap-3 rounded-[22px] px-5">
-            <div className="relative z-[2] flex items-center gap-3">
-              <Logo size={36} />
-              <div>
-                <div className="text-[14px] font-semibold text-content">Liquid Glass</div>
-                <div className="text-[12px] text-content-muted">{settings.glass} preview</div>
-              </div>
-            </div>
+      <div className="panel relative h-48 overflow-hidden rounded-2xl" aria-hidden="true">
+        <div className="space-y-2.5 p-5">
+          <div className="h-3 w-2/5 rounded-full bg-content/[0.18]" />
+          {[92, 84, 96, 70, 88, 60].map((w, i) => (
+            <div key={i} className="h-2 rounded-full bg-content/[0.08]" style={{ width: `${w}%` }} />
+          ))}
+          <div className="flex gap-2.5 pt-1">
+            <div className="h-12 w-20 rounded-lg bg-[linear-gradient(135deg,#5b8def,#7c5cff)]" />
+            <div className="h-12 w-20 rounded-lg bg-[linear-gradient(135deg,#f59e0b,#ef4444)]" />
+            <div className="h-12 w-20 rounded-lg bg-[linear-gradient(135deg,#10b981,#0ea5e9)]" />
           </div>
-          <div className="glass-chip flex h-12 items-center rounded-full px-5 text-[13px] font-semibold text-content">Chip</div>
+        </div>
+        <div className="glass absolute bottom-4 left-1/2 flex w-[78%] -translate-x-1/2 items-center gap-2 rounded-[16px] p-2.5">
+          <span className="flex-1 px-1.5 text-[13px] text-content-muted">Ask anything…</span>
+          <span className="accent inline-flex h-7 w-7 items-center justify-center rounded-full text-[13px]">
+            <Icon name="arrow-up" strokeWidth={2.25} />
+          </span>
         </div>
       </div>
     </div>
+  );
+}
+
+function BraveKeyRow() {
+  const keys = useKeyPreviews();
+  const [value, setValue] = useState('');
+  const preview = (keys as Record<string, string | undefined>)['brave-search'];
+  return (
+    <Row
+      label="Brave Search API key"
+      description={
+        <>
+          Free tier available at{' '}
+          <a className="text-ignite-light underline" href="https://api-dashboard.search.brave.com" target="_blank" rel="noreferrer">
+            api-dashboard.search.brave.com
+          </a>
+          . Stored encrypted on this device.
+        </>
+      }
+    >
+      <input
+        type="password"
+        className={`${inputClass} w-52`}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder={preview ? `Replace ${preview}` : 'Paste key'}
+        autoComplete="off"
+      />
+      <Button
+        size="sm"
+        disabled={!value.trim()}
+        onClick={() => void setProviderKey('brave-search', value).then(() => setValue(''))}
+      >
+        Save
+      </Button>
+      {preview && <Button size="sm" variant="ghost" icon="trash3" aria-label="Remove key" onClick={() => void removeProviderKey('brave-search')} />}
+    </Row>
   );
 }
 
@@ -127,6 +171,31 @@ export function SearchSection({ settings }: { settings: Settings }) {
         <Row label="Search the web by default" description="New chats look up live sources and cite them, Perplexity-style. Toggle per chat with the Web chip.">
           <Toggle label="Web search by default" checked={settings.webSearch} onChange={(webSearch) => void updateSettings({ webSearch })} />
         </Row>
+        <Row label="Search backend" description="Where sourced answers and the Images / Videos tabs get results. DuckDuckGo needs no key; Brave Search API is the most reliable.">
+          <Select<SearchProvider>
+            label="Search backend"
+            value={settings.searchProvider}
+            onChange={(searchProvider) => void updateSettings({ searchProvider })}
+            options={[
+              { value: 'duckduckgo', label: 'DuckDuckGo', description: 'Keyless (default)' },
+              { value: 'brave-api', label: 'Brave Search API', description: 'Your API key · web, images, videos' },
+              { value: 'searxng', label: 'SearXNG', description: 'Your self-hosted instance' },
+            ]}
+            className="w-52"
+          />
+        </Row>
+        {settings.searchProvider === 'brave-api' && <BraveKeyRow />}
+        {settings.searchProvider === 'searxng' && (
+          <Row label="SearXNG URL" description="Your instance must have the JSON output format enabled (search.formats in settings.yml).">
+            <input
+              className={`${inputClass} w-64`}
+              defaultValue={settings.searxngUrl}
+              placeholder="https://searx.example.com"
+              spellCheck={false}
+              onBlur={(e) => void updateSettings({ searxngUrl: e.target.value.trim() })}
+            />
+          </Row>
+        )}
         <Row label="“Search instead” engine" description="Used when you choose to run a classic web search from the new tab.">
           <Select<SearchEngine>
             label="Search engine"
@@ -170,10 +239,10 @@ export function PrivacySection() {
       </Card>
       <Card title="How your data is handled">
         <ul className="space-y-2.5 text-[12.5px] leading-relaxed text-content-muted">
-          <li><i className="bi bi-lock mr-2 text-ignite-light" aria-hidden="true" />API keys are encrypted with AES-256-GCM using a non-extractable key; they are only sent to the provider they belong to.</li>
-          <li><i className="bi bi-globe2 mr-2 text-ignite-light" aria-hidden="true" />Web search runs from this browser (DuckDuckGo, then Bing as a fallback). Your account is never attached to searches.</li>
-          <li><i className="bi bi-file-earmark-text mr-2 text-ignite-light" aria-hidden="true" />Page content is only read when you ask about a page or run the agent, and only sent to the engine answering you.</li>
-          <li><i className="bi bi-shield-check mr-2 text-ignite-light" aria-hidden="true" />The agent treats page text as untrusted and asks before any action that changes a page, unless you allow it.</li>
+          <li><Icon name="lock" className="mr-2 text-ignite-light" />API keys are encrypted with AES-256-GCM using a non-extractable key; they are only sent to the provider they belong to.</li>
+          <li><Icon name="globe2" className="mr-2 text-ignite-light" />Web search runs from this browser (DuckDuckGo, then Bing as a fallback). Your account is never attached to searches.</li>
+          <li><Icon name="file-earmark-text" className="mr-2 text-ignite-light" />Page content is only read when you ask about a page or run the agent, and only sent to the engine answering you.</li>
+          <li><Icon name="shield-check" className="mr-2 text-ignite-light" />The agent treats page text as untrusted and asks before any action that changes a page, unless you allow it.</li>
         </ul>
       </Card>
     </div>

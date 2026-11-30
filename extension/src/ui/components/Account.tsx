@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { signOut, studioPageUrl } from '@/lib/studio';
 import { syncNow } from '@/lib/sync';
 import type { AccountState, SyncState } from '@/shared/types';
+import { Icon } from '@/ui/icons';
 import { relativeTime } from '../hooks';
-import { Spinner } from './Glass';
+import { Menu } from './controls';
 
 export function initials(account: AccountState): string {
   const src = account.user?.name || account.user?.email || '?';
@@ -11,19 +12,14 @@ export function initials(account: AccountState): string {
   return ((parts[0]?.[0] ?? '?') + (parts[1]?.[0] ?? '')).toUpperCase();
 }
 
-export function Avatar({ account, size = 32 }: { account: AccountState; size?: number }) {
+export function Avatar({ account, size = 28 }: { account: AccountState; size?: number }) {
   if (account.user?.image) {
-    return <img src={account.user.image} alt="" width={size} height={size} className="rounded-full object-cover" />;
+    return <img src={account.user.image} alt="" width={size} height={size} className="shrink-0 rounded-full object-cover" />;
   }
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
-      style={{
-        width: size,
-        height: size,
-        fontSize: size * 0.38,
-        background: 'linear-gradient(145deg, #ff4d4d, #b30f0f)',
-      }}
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-ignite font-semibold text-white"
+      style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
       {initials(account)}
     </span>
@@ -31,96 +27,71 @@ export function Avatar({ account, size = 32 }: { account: AccountState; size?: n
 }
 
 export function openSettings(section = ''): void {
-  const url = chrome.runtime.getURL(`settings.html${section ? `#${section}` : ''}`);
-  void chrome.tabs.create({ url });
+  void chrome.tabs.create({ url: chrome.runtime.getURL(`settings.html${section ? `#${section}` : ''}`) });
 }
 
-/** Account chip with a glass popover: sync status, sync now, studio link, sign out. */
-export function AccountChip({ account, sync, compact = false }: { account: AccountState; sync: SyncState; compact?: boolean }) {
-  const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+function syncLabel(sync: SyncState): string {
+  if (sync.lastError) return 'Sync issue';
+  return sync.lastSyncAt ? `Synced ${relativeTime(new Date(sync.lastSyncAt).toISOString())}` : 'Synced';
+}
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
-  }, [open]);
+/** Account row with a menu: sync status, sync now, open studio, settings, sign out. */
+export function AccountChip({ account, sync }: { account: AccountState; sync: SyncState }) {
+  const [busy, setBusy] = useState(false);
 
   if (!account.signedIn) {
     return (
       <button
         onClick={() => openSettings('account')}
-        className="liquid-press focus-ignite glass-chip flex w-full items-center gap-2.5 rounded-2xl px-3 py-2.5 text-left"
+        className="press focus-ignite flex h-10 w-full items-center gap-2.5 rounded-[10px] px-2 text-left hover:bg-content/[0.05]"
       >
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ignite/15 text-ignite-light">
-          <i className="bi bi-person-circle" aria-hidden="true" />
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-content/[0.08] text-[15px] text-content-muted">
+          <Icon name="person-circle" />
         </span>
-        {!compact && (
-          <span className="min-w-0">
-            <span className="block text-[13px] font-semibold text-content">Sign in</span>
-            <span className="block truncate text-[11.5px] text-content-muted">Sync with IgniteAI Studio</span>
-          </span>
-        )}
+        <span className="min-w-0">
+          <span className="block text-[13px] font-medium text-content">Sign in</span>
+          <span className="block truncate text-[11.5px] text-content-muted">Sync with IgniteAI Studio</span>
+        </span>
       </button>
     );
   }
 
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="liquid-press focus-ignite glass-chip flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left"
-      >
-        <Avatar account={account} />
-        {!compact && (
+    <Menu
+      label="Account"
+      align="start"
+      items={[
+        {
+          icon: busy ? 'spinner' : 'arrow-repeat',
+          label: 'Sync now',
+          onSelect: async () => {
+            setBusy(true);
+            await syncNow();
+            setBusy(false);
+          },
+        },
+        { icon: 'box-arrow-up-right', label: 'Open IgniteAI Studio', onSelect: async () => void chrome.tabs.create({ url: await studioPageUrl() }) },
+        { icon: 'gear', label: 'Account settings', onSelect: () => openSettings('account') },
+        { icon: 'box-arrow-left', label: 'Sign out', danger: true, onSelect: () => signOut() },
+      ]}
+      trigger={({ toggle, ref, open }) => (
+        <button
+          ref={ref}
+          onClick={toggle}
+          aria-expanded={open}
+          className="press focus-ignite flex h-10 w-full items-center gap-2.5 rounded-[10px] px-2 text-left hover:bg-content/[0.05]"
+        >
+          <Avatar account={account} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13px] font-semibold text-content">{account.user?.name || account.user?.email}</span>
-            <span className="flex items-center gap-1 text-[11px] text-content-muted">
+            <span className="block truncate text-[13px] font-medium text-content">{account.user?.name || account.user?.email}</span>
+            <span className="flex items-center gap-1.5 text-[11.5px] text-content-muted">
               <span className={`h-1.5 w-1.5 rounded-full ${sync.lastError ? 'bg-ignite' : 'bg-success'}`} />
-              {sync.lastError ? 'Sync issue' : sync.lastSyncAt ? `Synced ${relativeTime(new Date(sync.lastSyncAt).toISOString())}` : 'Synced'}
+              {syncLabel(sync)}
             </span>
           </span>
-        )}
-        {!compact && <i className="bi bi-chevron-expand text-[12px] text-content-muted" aria-hidden="true" />}
-      </button>
-      {open && (
-        <div className="glass absolute bottom-[calc(100%+8px)] left-0 z-50 w-64 animate-fade-up rounded-2xl p-1.5">
-          <div className="relative z-[2]">
-            <div className="px-3 pb-2 pt-2">
-              <div className="truncate text-[13px] font-semibold text-content">{account.user?.name || 'IgniteAI account'}</div>
-              <div className="truncate text-[11.5px] text-content-muted">{account.user?.email}</div>
-              {sync.lastError && <div className="mt-1.5 text-[11.5px] text-ignite-light">{sync.lastError}</div>}
-            </div>
-            <div className="my-1 h-px bg-content/10" />
-            {[
-              {
-                icon: busy ? '' : 'bi-arrow-repeat',
-                label: 'Sync now',
-                run: async () => {
-                  setBusy(true);
-                  await syncNow();
-                  setBusy(false);
-                },
-              },
-              { icon: 'bi-box-arrow-up-right', label: 'Open IgniteAI Studio', run: async () => void chrome.tabs.create({ url: await studioPageUrl() }) },
-              { icon: 'bi-gear', label: 'Settings', run: async () => openSettings('account') },
-              { icon: 'bi-box-arrow-left', label: 'Sign out', run: async () => signOut() },
-            ].map((item) => (
-              <button
-                key={item.label}
-                onClick={() => void item.run()}
-                className="focus-ignite flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-content hover:bg-content/[0.08]"
-              >
-                {item.icon ? <i className={`bi ${item.icon} text-content-muted`} aria-hidden="true" /> : <Spinner className="text-content-muted" />}
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
+          <Icon name="chevron-expand" className="text-[13px] text-content-muted" />
+        </button>
       )}
-    </div>
+    />
   );
 }

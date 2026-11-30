@@ -1,6 +1,9 @@
 import { idbGet, idbPut } from './idb';
 import type { ProviderId } from '@/shared/types';
 
+/** Provider API keys plus non-provider secrets (e.g. the Brave Search API key). */
+export type SecretId = ProviderId | 'brave-search';
+
 /**
  * Provider API keys, encrypted at rest with AES-256-GCM.
  *
@@ -23,7 +26,7 @@ interface EncryptedEntry {
   preview: string;
 }
 
-type SecretMap = Partial<Record<ProviderId, EncryptedEntry>>;
+type SecretMap = Partial<Record<SecretId, EncryptedEntry>>;
 
 const b64 = (buf: ArrayBuffer | Uint8Array) =>
   btoa(String.fromCharCode(...new Uint8Array(buf instanceof Uint8Array ? buf : new Uint8Array(buf))));
@@ -49,7 +52,7 @@ export function previewKey(apiKey: string): string {
   return k.length <= 8 ? '••••' : `${k.slice(0, 4)}…${k.slice(-4)}`;
 }
 
-export async function setProviderKey(provider: ProviderId, apiKey: string): Promise<void> {
+export async function setProviderKey(provider: SecretId, apiKey: string): Promise<void> {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },
@@ -61,7 +64,7 @@ export async function setProviderKey(provider: ProviderId, apiKey: string): Prom
   await chrome.storage.local.set({ [STORE_KEY]: map });
 }
 
-export async function getProviderKey(provider: ProviderId): Promise<string | null> {
+export async function getProviderKey(provider: SecretId): Promise<string | null> {
   const entry = (await readMap())[provider];
   if (!entry) return null;
   try {
@@ -77,14 +80,14 @@ export async function getProviderKey(provider: ProviderId): Promise<string | nul
   }
 }
 
-export async function removeProviderKey(provider: ProviderId): Promise<void> {
+export async function removeProviderKey(provider: SecretId): Promise<void> {
   const map = await readMap();
   delete map[provider];
   await chrome.storage.local.set({ [STORE_KEY]: map });
 }
 
 /** Provider id → masked preview, for display. */
-export async function listKeyPreviews(): Promise<Partial<Record<ProviderId, string>>> {
+export async function listKeyPreviews(): Promise<Partial<Record<SecretId, string>>> {
   const map = await readMap();
   return Object.fromEntries(Object.entries(map).map(([k, v]) => [k, v!.preview]));
 }

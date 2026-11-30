@@ -13,13 +13,18 @@
     "show_home_button": true,
     "theme": {
       "color_scheme2": 2,
-      "is_grayscale2": true
+      "follows_system_colors": false
     }
   },
   "side_panel": {
     "is_right_aligned": true
   },
   "extensions": {
-    "pinned_extensions": ["jlemfefmeapccchdbenfapijomhlbolj"]
+    "pinned_extensions": [
+      "jlemfefmeapccchdbenfapijomhlbolj"
+    ]
+  },
+  "bookmark_bar": {
+    "show_on_all_tabs": true
   }
 }

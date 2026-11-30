@@ -253,7 +253,7 @@ export async function streamChat(
   args: { message: string; threadId: string; mode: ChatMode; tone: Tone },
   handlers: StudioChatHandlers,
   signal: AbortSignal
-): Promise<{ provider?: string }> {
+): Promise<{ provider?: string; traceId?: string }> {
   const res = await request(
     '/api/chat',
     {
@@ -273,10 +273,12 @@ export async function streamChat(
     throw new StudioError(body.error ?? `Studio chat failed (${res.status}).`, res.status);
   }
   let provider: string | undefined;
+  let traceId: string | undefined;
   for await (const msg of readSse(res.body, signal)) {
     const data = safeJson(msg.data) as Record<string, unknown> | null;
     if (msg.event === 'meta') {
       provider = typeof data?.provider === 'string' ? data.provider : undefined;
+      traceId = typeof data?.traceId === 'string' ? data.traceId : undefined;
       handlers.onMeta?.({ provider, route: typeof data?.route === 'string' ? data.route : undefined });
     } else if (msg.event === 'token' && typeof data?.text === 'string') {
       handlers.onToken(data.text);
@@ -284,7 +286,26 @@ export async function streamChat(
       throw new StudioError(typeof data?.error === 'string' ? data.error : 'Studio chat failed.', 500);
     }
   }
-  return { provider };
+  return { provider, traceId };
+}
+
+// ---------------------------------------------------------------------------
+// Response feedback → the studio's Observability page
+
+/** 👍 = 1, 👎 = -1, clear = 0 (PATCH /api/observability/traces/[id]). */
+export async function rateTrace(traceId: string, rating: -1 | 0 | 1): Promise<void> {
+  await json(`/api/observability/traces/${encodeURIComponent(traceId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ rating }),
+  });
+}
+
+/** Implicit quality signals the studio tracks per response. */
+export async function traceSignal(traceId: string, signal: 'copied' | 'regenerated' | 'saved' | 'exported'): Promise<void> {
+  await json(`/api/observability/traces/${encodeURIComponent(traceId)}/signal`, {
+    method: 'POST',
+    body: JSON.stringify({ signal }),
+  }).catch(() => undefined);
 }
 
 function safeJson(s: string): unknown {

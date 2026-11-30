@@ -1,0 +1,16 @@
+# Copyright 2026 IgniteAI. All rights reserved.
+
+# IgniteAI's red/black palette for Chromium's native UI and WebUI pages.
+# Hooked into AddChromeColorMixers() by
+# chromium/patches/chrome-browser-ui-color-chrome_color_mixers.cc.patch.
+source_set("color") {
+  sources = [
+    "ignite_color_mixer.cc",
+    "ignite_color_mixer.h",
+  ]
+  deps = [
+    "//skia",
+    "//ui/color",
+    "//ui/color:color_provider_key",
+  ]
+}

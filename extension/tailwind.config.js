@@ -47,11 +47,6 @@ export default {
         spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
       keyframes: {
-        'ember-drift': {
-          '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)' },
-          '33%': { transform: 'translate3d(7%, -5%, 0) scale(1.1)' },
-          '66%': { transform: 'translate3d(-6%, 6%, 0) scale(0.94)' },
-        },
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
@@ -63,8 +58,6 @@ export default {
         blink: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } },
       },
       animation: {
-        'ember-drift': 'ember-drift 28s ease-in-out infinite',
-        'ember-drift-slow': 'ember-drift 41s ease-in-out infinite reverse',
         'fade-up': 'fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both',
         shimmer: 'shimmer 2.4s linear infinite',
         blink: 'blink 1s step-end infinite',

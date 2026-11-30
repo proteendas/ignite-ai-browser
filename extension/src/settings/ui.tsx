@@ -1,21 +1,22 @@
 import type { ReactNode } from 'react';
+import { Icon } from '@/ui/icons';
 
 export function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="mb-1">
-      <h1 className="font-display text-[28px] font-bold tracking-[-0.025em] text-content">{title}</h1>
-      <p className="mt-1 max-w-2xl text-[14px] text-content-muted">{subtitle}</p>
+      <h1 className="font-display text-[24px] font-semibold tracking-[-0.02em] text-content">{title}</h1>
+      <p className="mt-1 max-w-2xl text-[13.5px] text-content-muted">{subtitle}</p>
     </div>
   );
 }
 
 export function Card({ title, action, children, className = '' }: { title?: string; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`glass rounded-[24px] p-5 ${className}`}>
-      <div className="relative z-[2]">
+    <section className={`panel rounded-2xl p-5 ${className}`}>
+      <div>
         {(title || action) && (
           <div className="mb-4 flex items-center gap-3">
-            {title && <h2 className="flex-1 text-[14.5px] font-semibold text-content">{title}</h2>}
+            {title && <h2 className="flex-1 text-[14px] font-semibold text-content">{title}</h2>}
             {action}
           </div>
         )}
@@ -49,18 +50,18 @@ export function Segment<T extends string>({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="glass-chip inline-flex rounded-full p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-[10px] bg-content/[0.05] p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`focus-ignite inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-all duration-300 ${
-            value === o.value ? 'glass-ember' : 'text-content-muted hover:text-content'
+          className={`focus-ignite inline-flex h-7 items-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium transition-colors ${
+            value === o.value ? 'bg-surface-1 text-content shadow-[0_0_0_1px_rgb(var(--c-line)/0.08),0_1px_2px_rgb(0_0_0/0.12)]' : 'text-content-muted hover:text-content'
           }`}
         >
-          {o.icon && <i className={`bi ${o.icon}`} aria-hidden="true" />}
+          {o.icon && <Icon name={o.icon} />}
           {o.label}
         </button>
       ))}

@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/color/BUILD.gn b/chrome/browser/ui/color/BUILD.gn
+index b1ded40..8ded2e1 100644
+--- a/chrome/browser/ui/color/BUILD.gn
++++ b/chrome/browser/ui/color/BUILD.gn
+@@ -63,6 +63,7 @@ source_set("mixers") {
+     "//ui/color",
+     "//ui/color:color_provider_utils_internal",
+     "//ui/color:mixers",
++    "//ignite/browser/ui/color",
+   ]
+ 
+   if (is_android) {

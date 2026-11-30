@@ -1,4 +1,4 @@
-import type { AgentToolName, Settings } from '@/shared/types';
+import type { AgentToolName, PickedFile, Settings } from '@/shared/types';
 import { complete, resolveDirect, type LlmMessage, type ProviderRuntime } from '@/lib/llm';
 import { BrowserSession, TOOLS, TOOL_BY_NAME } from './tools';
 
@@ -21,6 +21,9 @@ export interface AgentStep {
   input: Record<string, unknown>;
   status: StepStatus;
   observation?: string;
+  /** Human-readable target names (element label / tab title) for display. */
+  target?: string;
+  target2?: string;
 }
 
 export type AgentEvent =
@@ -34,6 +37,8 @@ export type AgentEvent =
 export interface ApprovalDecision {
   approved: boolean;
   always?: boolean;
+  /** For upload_file: the file the user picked. */
+  file?: PickedFile;
 }
 
 export interface RunOptions {
@@ -61,6 +66,11 @@ function systemPrompt(maxSteps: number): string {
     '',
     'RULES:',
     '- Element indexes come from the most recent page snapshot only; they change after every action.',
+    '- Elements inside iframes are marked "(in frame: host)" and can be used like any other element.',
+    '- To work across tabs: list_tabs, read_tab to read one without switching, switch_tab to act in it.',
+    '  For comparisons, read each tab and finish with a Markdown table.',
+    '- upload_file lets the user choose the file; explain what file is needed in "purpose".',
+    '- If something loads asynchronously, use wait_for with text you expect to appear.',
     '- Plan in your first thought. Take one action at a time and wait for the observation.',
     `- You have at most ${maxSteps} steps. Prefer the fewest steps; finish as soon as the task is done.`,
     '- Side-effecting actions are shown to the user for approval. If one is rejected, respect it: try another way or finish.',
@@ -207,9 +217,11 @@ export async function runAgent(opts: RunOptions): Promise<void> {
         tool: spec.name,
         input: parsed.input,
         status: 'running',
+        ...(await session.describeTargets(spec.name, parsed.input)),
       };
 
-      const needsApproval = spec.sideEffect && !settings.agent.autoApprove[spec.name];
+      const needsApproval = spec.alwaysAsk || (spec.sideEffect && !settings.agent.autoApprove[spec.name]);
+      let pickedFile: PickedFile | undefined;
       if (needsApproval) {
         s.status = 'awaiting';
         onEvent({ type: 'step', step: { ...s } });
@@ -221,7 +233,8 @@ export async function runAgent(opts: RunOptions): Promise<void> {
           messages.push({ role: 'user', content: 'Observation: The user rejected this action. Do not retry it; try another approach or finish.' });
           continue;
         }
-        if (decision.always) {
+        pickedFile = decision.file;
+        if (decision.always && !spec.alwaysAsk) {
           settings.agent.autoApprove[spec.name] = true;
           opts.onAlwaysAllow(spec.name);
         }
@@ -231,7 +244,7 @@ export async function runAgent(opts: RunOptions): Promise<void> {
 
       let observation: string;
       try {
-        observation = await session.run(spec.name, parsed.input);
+        observation = await session.run(spec.name, parsed.input, pickedFile);
         s.status = 'done';
       } catch (err) {
         observation = `Tool failed: ${err instanceof Error ? err.message : String(err)}`;

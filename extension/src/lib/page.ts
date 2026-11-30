@@ -14,6 +14,26 @@ export function isAutomatable(url: string | undefined): boolean {
   return !/^https:\/\/(chrome\.google\.com\/webstore|chromewebstore\.google\.com)/.test(url);
 }
 
+export interface OpenTab {
+  id: number;
+  title: string;
+  url: string;
+}
+
+/** Web pages open in this window (the ones that can be read as context). */
+export async function listOpenTabs(): Promise<OpenTab[]> {
+  const tabs = await chrome.tabs.query({ currentWindow: true });
+  return tabs
+    .filter((t) => t.id !== undefined && isAutomatable(t.url))
+    .map((t) => ({ id: t.id!, title: t.title || t.url || 'Untitled', url: t.url! }));
+}
+
+/** Reads several tabs in parallel; tabs that can't be read are skipped. */
+export async function readTabs(tabIds: number[], limitEach = 8000): Promise<PageContext[]> {
+  const results = await Promise.all(tabIds.map((id) => readPage(id, limitEach).catch(() => null)));
+  return results.filter((p): p is PageContext => Boolean(p));
+}
+
 export async function activeTab(): Promise<chrome.tabs.Tab | undefined> {
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   return tab;

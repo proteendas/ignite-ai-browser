@@ -53,6 +53,23 @@ export async function appendDeviceMessages(id: string, messages: ChatMessageView
   await idbPut('threads', t);
 }
 
+/** Patches one stored message (rating, related questions…). */
+export async function updateDeviceMessage(threadId: string, messageId: string, patch: Partial<ChatMessageView>): Promise<void> {
+  const t = await idbGet<DeviceThread>('threads', threadId);
+  if (!t) return;
+  t.messages = t.messages.map((m) => (m.id === messageId ? { ...m, ...patch } : m));
+  await idbPut('threads', t);
+}
+
+/** Drops the last question + answer (used by "Rewrite"). */
+export async function removeLastExchange(threadId: string): Promise<void> {
+  const t = await idbGet<DeviceThread>('threads', threadId);
+  if (!t) return;
+  const lastUser = t.messages.map((m) => m.role).lastIndexOf('user');
+  if (lastUser >= 0) t.messages = t.messages.slice(0, lastUser);
+  await idbPut('threads', t);
+}
+
 export async function updateDeviceThread(id: string, patch: { title?: string; pinned?: boolean }): Promise<void> {
   const t = await idbGet<DeviceThread>('threads', id);
   if (!t) return;

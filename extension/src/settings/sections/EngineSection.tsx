@@ -9,6 +9,7 @@ import { engineOptions } from '@/ui/components/Composer';
 import { Spinner } from '@/ui/components/Glass';
 import { Button, Field, Select, inputClass } from '@/ui/components/controls';
 import { Card, Row, Segment, SectionHeader } from '../ui';
+import { Icon } from '@/ui/icons';
 
 const FIELD_LABEL: Record<NonNullable<ProviderInfo['fields']>[number], { label: string; placeholder: string }> = {
   baseUrl: { label: 'Base URL', placeholder: 'http://localhost:11434/v1' },
@@ -99,15 +100,15 @@ function ProviderCard({
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="focus-ignite flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left">
         <span
           className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-            configured ? 'bg-ignite/15 text-ignite-light' : 'bg-content/[0.07] text-content-muted'
+            configured ? 'bg-content/[0.08] text-content' : 'bg-content/[0.05] text-content-muted'
           }`}
         >
-          <i className={`bi ${p.kind === 'local' ? 'bi-pc-display' : 'bi-cloud'}`} aria-hidden="true" />
+          <Icon name={p.kind === 'local' ? 'pc-display' : 'cloud'} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 text-[13.5px] font-semibold text-content">
+          <span className="flex items-center gap-2 text-[13.5px] font-medium text-content">
             {p.label}
-            {settings.defaultProvider === p.id && <span className="rounded-full bg-ignite/15 px-1.5 py-px text-[10px] font-semibold text-ignite-light">Default</span>}
+            {settings.defaultProvider === p.id && <span className="rounded-md bg-content/[0.08] px-1.5 py-px text-[10.5px] font-medium text-content-muted">Default</span>}
           </span>
           <span className="block truncate text-[12px] text-content-muted">
             {p.kind === 'local'
@@ -124,7 +125,7 @@ function ProviderCard({
           </span>
         </span>
         <span className={`h-2 w-2 rounded-full ${configured ? 'bg-success' : 'bg-content/20'}`} aria-hidden="true" />
-        <i className={`bi bi-chevron-down text-[12px] text-content-muted transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        <Icon name="chevron-down" className={`text-[14px] text-content-muted transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -163,7 +164,7 @@ function ProviderCard({
                     Save
                   </Button>
                   {keyPreview && (
-                    <Button variant="ghost" icon="bi-trash3" aria-label="Remove key" onClick={() => void removeProviderKey(p.id)} />
+                    <Button variant="ghost" icon="trash3" aria-label="Remove key" onClick={() => void removeProviderKey(p.id)} />
                   )}
                 </div>
               </Field>
@@ -204,13 +205,13 @@ function ProviderCard({
                   onChange={(m) => void updateSettings({ providers: { [p.id]: { model: m } } })}
                   className="min-w-0 flex-1"
                 />
-                <Button variant="ghost" icon="bi-arrow-clockwise" aria-label="Refresh models" onClick={() => void loadModels(true)} />
+                <Button variant="ghost" icon="arrow-clockwise" aria-label="Refresh models" onClick={() => void loadModels(true)} />
               </div>
             </Field>
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" icon="bi-lightning-charge" onClick={() => void test()}>
+            <Button size="sm" icon="lightning-charge" onClick={() => void test()}>
               Test
             </Button>
             {settings.defaultProvider !== p.id && (
@@ -268,9 +269,9 @@ export function EngineSection({
             value={settings.connectionType}
             onChange={(connectionType) => void updateSettings({ connectionType })}
             options={[
-              { value: 'auto', label: 'Auto', icon: 'bi-shuffle' },
-              { value: 'local', label: 'Local', icon: 'bi-pc-display' },
-              { value: 'cloud', label: 'Cloud', icon: 'bi-cloud' },
+              { value: 'auto', label: 'Auto', icon: 'shuffle' },
+              { value: 'local', label: 'Local', icon: 'pc-display' },
+              { value: 'cloud', label: 'Cloud', icon: 'cloud' },
             ]}
           />
         </Row>

@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { STORAGE_KEYS } from '@/shared/defaults';
 import { openSettings } from '@/ui/components/Account';
 import { IconButton } from '@/ui/components/controls';
-import { EmberField, Logo } from '@/ui/components/Glass';
+import { Backdrop, Logo } from '@/ui/components/Glass';
 import { useAccount, useApplyTheme, useKeyPreviews, useSettings } from '@/ui/hooks';
 import { useChat } from '@/ui/useChat';
 import { AgentView } from './AgentView';
 import { AskView } from './AskView';
 import { useActiveTab } from './useActiveTab';
+import { Icon } from '@/ui/icons';
 
 type Mode = 'ask' | 'agent';
 
@@ -19,18 +20,18 @@ interface PendingPrompt {
   at: number;
 }
 
-/** Liquid-glass segmented control with a sliding lens. */
+/** Segmented control with a sliding glass indicator. */
 function Segmented({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
   const items: { id: Mode; label: string; icon: string }[] = [
-    { id: 'ask', label: 'Ask', icon: 'bi-chat-dots' },
-    { id: 'agent', label: 'Agent', icon: 'bi-magic' },
+    { id: 'ask', label: 'Ask', icon: 'chat-dots' },
+    { id: 'agent', label: 'Agent', icon: 'magic' },
   ];
   return (
-    <div role="tablist" aria-label="Assistant mode" className="glass-chip relative grid grid-cols-2 rounded-full p-1">
+    <div role="tablist" aria-label="Assistant mode" className="relative grid grid-cols-2 rounded-[10px] bg-content/[0.05] p-0.5">
       <span
         aria-hidden="true"
-        className="glass glass-refract absolute bottom-1 top-1 w-[calc(50%-4px)] rounded-full transition-transform duration-500 ease-spring"
-        style={{ transform: `translateX(${value === 'ask' ? '0' : '100%'})`, left: 4 }}
+        className="absolute bottom-0.5 top-0.5 w-[calc(50%-2px)] rounded-lg bg-surface-1 shadow-[0_0_0_1px_rgb(var(--c-line)/0.08),0_1px_3px_rgb(0_0_0/0.15)] transition-transform duration-300 ease-liquid"
+        style={{ transform: `translateX(${value === 'ask' ? '0' : '100%'})`, left: 2 }}
       />
       {items.map((it) => (
         <button
@@ -38,11 +39,11 @@ function Segmented({ value, onChange }: { value: Mode; onChange: (m: Mode) => vo
           role="tab"
           aria-selected={value === it.id}
           onClick={() => onChange(it.id)}
-          className={`focus-ignite relative z-[3] inline-flex h-7 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors ${
+          className={`focus-ignite relative inline-flex h-7 items-center justify-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium transition-colors ${
             value === it.id ? 'text-content' : 'text-content-muted hover:text-content'
           }`}
         >
-          <i className={`bi ${it.icon}`} aria-hidden="true" />
+          <Icon name={it.icon} className="text-[13px]" />
           {it.label}
         </button>
       ))}
@@ -92,16 +93,16 @@ export function App() {
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
-      <EmberField intensity={0.5} />
-      <header className="relative z-10 flex shrink-0 items-center gap-2 px-3 pb-2 pt-3">
-        <Logo size={26} />
+      <Backdrop />
+      <header className="relative z-10 flex h-12 shrink-0 items-center gap-2 border-b border-content/[0.07] px-3">
+        <Logo size={22} />
         <div className="min-w-0 flex-1">
           <Segmented value={mode} onChange={setMode} />
         </div>
         {mode === 'ask' && chat.messages.length > 0 && (
-          <IconButton icon="bi-pencil-square" label="New chat" onClick={() => chat.reset()} />
+          <IconButton icon="pencil-square" label="New chat" onClick={() => chat.reset()} />
         )}
-        <IconButton icon="bi-gear" label="Settings" onClick={() => openSettings()} />
+        <IconButton icon="gear" label="Settings" onClick={() => openSettings()} />
       </header>
       <div className="relative z-[1] flex min-h-0 flex-1 flex-col">
         {mode === 'ask' ? (
@@ -117,6 +118,10 @@ export function App() {
             setIncludePage={setIncludePage}
             autoSend={autoSend}
             onAutoSent={() => setAutoSend(false)}
+            onAct={(task) => {
+              setAgentSeed(task);
+              setMode('agent');
+            }}
           />
         ) : (
           <AgentView tab={tab} settings={settings} keys={keys} seed={agentSeed} />

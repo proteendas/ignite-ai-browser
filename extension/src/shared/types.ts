@@ -9,6 +9,8 @@ export type GlassLevel = 'subtle' | 'standard' | 'vivid';
 export type ConnectionType = 'cloud' | 'local' | 'auto';
 export type Tone = 'professional' | 'casual' | 'technical' | 'persuasive' | 'formal' | 'playful';
 export type SearchEngine = 'google' | 'duckduckgo' | 'bing' | 'brave';
+/** Where web results for answers come from. */
+export type SearchProvider = 'duckduckgo' | 'brave-api' | 'searxng';
 
 /** Same ids as IgniteAI Studio's providerAdapter, plus browser-local runtimes. */
 export type ProviderId =
@@ -58,10 +60,36 @@ export type AgentToolName =
   | 'select_option'
   | 'press_key'
   | 'scroll'
+  | 'hover'
+  | 'drag'
+  | 'upload_file'
+  | 'wait_for'
   | 'navigate'
   | 'go_back'
   | 'new_tab'
+  | 'list_tabs'
+  | 'read_tab'
+  | 'switch_tab'
+  | 'close_tab'
   | 'wait';
+
+/** A saved agent task that can be re-run with one click. */
+export interface AgentWorkflow {
+  id: string;
+  name: string;
+  task: string;
+  /** Optional page to open before the run starts. */
+  startUrl?: string;
+  createdAt: string;
+  lastRunAt?: string;
+}
+
+/** A file the user picked for an upload_file step (bytes as base64). */
+export interface PickedFile {
+  name: string;
+  type: string;
+  data: string;
+}
 
 export interface Settings {
   version: 1;
@@ -78,6 +106,9 @@ export interface Settings {
   /** Whether new chats search the web by default (Perplexity-style answers with sources). */
   webSearch: boolean;
   searchEngine: SearchEngine;
+  /** Backend for sourced answers + the Images/Videos tabs. Brave needs an API key (secrets: 'brave-search'). */
+  searchProvider: SearchProvider;
+  searxngUrl: string;
   agent: {
     maxSteps: number;
     /** Tools that run without asking. Synced to the studio as `browser.<tool>` autoApprove keys. */
@@ -115,6 +146,28 @@ export interface Source {
   snippet: string;
   /** Readable text pulled from the page, fed to the model (not shown in full). */
   excerpt?: string;
+  /** The page's preview image (og:image), used by the Images tab. */
+  image?: string;
+}
+
+export interface MediaImage {
+  src: string;
+  thumbnail: string;
+  title: string;
+  pageUrl: string;
+}
+
+export interface MediaVideo {
+  url: string;
+  title: string;
+  thumbnail?: string;
+  publisher?: string;
+  duration?: string;
+}
+
+export interface Attachment {
+  name: string;
+  text: string;
 }
 
 export interface PageContext {
@@ -139,9 +192,17 @@ export interface ChatMessageView {
   content: string;
   sources?: Source[];
   page?: { url: string; title: string };
+  /** Tabs attached as context. */
+  tabs?: { url: string; title: string }[];
   provider?: string;
   model?: string;
   createdAt?: string;
+  /** IgniteAI Studio observability trace (account answers) — used for 👍/👎 and signals. */
+  traceId?: string;
+  rating?: -1 | 0 | 1;
+  /** Suggested follow-up questions. */
+  related?: string[];
+  attachments?: { name: string }[];
 }
 
 export interface ThreadView {
@@ -159,6 +220,11 @@ export interface ChatRequest {
   mode?: ChatMode;
   web?: boolean;
   page?: PageContext;
+  /** Several open tabs attached with @ (multi-tab context). */
+  pages?: PageContext[];
+  attachments?: Attachment[];
+  /** Re-answer the thread's last question (replaces the previous answer on this device). */
+  rewrite?: boolean;
 }
 
 export type ChatEvent =
@@ -166,5 +232,6 @@ export type ChatEvent =
   | { type: 'status'; text: string }
   | { type: 'sources'; sources: Source[] }
   | { type: 'token'; text: string }
-  | { type: 'done'; provider?: string; model?: string; engine: 'studio' | 'direct' }
+  | { type: 'done'; provider?: string; model?: string; engine: 'studio' | 'direct'; traceId?: string }
+  | { type: 'related'; questions: string[] }
   | { type: 'error'; error: string };
