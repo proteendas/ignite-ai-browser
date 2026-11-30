@@ -5,7 +5,8 @@
 # progress as an artifact, and the next stage resumes from it. Once compiled,
 # the stage that finishes packages dist/IgniteAI-Browser-<ver>-win-x64.zip.
 #
-# Free and unlimited for public repositories; on private repositories every
+# Everything lives on D: (the hosted image leaves ~26 GB free on C: but ~220 GB
+# on D:). Free and unlimited for public repositories; on private repositories every
 # stage uses Actions minutes (Windows minutes count double).
 
 name: Build Windows
@@ -26,9 +27,11 @@ permissions:
   contents: write
 
 env:
-  IGNITE_CHROMIUM_ROOT: C:\ch
+  IGNITE_CHROMIUM_ROOT: D:\ch
   DEPOT_TOOLS_WIN_TOOLCHAIN: "0"
   PYTHONUNBUFFERED: "1"
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
 
 jobs:
   stage-1:
@@ -68,12 +71,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -91,12 +94,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -114,12 +117,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -137,12 +140,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -160,12 +163,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -183,12 +186,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -206,12 +209,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -229,12 +232,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 
@@ -252,12 +255,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chromium-build-state
-          path: C:\state
+          path: D:\state
       - name: Restore build state
         run: |
           New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
-          7z x C:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
-          Remove-Item -Recurse -Force C:\state
+          7z x D:\state\chromium.7z.001 "-o$env:IGNITE_CHROMIUM_ROOT" -y | Select-Object -Last 3
+          Remove-Item -Recurse -Force D:\state
       - id: stage
         uses: ./.github/actions/win-stage
 

@@ -39,7 +39,10 @@ def host_cpu() -> str:
 
 
 def log(msg: str) -> None:
-    print(f"\033[1;31m▸\033[0m {msg}", flush=True)
+    try:
+        print(f"\033[1;31m▸\033[0m {msg}", flush=True)
+    except UnicodeEncodeError:  # legacy Windows console code pages (cp1252)
+        print(f"> {msg}", flush=True)
 
 
 def die(msg: str) -> "None":
