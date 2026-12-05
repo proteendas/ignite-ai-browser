@@ -94,7 +94,7 @@ jobs:
   stage-2:
     name: Stage 2 · resume compile
     needs: stage-1
-    if: needs.stage-1.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-1.result == 'success' && needs.stage-1.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -114,7 +114,7 @@ jobs:
   stage-3:
     name: Stage 3 · resume compile
     needs: stage-2
-    if: needs.stage-2.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-2.result == 'success' && needs.stage-2.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -134,7 +134,7 @@ jobs:
   stage-4:
     name: Stage 4 · resume compile
     needs: stage-3
-    if: needs.stage-3.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-3.result == 'success' && needs.stage-3.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -154,7 +154,7 @@ jobs:
   stage-5:
     name: Stage 5 · resume compile
     needs: stage-4
-    if: needs.stage-4.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-4.result == 'success' && needs.stage-4.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -174,7 +174,7 @@ jobs:
   stage-6:
     name: Stage 6 · resume compile
     needs: stage-5
-    if: needs.stage-5.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-5.result == 'success' && needs.stage-5.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -194,7 +194,7 @@ jobs:
   stage-7:
     name: Stage 7 · resume compile
     needs: stage-6
-    if: needs.stage-6.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-6.result == 'success' && needs.stage-6.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -214,7 +214,7 @@ jobs:
   stage-8:
     name: Stage 8 · resume compile
     needs: stage-7
-    if: needs.stage-7.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-7.result == 'success' && needs.stage-7.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -234,7 +234,7 @@ jobs:
   stage-9:
     name: Stage 9 · resume compile
     needs: stage-8
-    if: needs.stage-8.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-8.result == 'success' && needs.stage-8.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -254,7 +254,7 @@ jobs:
   stage-10:
     name: Stage 10 · resume compile
     needs: stage-9
-    if: needs.stage-9.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-9.result == 'success' && needs.stage-9.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -274,7 +274,7 @@ jobs:
   stage-11:
     name: Stage 11 · resume compile
     needs: stage-10
-    if: needs.stage-10.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-10.result == 'success' && needs.stage-10.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -294,7 +294,7 @@ jobs:
   stage-12:
     name: Stage 12 · resume compile
     needs: stage-11
-    if: needs.stage-11.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-11.result == 'success' && needs.stage-11.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -314,7 +314,7 @@ jobs:
   stage-13:
     name: Stage 13 · resume compile
     needs: stage-12
-    if: needs.stage-12.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-12.result == 'success' && needs.stage-12.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -334,7 +334,7 @@ jobs:
   stage-14:
     name: Stage 14 · resume compile
     needs: stage-13
-    if: needs.stage-13.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-13.result == 'success' && needs.stage-13.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -354,7 +354,7 @@ jobs:
   stage-15:
     name: Stage 15 · resume compile
     needs: stage-14
-    if: needs.stage-14.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-14.result == 'success' && needs.stage-14.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:
@@ -374,7 +374,7 @@ jobs:
   stage-16:
     name: Stage 16 · resume compile
     needs: stage-15
-    if: needs.stage-15.outputs.done != 'true'
+    if: ${{ !cancelled() && needs.stage-15.result == 'success' && needs.stage-15.outputs.done != 'true' }}
     runs-on: windows-2025
     timeout-minutes: 359
     outputs:

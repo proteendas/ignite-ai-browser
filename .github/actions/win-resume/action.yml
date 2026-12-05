@@ -115,8 +115,22 @@ runs:
         "ok=false" >> $env:GITHUB_OUTPUT
         exit 0
 
+    # States saved by earlier versions lack some source directories GN needs; this fetches them
+    # (and does nothing when `gn gen` already works). It also re-runs GN once, which is cheap.
+    - name: Repair missing source directories
+      id: repair
+      if: steps.extract.outputs.ok == 'true' && (inputs.update != 'true' || steps.update.outputs.ok == 'true')
+      shell: pwsh
+      run: |
+        python scripts/repair_tree.py
+        if ($LASTEXITCODE -eq 0) { "ok=true" >> $env:GITHUB_OUTPUT } else {
+          Write-Host "::warning::The saved tree could not be repaired; starting from scratch instead."
+          "ok=false" >> $env:GITHUB_OUTPUT
+        }
+        exit 0
+
     - name: Discard an unusable saved tree
-      if: steps.find.outputs.name != '' && (steps.download.outputs.ok != 'true' || steps.extract.outputs.ok != 'true' || (inputs.update == 'true' && steps.update.outputs.ok != 'true'))
+      if: steps.find.outputs.name != '' && (steps.download.outputs.ok != 'true' || steps.extract.outputs.ok != 'true' || (inputs.update == 'true' && steps.update.outputs.ok != 'true') || steps.repair.outputs.ok != 'true')
       shell: pwsh
       run: |
         Remove-Item $env:IGNITE_CHROMIUM_ROOT -Recurse -Force -ErrorAction SilentlyContinue
@@ -130,10 +144,11 @@ runs:
         DL: ${{ steps.download.outputs.ok }}
         EX: ${{ steps.extract.outputs.ok }}
         UP: ${{ steps.update.outputs.ok }}
+        RP: ${{ steps.repair.outputs.ok }}
         UPDATE: ${{ inputs.update }}
         REQUIRED: ${{ inputs.required }}
       run: |
-        $ok = ($env:FOUND -ne '') -and ($env:DL -eq 'true') -and ($env:EX -eq 'true') -and (($env:UPDATE -ne 'true') -or ($env:UP -eq 'true'))
+        $ok = ($env:FOUND -ne '') -and ($env:DL -eq 'true') -and ($env:EX -eq 'true') -and (($env:UPDATE -ne 'true') -or ($env:UP -eq 'true')) -and ($env:RP -eq 'true')
         "reused=$($ok.ToString().ToLower())" >> $env:GITHUB_OUTPUT
         if ($ok) { Write-Host "Resuming from $($env:FOUND)" }
         elseif ($env:REQUIRED -eq 'true') { Write-Host "::error::No usable saved build state to resume from."; exit 1 }

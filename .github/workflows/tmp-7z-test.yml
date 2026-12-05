@@ -1,0 +1,24 @@
+name: tmp 7z test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: windows-2025
+    steps:
+      - shell: pwsh
+        run: |
+          $root = 'D:\ch'; $state = 'D:\state'
+          $dirs = 'src\.git','src\third_party\blink\web_tests','src\third_party\blink\tools\blinkpy\web_tests','src\x\.git','src\out\Ignite'
+          foreach ($d in $dirs) { New-Item -ItemType Directory -Force "$root\$d" | Out-Null; 'a' | Set-Content "$root\$d\f.txt" }
+          New-Item -ItemType Directory -Force $state | Out-Null
+          $zip = Join-Path $state 'chromium-state.zip'
+          7z a -tzip $zip "$root\src" '-mx=1' '-mmt=on' '-mtc=on' '-xr!.git' '-x!src\third_party\blink\web_tests' | Select-Object -Last 3
+          7z l $zip
+          Remove-Item $root -Recurse -Force
+          7z x $zip "-o$root" -y -bso0 -bsp0
+          Get-ChildItem $root -Recurse -File | ForEach-Object FullName
+          if (Test-Path "$root\src\third_party\blink\web_tests") { throw "blink web_tests should be excluded" }
+          if (-not (Test-Path "$root\src\third_party\blink\tools\blinkpy\web_tests\f.txt")) { throw "blinkpy web_tests must be kept" }
+          if ((Test-Path "$root\src\.git") -or (Test-Path "$root\src\x\.git")) { throw ".git must be excluded" }
+          if (-not (Test-Path "$root\src\out\Ignite\f.txt")) { throw "out missing" }
+          Write-Host "ALL GOOD"
+          exit 0

@@ -73,14 +73,15 @@ runs:
       if: steps.compile.outputs.done != 'true' && inputs.save-state == 'true'
       shell: pwsh
       run: |
-        # One zip of the whole tree, minus git metadata and web tests (not needed to keep building).
+        # One zip of the whole tree, minus git metadata and Blink's web test suite (not needed to build).
+        # Only that exact directory is excluded: other 'web_tests' folders hold sources GN reads.
         # ninja keeps its own progress log inside out/Ignite, which is part of the tree.
         Start-Sleep -Seconds 5
         $zip = Join-Path $env:IGNITE_STATE 'chromium-state.zip'
         Remove-Item $zip -ErrorAction SilentlyContinue
         $sw = [Diagnostics.Stopwatch]::StartNew()
         # Every switch is quoted: unquoted, PowerShell mangles '-xr!.git' and 7-Zip aborts with "Too short switch".
-        7z a -tzip $zip "$env:IGNITE_CHROMIUM_ROOT\src" '-mx=1' '-mmt=on' '-mtc=on' '-xr!.git' '-xr!web_tests' | Select-Object -Last 4
+        7z a -tzip $zip "$env:IGNITE_CHROMIUM_ROOT\src" '-mx=1' '-mmt=on' '-mtc=on' '-xr!.git' '-x!src\third_party\blink\web_tests' | Select-Object -Last 4
         # Exit code 1 = warnings only (e.g. dangling symlinks left by gclient that cannot be read); the archive is complete.
         if ($LASTEXITCODE -gt 1) { throw "7z failed with exit code $LASTEXITCODE" }
         if (-not (Test-Path $zip)) { throw "7z did not create $zip" }
