@@ -87,7 +87,7 @@ runs:
         if (-not $zip) { Write-Host "::warning::No chromium-state.zip in the download"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
         $sw = [Diagnostics.Stopwatch]::StartNew()
         7z x $zip.FullName "-o$env:IGNITE_CHROMIUM_ROOT" -y -bso0 -bsp0
-        if ($LASTEXITCODE -ne 0) { Write-Host "::warning::7z extraction failed ($LASTEXITCODE)"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        if ($LASTEXITCODE -gt 1) { Write-Host "::warning::7z extraction failed ($LASTEXITCODE)"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
         Remove-Item $env:IGNITE_STATE -Recurse -Force -ErrorAction SilentlyContinue   # free the space
         New-Item -ItemType Directory -Force $env:IGNITE_STATE | Out-Null
         Write-Host ("Extracted in {0:n1} min" -f $sw.Elapsed.TotalMinutes)
