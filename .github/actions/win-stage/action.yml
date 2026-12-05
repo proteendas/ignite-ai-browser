@@ -79,7 +79,8 @@ runs:
         $zip = Join-Path $env:IGNITE_STATE 'chromium-state.zip'
         Remove-Item $zip -ErrorAction SilentlyContinue
         $sw = [Diagnostics.Stopwatch]::StartNew()
-        7z a -tzip $zip "$env:IGNITE_CHROMIUM_ROOT\src" -mx=1 -mmt=on -mtc=on -xr!.git -xr!web_tests | Select-Object -Last 4
+        # Every switch is quoted: unquoted, PowerShell mangles '-xr!.git' and 7-Zip aborts with "Too short switch".
+        7z a -tzip $zip "$env:IGNITE_CHROMIUM_ROOT\src" '-mx=1' '-mmt=on' '-mtc=on' '-xr!.git' '-xr!web_tests' | Select-Object -Last 4
         if ($LASTEXITCODE -ne 0) { throw "7z failed with exit code $LASTEXITCODE" }
         Write-Host ("Zipped in {0:n0} min" -f $sw.Elapsed.TotalMinutes)
         Get-ChildItem $env:IGNITE_STATE | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
