@@ -59,6 +59,7 @@ runs:
         }
         "name=$found"  >> $env:GITHUB_OUTPUT
         "run=$runId"   >> $env:GITHUB_OUTPUT
+        exit 0
 
     - name: Download the saved state
       id: download
@@ -77,6 +78,7 @@ runs:
         Write-Host ("Downloaded in {0:n1} min" -f $sw.Elapsed.TotalMinutes)
         Get-ChildItem $env:IGNITE_STATE -Recurse -File | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
         "ok=true" >> $env:GITHUB_OUTPUT
+        exit 0
 
     - name: Extract the saved state
       id: extract
@@ -97,6 +99,7 @@ runs:
         $log = "$env:IGNITE_CHROMIUM_ROOT\src\out\Ignite\.ninja_log"
         if (Test-Path $log) { Write-Host ("Restored .ninja_log has {0} entries" -f (Get-Content $log).Count) }
         "ok=true" >> $env:GITHUB_OUTPUT
+        exit 0
 
     # Bring the restored tree up to date with this commit: only changed patches/files are touched,
     # so ninja recompiles just what depends on them. Exit 10/12 = cannot be updated safely.
