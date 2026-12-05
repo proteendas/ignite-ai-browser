@@ -3,8 +3,14 @@
 # Chromium takes far longer than the 6-hour job limit on a hosted runner, so the
 # build runs as a chain of up to 16 stages. Each compiles for ~5 hours, saves the
 # whole tree as one zip artifact, and the next stage restores it and resumes
-# (ninja continues from its own log). Expect roughly 1.5 to 3+ days end to end.
+# (ninja continues from its own log). Expect roughly 10 to 20 hours end to end.
 # The stage that finishes packages the installer and a portable zip.
+#
+# Failures never lose progress: whenever a stage stops (time limit OR a build
+# error) its tree is saved first. Run this workflow again and stage 1 restores
+# the newest saved tree from ANY earlier run, applies your fixes to it in place
+# (only changed files are touched) and keeps compiling from where it stopped.
+# Set "start_fresh" to ignore saved states.
 #
 # A preflight job runs first and stops the run early if the environment, the
 # patches or our C++ would fail. Free and unlimited on public repositories.
@@ -15,9 +21,13 @@ on:
   workflow_dispatch:
     inputs:
       preflight:
-        description: Run the preflight checks first (recommended)
+        description: Run the preflight checks first (recommended for a fresh start)
         type: boolean
         default: true
+      start_fresh:
+        description: Ignore saved build states from earlier runs and start from scratch
+        type: boolean
+        default: false
       publish:
         description: Publish the packages as a GitHub Release when done
         type: boolean
@@ -29,6 +39,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
 
 env:
   DEPOT_TOOLS_WIN_TOOLCHAIN: "0"
@@ -44,7 +55,7 @@ jobs:
       roundtrip: false
 
   stage-1:
-    name: Stage 1 · sync, patch, compile
+    name: Stage 1 · resume or start, compile
     needs: preflight
     if: always() && !cancelled() && (needs.preflight.result == 'success' || needs.preflight.result == 'skipped')
     runs-on: windows-2025
@@ -59,14 +70,26 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: extension/package-lock.json
+      - name: Resume from the newest saved state (any earlier run)
+        id: resume
+        if: ${{ !inputs.start_fresh }}
+        uses: ./.github/actions/win-resume
+        with:
+          scope: any-run
+          update: 'true'
       - name: Fetch Chromium (pinned tag, no history)
+        if: steps.resume.outputs.reused != 'true'
         run: python scripts/sync.py
       - name: Apply IgniteAI (overlay, extension, patches, branding)
+        if: steps.resume.outputs.reused != 'true'
         run: python scripts/apply.py
       - name: Configure (gn gen)
+        if: steps.resume.outputs.reused != 'true'
         run: python scripts/build.py --no-build
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s1
 
   stage-2:
     name: Stage 2 · resume compile
@@ -79,9 +102,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s2
 
   stage-3:
     name: Stage 3 · resume compile
@@ -94,9 +122,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s3
 
   stage-4:
     name: Stage 4 · resume compile
@@ -109,9 +142,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s4
 
   stage-5:
     name: Stage 5 · resume compile
@@ -124,9 +162,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s5
 
   stage-6:
     name: Stage 6 · resume compile
@@ -139,9 +182,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s6
 
   stage-7:
     name: Stage 7 · resume compile
@@ -154,9 +202,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s7
 
   stage-8:
     name: Stage 8 · resume compile
@@ -169,9 +222,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s8
 
   stage-9:
     name: Stage 9 · resume compile
@@ -184,9 +242,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s9
 
   stage-10:
     name: Stage 10 · resume compile
@@ -199,9 +262,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s10
 
   stage-11:
     name: Stage 11 · resume compile
@@ -214,9 +282,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s11
 
   stage-12:
     name: Stage 12 · resume compile
@@ -229,9 +302,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s12
 
   stage-13:
     name: Stage 13 · resume compile
@@ -244,9 +322,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s13
 
   stage-14:
     name: Stage 14 · resume compile
@@ -259,9 +342,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s14
 
   stage-15:
     name: Stage 15 · resume compile
@@ -274,9 +362,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s15
 
   stage-16:
     name: Stage 16 · resume compile
@@ -289,9 +382,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: ./.github/actions/win-resume
+        with:
+          scope: this-run
+          required: 'true'
       - id: stage
         uses: ./.github/actions/win-stage
+        with:
+          state-label: s16
 
   release:
     name: Publish

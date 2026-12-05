@@ -1,8 +1,9 @@
 name: Windows build stage
 description: >
   Compiles until shortly before the 6-hour job limit. If the build finishes it
-  packages the browser (installer + portable zip); otherwise it saves the whole
-  tree as one zip so the next stage resumes exactly where this one stopped.
+  packages the browser (installer + portable zip). In every other case — the
+  deadline, a build error, anything — it saves the whole tree as one zip first,
+  so a later stage or a brand-new run resumes exactly where this one stopped.
 inputs:
   deadline-seconds:
     description: Stop compiling after this many seconds (empty = automatic, based on the job start time)
@@ -12,6 +13,18 @@ inputs:
     description: Package and upload the browser if the build finishes
     required: false
     default: 'true'
+  save-state:
+    description: Save the tree when the build did not finish (disable only for tests)
+    required: false
+    default: 'true'
+  state-name:
+    description: Prefix of the saved-state artifact name
+    required: false
+    default: chromium-build-state
+  state-label:
+    description: Label of this stage in the artifact name (s1, s2, …)
+    required: false
+    default: s1
 outputs:
   done:
     description: "'true' once the build has completed (and been packaged)"
@@ -19,6 +32,7 @@ outputs:
 runs:
   using: composite
   steps:
+    # This step never fails: whatever happens, the next steps get to save the progress.
     - name: Compile (resumable)
       id: compile
       shell: pwsh
@@ -37,9 +51,9 @@ runs:
         python scripts/build.py --skip-configure --timeout $budget
         $code = $LASTEXITCODE
         Write-Host "build.py exit code: $code"
-        if ($code -eq 0) { "done=true" >> $env:GITHUB_OUTPUT }
-        elseif ($code -eq 3) { "done=false" >> $env:GITHUB_OUTPUT }
-        else { exit $code }
+        "code=$code" >> $env:GITHUB_OUTPUT
+        if ($code -eq 0) { "done=true" >> $env:GITHUB_OUTPUT } else { "done=false" >> $env:GITHUB_OUTPUT }
+        exit 0
 
     - name: Package
       if: steps.compile.outputs.done == 'true' && inputs.package == 'true'
@@ -56,11 +70,11 @@ runs:
         if-no-files-found: error
 
     - name: Save build state
-      if: steps.compile.outputs.done != 'true'
+      if: steps.compile.outputs.done != 'true' && inputs.save-state == 'true'
       shell: pwsh
       run: |
         # One zip of the whole tree, minus git metadata and web tests (not needed to keep building).
-        # The tree is saved as it stands; ninja resumes from its own log inside out/Ignite.
+        # ninja keeps its own progress log inside out/Ignite, which is part of the tree.
         Start-Sleep -Seconds 5
         $zip = Join-Path $env:IGNITE_STATE 'chromium-state.zip'
         Remove-Item $zip -ErrorAction SilentlyContinue
@@ -70,13 +84,22 @@ runs:
         Write-Host ("Zipped in {0:n0} min" -f $sw.Elapsed.TotalMinutes)
         Get-ChildItem $env:IGNITE_STATE | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
 
+    # A unique name per run, attempt and stage: a failed upload can never destroy an earlier save.
     - name: Upload build state
-      if: steps.compile.outputs.done != 'true'
+      if: steps.compile.outputs.done != 'true' && inputs.save-state == 'true'
       uses: actions/upload-artifact@v4
       with:
-        name: chromium-build-state
+        name: ${{ inputs.state-name }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.state-label }}
         path: ${{ env.IGNITE_STATE }}\chromium-state.zip
         compression-level: 0
-        overwrite: true
-        retention-days: 3
+        retention-days: 7
         if-no-files-found: error
+
+    - name: Fail the job if the build itself failed
+      if: steps.compile.outputs.code != '0' && steps.compile.outputs.code != '3'
+      shell: pwsh
+      env:
+        BUILD_CODE: ${{ steps.compile.outputs.code }}
+      run: |
+        Write-Host "::error::The build failed (exit code $env:BUILD_CODE). Progress was saved; fix the problem and run the workflow again — it resumes from this point."
+        exit 1

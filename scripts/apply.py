@@ -10,11 +10,24 @@ Idempotent — every run first restores the files it touches, then:
     python3 scripts/apply.py            # full apply
     python3 scripts/apply.py --check    # only verify patches apply (for rebases / CI)
     python3 scripts/apply.py --skip-extension-build   # reuse extension/dist as-is
+
+Resuming a saved build (CI):
+    python3 scripts/apply.py --update-in-place
+        Brings an already-patched tree (restored from a saved build, no .git)
+        up to date with this repo: reverses patches that changed or were
+        removed, applies new/changed ones, syncs the overlay, the extension and
+        branding — touching only files whose content actually differs, so
+        ninja recompiles just those. Exit codes: 10 = the saved tree can't be
+        reused (Chromium version or build args changed), 12 = a patch could not
+        be updated in place.
 """
 
 from __future__ import annotations
 
 import argparse
+import filecmp
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -24,7 +37,9 @@ from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
 from common import (
+    ARGS_DIR,
     BRANDING_DIR,
+    CHROMIUM_VERSION,
     EXTENSION_DIR,
     OVERLAY_DIR,
     PATCHES_DIR,
@@ -37,6 +52,8 @@ from common import (
 )
 
 THEME_DIR = Path("chrome/app/theme/chromium")
+EXIT_INCOMPATIBLE = 10
+EXIT_PATCH_FAILED = 12
 PRODUCT_NAME = "IgniteAI Browser"
 
 
@@ -135,9 +152,14 @@ def write_grd(ext_dir: Path) -> None:
   </release>
 </grit>
 """
-    (ext_dir / "resources.grd").write_bytes(grd.encode("utf-8"))
     if len(files) > 500:
         die("More than 500 extension files — raise the range in tools-gritsettings-resource_ids.spec.patch.")
+    target = ext_dir / "resources.grd"
+    data = grd.encode("utf-8")
+    if target.exists() and target.read_bytes() == data:
+        log(f"resources.grd unchanged ({len(files)} extension files)")
+        return
+    target.write_bytes(data)
     log(f"Packed {len(files)} extension files into resources.grd")
 
 
@@ -210,29 +232,134 @@ def build_assets_car(theme: Path) -> None:
         shutil.copy2(out / "Assets.car", theme / "mac/Assets.car")
 
 
+def copy_if_changed(src: Path, dest: Path) -> bool:
+    """Copies src to dest unless dest already has identical bytes (keeps mtimes, so ninja skips it)."""
+    if dest.exists() and filecmp.cmp(src, dest, shallow=False):
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
+    return True
+
+
 def apply_branding() -> None:
     log("Applying branding")
     theme = src_dir() / THEME_DIR
-    shutil.copy2(BRANDING_DIR / "BRANDING", theme / "BRANDING")
-    shutil.copy2(BRANDING_DIR / "source/logo.svg", theme / "product_logo.svg")
+    changed = 0
+    changed += copy_if_changed(BRANDING_DIR / "BRANDING", theme / "BRANDING")
+    changed += copy_if_changed(BRANDING_DIR / "source/logo.svg", theme / "product_logo.svg")
     for f in (BRANDING_DIR / "chromium").rglob("*"):
         if f.is_file():
-            dest = theme / f.relative_to(BRANDING_DIR / "chromium")
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(f, dest)
+            changed += copy_if_changed(f, theme / f.relative_to(BRANDING_DIR / "chromium"))
     for ico in ("app_list.ico", "chromium_doc.ico"):
         if (theme / "win" / ico).exists():
-            shutil.copy2(BRANDING_DIR / "chromium/win/chromium.ico", theme / "win" / ico)
+            changed += copy_if_changed(BRANDING_DIR / "chromium/win/chromium.ico", theme / "win" / ico)
     if host_platform() == "mac":
         build_assets_car(theme)
     rewrite_strings()
+    log(f"Branding: {changed} file(s) updated")
+
+
+# ---------------------------------------------------------------------------
+# Saved-tree bookkeeping and in-place updates
+
+
+def applied_dir() -> Path:
+    return src_dir() / "ignite" / ".applied"
+
+
+def args_hash() -> str:
+    h = hashlib.sha256()
+    for f in sorted(ARGS_DIR.glob("*.gn")):
+        h.update(f.name.encode() + b"\0" + f.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
+def record_applied() -> None:
+    """Remembers exactly which patches/args this tree was built from (it is saved with the tree)."""
+    d = applied_dir()
+    shutil.rmtree(d, ignore_errors=True)
+    (d / "patches").mkdir(parents=True)
+    for p in patches():
+        (d / "patches" / p.name).write_bytes(patch_bytes(p))
+    (d / "info.json").write_text(json.dumps({"chromium_version": CHROMIUM_VERSION, "args_hash": args_hash()}, indent=2))
+
+
+def sync_tree(src: Path, dst: Path, keep=lambda rel: False) -> tuple[int, int]:
+    """Makes dst match src, touching only files that differ. `keep(rel)` protects generated files in dst.
+    Returns (written, removed)."""
+    written = removed = 0
+    wanted: set[Path] = set()
+    for f in src.rglob("*"):
+        if f.is_file():
+            rel = f.relative_to(src)
+            wanted.add(rel)
+            written += copy_if_changed(f, dst / rel)
+    if dst.exists():
+        for f in list(dst.rglob("*")):
+            rel = f.relative_to(dst)
+            if f.is_file() and rel not in wanted and not keep(rel):
+                f.unlink()
+                removed += 1
+    return written, removed
+
+
+def _generated_in_overlay(rel: Path) -> bool:
+    """Files under src/ignite that are generated, not copied from chromium/overlay/ignite."""
+    return rel.parts[0] == ".applied" or rel.parts[:2] == ("extension", "dist") or rel == Path("extension/resources.grd")
+
+
+def update_in_place(skip_extension_build: bool) -> None:
+    info_file = applied_dir() / "info.json"
+    if not info_file.exists():
+        print("Saved tree has no apply record; it cannot be updated in place.")
+        raise SystemExit(EXIT_INCOMPATIBLE)
+    info = json.loads(info_file.read_text())
+    if info.get("chromium_version") != CHROMIUM_VERSION or info.get("args_hash") != args_hash():
+        print(f"Saved tree was built with Chromium {info.get('chromium_version')} and different build args; starting fresh is required.")
+        raise SystemExit(EXIT_INCOMPATIBLE)
+
+    # 1. Patches: reverse the ones that changed or disappeared, then apply new/changed ones.
+    old = {p.name: p.read_bytes() for p in sorted((applied_dir() / "patches").glob("*.patch"))}
+    new = {p.name: patch_bytes(p) for p in patches()}
+    stale = [n for n in old if new.get(n) != old[n]]
+    fresh = [n for n in new if old.get(n) != new[n]]
+    log(f"Patches: {len(stale)} to reverse, {len(fresh)} to apply, {len(new) - len(fresh)} unchanged")
+    for name in reversed(sorted(stale)):
+        res = subprocess.run(["git", "apply", "-R", "--whitespace=nowarn", "-"], cwd=src_dir(), input=old[name], capture_output=True)
+        if res.returncode:
+            print(f"Could not reverse {name}:\n{res.stderr.decode(errors='replace')}")
+            raise SystemExit(EXIT_PATCH_FAILED)
+        print(f"  reversed {name}")
+    for name in sorted(fresh):
+        res = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=src_dir(), input=new[name], capture_output=True)
+        if res.returncode:
+            print(f"{name} does not apply to the saved tree:\n{res.stderr.decode(errors='replace')}")
+            raise SystemExit(EXIT_PATCH_FAILED)
+        print(f"  applied  {name}")
+
+    # 2. Overlay (our own sources), extension and branding — only files that differ.
+    w, r_ = sync_tree(OVERLAY_DIR / "ignite", src_dir() / "ignite", keep=_generated_in_overlay)
+    log(f"Overlay: {w} file(s) written, {r_} removed")
+    dist = build_extension(skip_extension_build)
+    w, r_ = sync_tree(dist, src_dir() / "ignite/extension/dist")
+    log(f"Extension: {w} file(s) written, {r_} removed")
+    write_grd(src_dir() / "ignite/extension")
+    apply_branding()
+
+    record_applied()
+    log("Saved tree is up to date with this repository")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="only verify that the patches apply")
     ap.add_argument("--skip-extension-build", action="store_true", help="reuse extension/dist")
+    ap.add_argument("--update-in-place", action="store_true", help="update an already-patched tree restored from a saved build")
     args = ap.parse_args()
+
+    if args.update_in_place:
+        update_in_place(args.skip_extension_build)
+        return
 
     if not (src_dir() / ".git").exists():
         die(f"No Chromium checkout at {src_dir()}. Run scripts/sync.py first (or set IGNITE_CHROMIUM_ROOT).")
@@ -246,6 +373,7 @@ def main() -> None:
     apply_overlay(dist)
     apply_patches()
     apply_branding()
+    record_applied()
     log("Done. Next: python3 scripts/build.py")
 
 

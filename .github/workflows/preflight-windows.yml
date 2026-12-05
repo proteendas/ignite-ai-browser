@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   DEPOT_TOOLS_WIN_TOOLCHAIN: "0"
@@ -57,6 +58,8 @@ jobs:
         with:
           deadline-seconds: '240'
           package: 'false'
+          state-name: chromium-preflight-state
+          state-label: p1
 
   resume:
     name: Resume from saved state
@@ -67,9 +70,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/win-setup
-      - uses: ./.github/actions/win-restore
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      # Exercises exactly what a re-run after a failure does: restore, then update in place.
+      - uses: ./.github/actions/win-resume
+        with:
+          state-name: chromium-preflight-state
+          scope: this-run
+          update: 'true'
+          required: 'true'
       - name: Resume compiling (must pick up where the first job stopped)
         uses: ./.github/actions/win-stage
         with:
           deadline-seconds: '240'
           package: 'false'
+          save-state: 'false'

@@ -48,12 +48,25 @@ gh workflow run build-windows.yml -f publish=true
 
 How it works:
 
-1. **Stage 1** syncs Chromium at `CHROMIUM_VERSION` (shallow, no history), runs `apply.py` and `gn gen`, then starts compiling.
-2. Each stage compiles until about 55 minutes before the 6-hour job limit, then saves the tree (source, toolchains, partial `out/`) as the `chromium-build-state` artifact. The next stage restores it and resumes. Ninja only rebuilds what isn't finished yet.
-3. The stage that finishes packages `IgniteAI-Browser-<ver>-win-x64.zip` and uploads it as the `IgniteAI-Browser-windows-x64` artifact.
-4. With **publish** ticked, a GitHub Release is created with the zip attached. Its download link is stable and direct, and works in the marketing site's `.env.local`.
+1. **Stage 1** restores the newest saved build (see below) or, on a first run, syncs Chromium at `CHROMIUM_VERSION` (shallow, no history), runs `apply.py` and `gn gen`. Then it compiles.
+2. Each stage compiles until about 65 minutes before the 6-hour job limit, then saves the whole tree (source, toolchains, partial `out/`) as one zip artifact named `chromium-build-state-<run>-<attempt>-<stage>`. The next stage restores it and resumes. Ninja only rebuilds what isn't finished yet.
+3. The stage that finishes packages the installer (`mini_installer.exe`) and a portable zip, and uploads them as the `IgniteAI-Browser-windows-x64` artifact.
+4. With **publish** ticked, a GitHub Release is created with both files attached. Its download link is stable and direct, and works in the marketing site's `.env.local`.
 
-Expect around 3–6 stages, or 15–30 hours end to end. Hosted runners are free and unlimited for **public** repositories. On a private repository each stage uses Actions minutes, and Windows minutes count double.
+Expect around 2–3 stages, or 10–15 hours end to end. Hosted runners are free and unlimited for **public** repositories. On a private repository each stage uses Actions minutes, and Windows minutes count double.
+
+### If a run fails, the next run continues where it stopped
+
+A stage saves its tree whenever it stops without finishing: at the time limit **and** on a compile error. So nothing is lost to a failure:
+
+1. Fix the problem (a patch, the overlay, the extension, the workflow) and push.
+2. Run **Build Windows** again. Stage 1 finds the newest saved state from *any* earlier run (saved states are kept for 7 days) and downloads it.
+3. `apply.py --update-in-place` brings the restored tree up to date with the new commit. It reverses patches that were removed or edited, applies the new ones and copies only changed overlay/extension files. Ninja then recompiles only what depends on those files.
+4. If the saved tree cannot be updated safely (the Chromium version or the build arguments changed, or a patch fails against it), stage 1 prints a warning, discards it and starts from scratch.
+
+Tick **start_fresh** to ignore saved states. Untick **preflight** when resuming, since the checks only matter for a fresh tree. If a stage fails *inside* a run, you can also use **Re-run failed jobs**: later stages look for the state saved earlier in the same run.
+
+The **Preflight Windows** workflow with `roundtrip` ticked proves this chain end to end (save, restore, update in place, resume) in about two hours, using its own `chromium-preflight-state` artifact.
 
 ## Releasing
 

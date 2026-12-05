@@ -1,0 +1,137 @@
+name: Resume Windows build
+description: >
+  Restores the newest saved build tree (from this run, or from any earlier run of
+  this workflow) and brings it up to date with the current repository in place,
+  so only what changed is recompiled. Output `reused` is 'true' when a tree was
+  restored; otherwise the caller must set up a fresh checkout.
+inputs:
+  state-name:
+    description: Prefix of the saved-state artifact names
+    required: false
+    default: chromium-build-state
+  scope:
+    description: "'this-run' (only states saved by the current run) or 'any-run' (also earlier runs)"
+    required: false
+    default: this-run
+  update:
+    description: Apply the current patches/overlay/extension to the restored tree
+    required: false
+    default: 'false'
+  required:
+    description: Fail instead of returning reused=false when nothing can be restored
+    required: false
+    default: 'false'
+outputs:
+  reused:
+    description: "'true' if a saved tree was restored and is ready to build"
+    value: ${{ steps.finish.outputs.reused }}
+runs:
+  using: composite
+  steps:
+    - name: Find the newest saved state
+      id: find
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PREFIX: ${{ inputs.state-name }}
+        SCOPE: ${{ inputs.scope }}
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.run_id }}
+      run: |
+        $found = ''; $runId = ''
+        $prefix = if ($env:SCOPE -eq 'this-run') { "$($env:PREFIX)-$($env:RUN_ID)-" } else { "$($env:PREFIX)-" }
+        $json = gh api "repos/$($env:REPO)/actions/artifacts?per_page=100" --paginate --jq '.artifacts[] | [.name, .expired, .created_at, .workflow_run.id, .size_in_bytes] | @tsv' 2>$null
+        $rows = @()
+        foreach ($line in $json) {
+          $f = $line -split "`t"
+          if ($f.Count -lt 5) { continue }
+          if ($f[0].StartsWith($prefix) -and $f[1] -eq 'false') {
+            $rows += [pscustomobject]@{ Name = $f[0]; Created = [datetime]::Parse($f[2]).ToUniversalTime(); Run = $f[3]; GB = [math]::Round([double]$f[4] / 1GB, 2) }
+          }
+        }
+        if ($rows.Count -gt 0) {
+          $rows | Sort-Object Created -Descending | Select-Object -First 5 | Format-Table | Out-String | Write-Host
+          $best = $rows | Sort-Object Created -Descending | Select-Object -First 1
+          $found = $best.Name; $runId = $best.Run
+          Write-Host "Newest saved state: $found (run $runId, $($best.GB) GB, saved $($best.Created.ToString('u')))"
+        } else {
+          Write-Host "No saved state with prefix '$prefix' found."
+        }
+        "name=$found"  >> $env:GITHUB_OUTPUT
+        "run=$runId"   >> $env:GITHUB_OUTPUT
+
+    - name: Download the saved state
+      id: download
+      if: steps.find.outputs.name != ''
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        ART_NAME: ${{ steps.find.outputs.name }}
+        ART_RUN: ${{ steps.find.outputs.run }}
+      run: |
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        Remove-Item (Join-Path $env:IGNITE_STATE '*') -Recurse -Force -ErrorAction SilentlyContinue
+        gh run download $env:ART_RUN --repo $env:REPO --name $env:ART_NAME --dir $env:IGNITE_STATE
+        if ($LASTEXITCODE -ne 0) { Write-Host "::warning::Could not download $($env:ART_NAME)"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        Write-Host ("Downloaded in {0:n1} min" -f $sw.Elapsed.TotalMinutes)
+        Get-ChildItem $env:IGNITE_STATE -Recurse -File | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
+        "ok=true" >> $env:GITHUB_OUTPUT
+
+    - name: Extract the saved state
+      id: extract
+      if: steps.download.outputs.ok == 'true'
+      shell: pwsh
+      run: |
+        $zip = Get-ChildItem $env:IGNITE_STATE -Recurse -Filter chromium-state.zip | Select-Object -First 1
+        if (-not $zip) { Write-Host "::warning::No chromium-state.zip in the download"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        7z x $zip.FullName "-o$env:IGNITE_CHROMIUM_ROOT" -y -bso0 -bsp0
+        if ($LASTEXITCODE -ne 0) { Write-Host "::warning::7z extraction failed ($LASTEXITCODE)"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        Remove-Item $env:IGNITE_STATE -Recurse -Force -ErrorAction SilentlyContinue   # free the space
+        New-Item -ItemType Directory -Force $env:IGNITE_STATE | Out-Null
+        Write-Host ("Extracted in {0:n1} min" -f $sw.Elapsed.TotalMinutes)
+        if (-not (Test-Path "$env:IGNITE_CHROMIUM_ROOT\src\out\Ignite\build.ninja")) {
+          Write-Host "::warning::Restored tree has no out\Ignite\build.ninja"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0
+        }
+        $log = "$env:IGNITE_CHROMIUM_ROOT\src\out\Ignite\.ninja_log"
+        if (Test-Path $log) { Write-Host ("Restored .ninja_log has {0} entries" -f (Get-Content $log).Count) }
+        "ok=true" >> $env:GITHUB_OUTPUT
+
+    # Bring the restored tree up to date with this commit: only changed patches/files are touched,
+    # so ninja recompiles just what depends on them. Exit 10/12 = cannot be updated safely.
+    - name: Update the restored tree in place
+      id: update
+      if: steps.extract.outputs.ok == 'true' && inputs.update == 'true'
+      shell: pwsh
+      run: |
+        python scripts/apply.py --update-in-place
+        $code = $LASTEXITCODE
+        if ($code -eq 0) { "ok=true" >> $env:GITHUB_OUTPUT; exit 0 }
+        Write-Host "::warning::The saved tree cannot be updated in place (apply.py exit code $code); starting from scratch instead."
+        "ok=false" >> $env:GITHUB_OUTPUT
+        exit 0
+
+    - name: Discard an unusable saved tree
+      if: steps.find.outputs.name != '' && (steps.download.outputs.ok != 'true' || steps.extract.outputs.ok != 'true' || (inputs.update == 'true' && steps.update.outputs.ok != 'true'))
+      shell: pwsh
+      run: |
+        Remove-Item $env:IGNITE_CHROMIUM_ROOT -Recurse -Force -ErrorAction SilentlyContinue
+        New-Item -ItemType Directory -Force $env:IGNITE_CHROMIUM_ROOT | Out-Null
+
+    - name: Result
+      id: finish
+      shell: pwsh
+      env:
+        FOUND: ${{ steps.find.outputs.name }}
+        DL: ${{ steps.download.outputs.ok }}
+        EX: ${{ steps.extract.outputs.ok }}
+        UP: ${{ steps.update.outputs.ok }}
+        UPDATE: ${{ inputs.update }}
+        REQUIRED: ${{ inputs.required }}
+      run: |
+        $ok = ($env:FOUND -ne '') -and ($env:DL -eq 'true') -and ($env:EX -eq 'true') -and (($env:UPDATE -ne 'true') -or ($env:UP -eq 'true'))
+        "reused=$($ok.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+        if ($ok) { Write-Host "Resuming from $($env:FOUND)" }
+        elseif ($env:REQUIRED -eq 'true') { Write-Host "::error::No usable saved build state to resume from."; exit 1 }
+        else { Write-Host "No usable saved state: this run starts a fresh build." }
