@@ -74,7 +74,7 @@ runs:
         $sw = [Diagnostics.Stopwatch]::StartNew()
         Remove-Item (Join-Path $env:IGNITE_STATE '*') -Recurse -Force -ErrorAction SilentlyContinue
         gh run download $env:ART_RUN --repo $env:REPO --name $env:ART_NAME --dir $env:IGNITE_STATE
-        if ($LASTEXITCODE -ne 0) { Write-Host "::warning::Could not download $($env:ART_NAME)"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        if ($LASTEXITCODE -ne 0) { Write-Host "::error::Could not download the saved state $($env:ART_NAME). It is kept; re-run to retry."; exit 1 }
         Write-Host ("Downloaded in {0:n1} min" -f $sw.Elapsed.TotalMinutes)
         Get-ChildItem $env:IGNITE_STATE -Recurse -File | Format-Table Name, @{n='GB';e={[math]::Round($_.Length/1GB,2)}}
         "ok=true" >> $env:GITHUB_OUTPUT
@@ -86,15 +86,15 @@ runs:
       shell: pwsh
       run: |
         $zip = Get-ChildItem $env:IGNITE_STATE -Recurse -Filter chromium-state.zip | Select-Object -First 1
-        if (-not $zip) { Write-Host "::warning::No chromium-state.zip in the download"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        if (-not $zip) { Write-Host "::error::No chromium-state.zip in the downloaded state. Re-run with start_fresh if this state is bad."; exit 1 }
         $sw = [Diagnostics.Stopwatch]::StartNew()
         7z x $zip.FullName "-o$env:IGNITE_CHROMIUM_ROOT" -y -bso0 -bsp0
-        if ($LASTEXITCODE -gt 1) { Write-Host "::warning::7z extraction failed ($LASTEXITCODE)"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0 }
+        if ($LASTEXITCODE -gt 1) { Write-Host "::error::Extracting the saved state failed (7z exit code $LASTEXITCODE). Re-run to retry, or use start_fresh."; exit 1 }
         Remove-Item $env:IGNITE_STATE -Recurse -Force -ErrorAction SilentlyContinue   # free the space
         New-Item -ItemType Directory -Force $env:IGNITE_STATE | Out-Null
         Write-Host ("Extracted in {0:n1} min" -f $sw.Elapsed.TotalMinutes)
         if (-not (Test-Path "$env:IGNITE_CHROMIUM_ROOT\src\out\Ignite\build.ninja")) {
-          Write-Host "::warning::Restored tree has no out\Ignite\build.ninja"; "ok=false" >> $env:GITHUB_OUTPUT; exit 0
+          Write-Host "::error::The restored tree has no out\Ignite\build.ninja. Re-run with start_fresh if this state is bad."; exit 1
         }
         $log = "$env:IGNITE_CHROMIUM_ROOT\src\out\Ignite\.ninja_log"
         if (Test-Path $log) { Write-Host ("Restored .ninja_log has {0} entries" -f (Get-Content $log).Count) }
@@ -123,10 +123,12 @@ runs:
       shell: pwsh
       run: |
         python scripts/repair_tree.py
-        if ($LASTEXITCODE -eq 0) { "ok=true" >> $env:GITHUB_OUTPUT } else {
-          Write-Host "::warning::The saved tree could not be repaired; starting from scratch instead."
-          "ok=false" >> $env:GITHUB_OUTPUT
+        if ($LASTEXITCODE -ne 0) {
+          # Never throw a saved build away because of a repair problem: fail loudly and keep it.
+          Write-Host "::error::The saved tree could not be repaired (see above). The saved state is kept; fix scripts/repair_tree.py and re-run, or use start_fresh."
+          exit 1
         }
+        "ok=true" >> $env:GITHUB_OUTPUT
         exit 0
 
     - name: Discard an unusable saved tree

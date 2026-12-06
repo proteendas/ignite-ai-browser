@@ -5,14 +5,16 @@ Saved build states used to leave out every directory named `web_tests`. That als
 dropped `third_party/blink/tools/blinkpy/web_tests`, a Python package that GN reads,
 so `gn gen` failed after a restore. This script runs GN's regeneration step and,
 whenever GN reports an unreadable file inside a missing `web_tests` directory,
-downloads exactly that directory from the pinned Chromium tag (Gitiles archive) and
-tries again. It does nothing when GN already succeeds.
+downloads what it needs from the pinned Chromium tag (Gitiles) and tries again:
+the single file for Blink's huge `third_party/blink/web_tests`, the whole directory
+for any other `web_tests` folder. It does nothing when GN already succeeds.
 
 Exit codes: 0 = tree configures, 1 = could not repair it.
 """
 
 from __future__ import annotations
 
+import base64
 import io
 import re
 import subprocess
@@ -26,8 +28,11 @@ from build import tool
 
 OUT = "out/Ignite"
 ARCHIVE = "https://chromium.googlesource.com/chromium/src/+archive/refs/tags/{version}/{path}.tar.gz"
-MAX_ROUNDS = 25
-RESOLVED = re.compile(r'I resolved this to "([^"]+)"')
+RAW_FILE = "https://chromium.googlesource.com/chromium/src/+/refs/tags/{version}/{path}?format=TEXT"
+BLINK_WEB_TESTS = "third_party/blink/web_tests"  # thousands of files; only individual files are fetched
+MAX_ROUNDS = 80
+# "Could not read file ... I resolved this to "<path>"" and "Unable to load "<path>""
+RESOLVED = re.compile(r'(?:I resolved this to|Unable to load) "([^"]+)"')
 
 
 def regenerate() -> subprocess.CompletedProcess:
@@ -37,17 +42,33 @@ def regenerate() -> subprocess.CompletedProcess:
     )
 
 
-def missing_web_tests_dir(output: str) -> str | None:
-    """The `.../web_tests` directory (relative to src, forward slashes) GN could not read from."""
+def missing_item(output: str) -> tuple[str, str] | None:
+    """What GN could not read: ("file", rel) inside Blink's web_tests, or ("dir", rel) for another web_tests folder."""
     src = src_dir().resolve().as_posix().rstrip("/") + "/"
     for m in RESOLVED.finditer(output):
         path = m.group(1).replace("\\", "/")
         if not path.lower().startswith(src.lower()):
             continue
-        parts = path[len(src):].split("/")
-        if "web_tests" in parts:
-            return "/".join(parts[: parts.index("web_tests") + 1])
+        rel = path[len(src):]
+        parts = rel.split("/")
+        if "web_tests" not in parts:
+            continue
+        web_tests = "/".join(parts[: parts.index("web_tests") + 1])
+        if web_tests == BLINK_WEB_TESTS:
+            return ("file", rel)
+        return ("dir", web_tests)
     return None
+
+
+def download_file(rel: str) -> None:
+    url = RAW_FILE.format(version=CHROMIUM_VERSION, path=rel)
+    log(f"Restoring {rel}")
+    with urllib.request.urlopen(url, timeout=120) as resp:
+        data = base64.b64decode(resp.read())
+    dest = src_dir() / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    print(f"  wrote {len(data):,} bytes to {rel}")
 
 
 def download_dir(rel: str) -> None:
@@ -62,7 +83,10 @@ def download_dir(rel: str) -> None:
             target = (dest / member.name).resolve()
             if dest.resolve() not in target.parents and target != dest.resolve():
                 raise RuntimeError(f"unsafe path in archive: {member.name}")
-        tf.extractall(dest)
+        try:
+            tf.extractall(dest, filter="data")
+        except TypeError:  # Python < 3.12
+            tf.extractall(dest)
     print(f"  extracted {len(data):,} bytes into {rel}")
 
 
@@ -74,17 +98,18 @@ def main() -> int:
     for round_no in range(1, MAX_ROUNDS + 1):
         res = regenerate()
         if res.returncode == 0:
-            print("gn regeneration succeeds" + (f" after restoring {len(tried)} directories" if tried else ""))
+            print("gn regeneration succeeds" + (f" after restoring {len(tried)} item(s)" if tried else ""))
             return 0
         output = res.stdout + "\n" + res.stderr
-        rel = missing_web_tests_dir(output)
-        if rel is None or rel in tried:
-            print("gn regeneration failed and it is not a missing web_tests directory:")
+        item = missing_item(output)
+        if item is None or item in tried:
+            print("gn regeneration failed and it is not a missing web_tests file or directory:")
             print(output[-2500:])
             return 1
-        tried.add(rel)
+        tried.add(item)
+        kind, rel = item
         try:
-            download_dir(rel)
+            (download_file if kind == "file" else download_dir)(rel)
         except Exception as exc:  # network, 404, bad archive
             print(f"could not restore {rel}: {exc}")
             return 1
