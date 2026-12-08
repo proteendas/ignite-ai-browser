@@ -1,0 +1,16 @@
+diff --git a/chrome/common/extensions/api/_permission_features.json b/chrome/common/extensions/api/_permission_features.json
+--- a/chrome/common/extensions/api/_permission_features.json
++++ b/chrome/common/extensions/api/_permission_features.json
+@@ -731,6 +731,12 @@
+     "extension_types": ["extension"],
+     "min_manifest_version": 3
+   },
++  "igniteBrowserPrivate": {
++    "channel": "stable",
++    "extension_types": ["extension"],
++    "location": "component",
++    "platforms": ["linux", "mac", "win"]
++  },
+   "resourcesPrivate": {
+     "channel": "stable",
+     "extension_types": [

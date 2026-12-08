@@ -1,0 +1,16 @@
+diff --git a/chrome/common/extensions/api/_api_features.json b/chrome/common/extensions/api/_api_features.json
+--- a/chrome/common/extensions/api/_api_features.json
++++ b/chrome/common/extensions/api/_api_features.json
+@@ -695,6 +695,12 @@
+     "dependencies": ["permission:readingList"],
+     "contexts": ["privileged_extension"]
+   },
++  // IgniteAI Browser: the built-in assistant shows the IgniteAI account on
++  // the toolbar avatar.
++  "igniteBrowserPrivate": {
++    "dependencies": ["permission:igniteBrowserPrivate"],
++    "contexts": ["privileged_extension"]
++  },
+   "resourcesPrivate": [{
+     "dependencies": ["permission:resourcesPrivate"],
+     "contexts": ["privileged_extension"]

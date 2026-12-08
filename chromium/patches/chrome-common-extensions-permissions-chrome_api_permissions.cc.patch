@@ -1,0 +1,12 @@
+diff --git a/chrome/common/extensions/permissions/chrome_api_permissions.cc b/chrome/common/extensions/permissions/chrome_api_permissions.cc
+--- a/chrome/common/extensions/permissions/chrome_api_permissions.cc
++++ b/chrome/common/extensions/permissions/chrome_api_permissions.cc
+@@ -163,6 +163,8 @@
+     {APIPermissionID::kPdfViewerPrivate, "pdfViewerPrivate"},
+     {APIPermissionID::kIndigoPrivate, "indigoPrivate"},
+     {APIPermissionID::kProxyOverrideRulesPrivate, "proxyOverrideRulesPrivate",
++     APIPermissionInfo::kFlagCannotBeOptional},
++    {APIPermissionID::kIgniteBrowserPrivate, "igniteBrowserPrivate",
+      APIPermissionInfo::kFlagCannotBeOptional},
+     {APIPermissionID::kResourcesPrivate, "resourcesPrivate",
+      APIPermissionInfo::kFlagCannotBeOptional},

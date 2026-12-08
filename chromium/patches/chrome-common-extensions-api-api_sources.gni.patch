@@ -1,0 +1,11 @@
+diff --git a/chrome/common/extensions/api/api_sources.gni b/chrome/common/extensions/api/api_sources.gni
+--- a/chrome/common/extensions/api/api_sources.gni
++++ b/chrome/common/extensions/api/api_sources.gni
+@@ -80,6 +80,7 @@
+     "bookmark_manager_private.json",
+     "braille_display_private.webidl",
+     "command_line_private.json",
++    "ignite_browser_private.idl",
+     "crash_report_private.webidl",
+     "dictation_private.webidl",
+     "enterprise_reporting_private.webidl",

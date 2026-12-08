@@ -45,6 +45,12 @@ SOURCES = [
     "extension_prefs",
     "first_run_service",
     "browser_ui_prefs",
+    # chrome.igniteBrowserPrivate (toolbar avatar): implementation, its
+    # generated schema code, the permission table and the function registry.
+    "ignite_browser_private_api",
+    "ignite_browser_private",
+    "chrome_api_permissions",
+    "generated_api_registration",
 ]
 # Generated outputs of our grit target.
 GRIT_OUTPUTS = ["ignite_extension_resources.pak", "ignite_extension_resources_map"]

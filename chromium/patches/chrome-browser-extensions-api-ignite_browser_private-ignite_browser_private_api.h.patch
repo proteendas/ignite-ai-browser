@@ -1,0 +1,16 @@
+diff --git a/chrome/browser/extensions/api/ignite_browser_private/ignite_browser_private_api.h b/chrome/browser/extensions/api/ignite_browser_private/ignite_browser_private_api.h
+new file mode 100644
+--- /dev/null
++++ b/chrome/browser/extensions/api/ignite_browser_private/ignite_browser_private_api.h
+@@ -0,0 +1,11 @@
++// Copyright 2026 IgniteAI. All rights reserved.
++
++// The generated function registry looks for every API's header at
++// chrome/browser/extensions/api/<name>/<name>_api.h; the implementation lives
++// in //ignite.
++#ifndef CHROME_BROWSER_EXTENSIONS_API_IGNITE_BROWSER_PRIVATE_IGNITE_BROWSER_PRIVATE_API_H_
++#define CHROME_BROWSER_EXTENSIONS_API_IGNITE_BROWSER_PRIVATE_IGNITE_BROWSER_PRIVATE_API_H_
++
++#include "ignite/browser/extensions/ignite_browser_private_api.h"  // nogncheck
++
++#endif  // CHROME_BROWSER_EXTENSIONS_API_IGNITE_BROWSER_PRIVATE_IGNITE_BROWSER_PRIVATE_API_H_

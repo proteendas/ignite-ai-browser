@@ -1,0 +1,28 @@
+# Copyright 2026 IgniteAI. All rights reserved.
+
+import("//extensions/buildflags/buildflags.gni")
+
+assert(enable_extensions)
+
+# chrome.igniteBrowserPrivate: lets the built-in IgniteAI component extension
+# put the signed-in IgniteAI account (name + picture) on the toolbar avatar.
+# Schema: chrome/common/extensions/api/ignite_browser_private.idl (patch).
+# Wired into //chrome/browser/extensions/api:api_implementations (patch).
+source_set("ignite_browser_private") {
+  sources = [
+    "ignite_browser_private_api.cc",
+    "ignite_browser_private_api.h",
+  ]
+
+  public_deps = [ "//extensions/browser" ]
+
+  deps = [
+    "//base",
+    "//chrome/browser:browser_process",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/profiles:profile_manager",
+    "//chrome/browser/profiles:profile_util",
+    "//chrome/common/extensions/api",
+    "//ui/gfx",
+  ]
+}

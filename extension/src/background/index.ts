@@ -1,8 +1,10 @@
 import { STORAGE_KEYS } from '@/shared/defaults';
-import { getSettings } from '@/lib/storage';
+import { getAccount, getSettings } from '@/lib/storage';
 import { refreshAccount, normalizeStudioUrl } from '@/lib/studio';
 import { pullFromAccount } from '@/lib/sync';
 import { installNetRules } from '@/lib/netrules';
+import { mirrorAccountToToolbar } from '@/lib/toolbar';
+import type { AccountState } from '@/shared/types';
 
 /**
  * Service worker: lightweight glue only. Chats and the agent run in the new
@@ -62,6 +64,15 @@ async function prepare(): Promise<void> {
   await installNetRules((await getSettings()).studioUrl);
 }
 
+/**
+ * Chromium resets the profile's account slot at every start when no Google
+ * account is signed in, so the IgniteAI account is put back on the toolbar
+ * avatar each time the browser starts (and whenever the account changes).
+ */
+async function showAccountOnToolbar(): Promise<void> {
+  await mirrorAccountToToolbar(await getAccount(), true);
+}
+
 // The service worker can start for any event: make sure the network rules exist.
 void prepare();
 
@@ -69,11 +80,13 @@ chrome.runtime.onInstalled.addListener(() => {
   setupMenus();
   void chrome.alarms.create(SYNC_ALARM, { periodInMinutes: 15 });
   void prepare().then(() => maybeOnboard());
+  void showAccountOnToolbar();
   void refreshAndPull();
 });
 
 chrome.runtime.onStartup.addListener(() => {
   void prepare().then(() => maybeOnboard());
+  void showAccountOnToolbar();
   void refreshAndPull();
 });
 
@@ -81,6 +94,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   const next = changes[STORAGE_KEYS.settings]?.newValue as { studioUrl?: string } | undefined;
   const prev = changes[STORAGE_KEYS.settings]?.oldValue as { studioUrl?: string } | undefined;
   if (area === 'local' && next?.studioUrl && next.studioUrl !== prev?.studioUrl) void installNetRules(next.studioUrl);
+  const account = changes[STORAGE_KEYS.account];
+  if (area === 'local' && account) void mirrorAccountToToolbar(account.newValue as AccountState | undefined);
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {

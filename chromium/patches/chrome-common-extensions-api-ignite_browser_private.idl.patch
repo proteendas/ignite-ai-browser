@@ -1,0 +1,31 @@
+diff --git a/chrome/common/extensions/api/ignite_browser_private.idl b/chrome/common/extensions/api/ignite_browser_private.idl
+new file mode 100644
+--- /dev/null
++++ b/chrome/common/extensions/api/ignite_browser_private.idl
+@@ -0,0 +1,26 @@
++// Copyright 2026 IgniteAI. All rights reserved.
++
++// igniteBrowserPrivate: IgniteAI Browser hooks for the built-in IgniteAI
++// component extension.
++namespace igniteBrowserPrivate {
++  dictionary AccountDetails {
++    // Full name shown in the profile menu.
++    DOMString name;
++    // Short name shown next to the avatar.
++    DOMString? givenName;
++    // Square PNG, base64 encoded (no data: prefix).
++    DOMString? pictureBase64;
++  };
++
++  callback VoidCallback = void ();
++
++  interface Functions {
++    // Shows the IgniteAI account on the toolbar avatar and in the profile
++    // menu.
++    static void setAccount(AccountDetails details,
++                           optional VoidCallback callback);
++
++    // Puts the toolbar avatar back to the profile's own icon.
++    static void clearAccount(optional VoidCallback callback);
++  };
++};
