@@ -1,5 +1,6 @@
 import { CLOUD_PRIORITY, LOCAL_PRIORITY, PROVIDER_BY_ID } from '@/shared/providers';
 import type { ProviderId, Settings } from '@/shared/types';
+import { blockedMessage, isBlockPage } from './httpError';
 import { idbGet, idbPut } from './idb';
 import { getProviderKey, listKeyPreviews } from './secrets';
 import { readSse } from './sse';
@@ -108,30 +109,9 @@ function listError(id: ProviderId, status: number, detail: string): string {
   return `${label} couldn't list models (${status})${detail ? `: ${detail}` : ''}.`;
 }
 
-/**
- * Provider APIs answer errors in JSON. An HTML body means something between the browser and the
- * provider (a company proxy, firewall or web filter) answered with its own block page instead.
- */
-function isBlockPage(res: Response, text: string): boolean {
-  return /text\/html/i.test(res.headers.get('content-type') ?? '') || /<(!doctype|html|head|body|script)[\s>]/i.test(text);
-}
-
-function blockedMessage(id: ProviderId, res: Response): string {
-  let host = '';
-  try {
-    host = new URL(res.url).host;
-  } catch {
-    // keep it generic
-  }
-  return (
-    `${PROVIDER_BY_ID[id].label} never got the request (${res.status}): a proxy, firewall or web filter on this network ` +
-    `answered with its own block page. Try another network, or ask your IT team to allow ${host || 'the provider'}.`
-  );
-}
-
 async function errorDetail(res: Response, id: ProviderId): Promise<string> {
   const text = await res.text().catch(() => '');
-  if (isBlockPage(res, text)) throw new LlmError(blockedMessage(id, res), id);
+  if (isBlockPage(res, text)) throw new LlmError(blockedMessage(PROVIDER_BY_ID[id].label, res), id);
   try {
     const msg = errorMessageOf(JSON.parse(text));
     if (msg) return msg.slice(0, 200);
@@ -416,7 +396,7 @@ async function postChatOnce(rt: ProviderRuntime, messages: LlmMessage[], opts: C
   if (!res.ok) {
     const text = await res.text().catch(() => '');
     // Retryable: another provider may be reachable from this network.
-    if (isBlockPage(res, text)) throw new LlmError(blockedMessage(rt.id, res), rt.id, true);
+    if (isBlockPage(res, text)) throw new LlmError(blockedMessage(rt.label, res), rt.id, true);
     let detail = text.slice(0, 300);
     try {
       detail = errorMessageOf(JSON.parse(text)) ?? detail;

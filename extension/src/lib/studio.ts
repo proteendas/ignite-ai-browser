@@ -1,4 +1,5 @@
 import { getAccount, getSettings, setAccount } from './storage';
+import { blockedMessage, isBlockPage } from './httpError';
 import { readSse } from './sse';
 import type { AccountState, AccountUser, ChatMode, Tone } from '@/shared/types';
 
@@ -77,13 +78,28 @@ async function json<T>(path: string, init: RequestInit = {}): Promise<T> {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(init.headers ?? {}) },
   });
-  const body = (await res.json().catch(() => ({}))) as { error?: string } & T;
+  const body = (await readBody(res)) as { error?: string } & T;
   if (res.status === 401) {
     await markSignedOut();
     throw new StudioError('Your IgniteAI session has expired. Sign in again.', 401);
   }
   if (!res.ok) throw new StudioError(body.error ?? `Studio request failed (${res.status}).`, res.status);
   return body;
+}
+
+/**
+ * A Studio response's JSON body ({} if it has none). An HTML page in its place came from a proxy,
+ * firewall or web filter on the network, not from Studio, and is reported as such.
+ */
+async function readBody(res: Response): Promise<Record<string, unknown>> {
+  const text = await res.text().catch(() => '');
+  if (isBlockPage(res, text)) throw new StudioError(blockedMessage('IgniteAI Studio', res), res.status);
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
 }
 
 async function markSignedOut(): Promise<void> {
@@ -146,7 +162,7 @@ export async function signInWithPassword(email: string, password: string): Promi
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: form.toString(),
   });
-  const body = (await res.json().catch(() => ({}))) as { url?: string };
+  const body = (await readBody(res)) as { url?: string };
   if (!res.ok || (body.url && /[?&]error=/.test(body.url))) {
     throw new StudioError('Incorrect email or password.', 401);
   }
@@ -223,7 +239,7 @@ export async function exportAccountKeys(): Promise<{ provider: string; apiKey: s
     await markSignedOut();
     throw new StudioError('Your IgniteAI session has expired. Sign in again.', 401);
   }
-  const body = (await res.json().catch(() => ({}))) as { keys?: { provider: string; apiKey: string }[]; error?: string };
+  const body = (await readBody(res)) as { keys?: { provider: string; apiKey: string }[]; error?: string };
   if (!res.ok) throw new StudioError(body.error ?? `Could not load account keys (${res.status}).`, res.status);
   return body.keys ?? [];
 }
@@ -290,7 +306,7 @@ export async function streamChat(
     throw new StudioError('Your IgniteAI session has expired. Sign in again.', 401);
   }
   if (!res.ok || !res.body) {
-    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    const body = (await readBody(res)) as { error?: string };
     throw new StudioError(body.error ?? `Studio chat failed (${res.status}).`, res.status);
   }
   let provider: string | undefined;
