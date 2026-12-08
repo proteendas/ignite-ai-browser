@@ -207,6 +207,27 @@ export async function listAccountKeys(): Promise<{ provider: string; keyPreview:
   return (await json<{ keys: { provider: string; keyPreview: string }[] }>('/api/keys')).keys;
 }
 
+/**
+ * The account's own provider keys, decrypted server-side for the signed-in user
+ * so this browser can call providers directly (POST /api/keys/export). Returns
+ * null when the studio is older and doesn't offer the endpoint.
+ */
+export async function exportAccountKeys(): Promise<{ provider: string; apiKey: string }[] | null> {
+  const res = await request('/api/keys/export', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-IgniteAI-Client': 'browser' },
+    body: '{}',
+  });
+  if (res.status === 404 || res.status === 405) return null;
+  if (res.status === 401) {
+    await markSignedOut();
+    throw new StudioError('Your IgniteAI session has expired. Sign in again.', 401);
+  }
+  const body = (await res.json().catch(() => ({}))) as { keys?: { provider: string; apiKey: string }[]; error?: string };
+  if (!res.ok) throw new StudioError(body.error ?? `Could not load account keys (${res.status}).`, res.status);
+  return body.keys ?? [];
+}
+
 export async function saveAccountKey(provider: string, apiKey: string): Promise<void> {
   await json('/api/keys', { method: 'POST', body: JSON.stringify({ provider, apiKey }) });
 }

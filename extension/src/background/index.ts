@@ -2,6 +2,7 @@ import { STORAGE_KEYS } from '@/shared/defaults';
 import { getSettings } from '@/lib/storage';
 import { refreshAccount, normalizeStudioUrl } from '@/lib/studio';
 import { pullFromAccount } from '@/lib/sync';
+import { installNetRules } from '@/lib/netrules';
 
 /**
  * Service worker: lightweight glue only. Chats and the agent run in the new
@@ -31,16 +32,55 @@ function setupMenus(): void {
   });
 }
 
-chrome.runtime.onInstalled.addListener(() => {
+const ONBOARDED_KEY = 'onboarding';
+
+/**
+ * First run: IgniteAI's own onboarding replaces Chromium's welcome (the browser
+ * build disables Chromium's sign-in intro). Shown once per profile, in the
+ * first window, as the active tab.
+ */
+async function maybeOnboard(): Promise<void> {
+  const done = (await chrome.storage.local.get(ONBOARDED_KEY))[ONBOARDED_KEY] as { at?: number } | undefined;
+  if (done?.at) return;
+  const url = chrome.runtime.getURL('onboarding.html');
+  const [existing] = await chrome.tabs.query({ url });
+  if (existing?.id) {
+    await chrome.tabs.update(existing.id, { active: true });
+    return;
+  }
+  const [blank] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  // Reuse the start-up new tab instead of stacking another tab next to it.
+  if (blank?.id && (!blank.url || /^(chrome|edge):\/\/newtab|newtab\.html/.test(blank.url))) {
+    await chrome.tabs.update(blank.id, { url });
+  } else {
+    await chrome.tabs.create({ url, active: true });
+  }
+}
+
+async function prepare(): Promise<void> {
   void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  await installNetRules((await getSettings()).studioUrl);
+}
+
+// The service worker can start for any event: make sure the network rules exist.
+void prepare();
+
+chrome.runtime.onInstalled.addListener(() => {
   setupMenus();
   void chrome.alarms.create(SYNC_ALARM, { periodInMinutes: 15 });
+  void prepare().then(() => maybeOnboard());
   void refreshAndPull();
 });
 
 chrome.runtime.onStartup.addListener(() => {
-  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  void prepare().then(() => maybeOnboard());
   void refreshAndPull();
+});
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  const next = changes[STORAGE_KEYS.settings]?.newValue as { studioUrl?: string } | undefined;
+  const prev = changes[STORAGE_KEYS.settings]?.oldValue as { studioUrl?: string } | undefined;
+  if (area === 'local' && next?.studioUrl && next.studioUrl !== prev?.studioUrl) void installNetRules(next.studioUrl);
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {

@@ -41,6 +41,10 @@ SOURCES = [
     "debugger_api",
     "settings_overridden_params_providers",
     "ui_base_features",
+    "theme_service",
+    "extension_prefs",
+    "first_run_service",
+    "browser_ui_prefs",
 ]
 # Generated outputs of our grit target.
 GRIT_OUTPUTS = ["ignite_extension_resources.pak", "ignite_extension_resources_map"]

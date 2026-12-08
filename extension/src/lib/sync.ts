@@ -1,6 +1,7 @@
 import { PROVIDER_BY_ID, isProviderId } from '@/shared/providers';
-import type { AgentToolName, Settings, Tone } from '@/shared/types';
-import { getAccount, getSettings, setSyncState, writeSettings, type SettingsPatch } from './storage';
+import type { AgentToolName, ProviderId, Settings, SyncState, Tone } from '@/shared/types';
+import { getAccount, getSettings, getSyncState, setSyncState, writeSettings, type SettingsPatch } from './storage';
+import { listKeyPreviews, previewKey, removeProviderKey, setProviderKey } from './secrets';
 import * as studio from './studio';
 
 /**
@@ -97,13 +98,68 @@ export async function pullFromAccount(): Promise<void> {
   try {
     const [prefs, keys] = await Promise.all([studio.getPreferences(), studio.listAccountKeys()]);
     await writeSettings(fromStudio(prefs, await getSettings()));
+    const keyImport = await importAccountKeys();
     await setSyncState({
       lastSyncAt: Date.now(),
       lastError: null,
       accountKeys: keys.map(({ provider, keyPreview }) => ({ provider, keyPreview })),
+      keyImport,
     });
   } catch (err) {
     await setSyncState({ lastError: err instanceof Error ? err.message : 'Sync failed.' });
+  }
+}
+
+/**
+ * Copies the account's provider keys into this browser (encrypted at rest, see
+ * secrets.ts), so every provider configured in IgniteAI Studio works here
+ * directly — model discovery, the agent, and chats without the studio round trip.
+ * A key the user typed into this browser always wins over the account's.
+ */
+async function importAccountKeys(): Promise<SyncState['keyImport']> {
+  let remote: { provider: string; apiKey: string }[] | null;
+  try {
+    remote = await studio.exportAccountKeys();
+  } catch {
+    return 'error';
+  }
+  if (remote === null) return 'unsupported';
+  const { importedKeys } = await getSyncState();
+  const local = await listKeyPreviews();
+  const next: Partial<Record<string, string>> = {};
+  for (const { provider, apiKey } of remote) {
+    if (!isProviderId(provider) || !apiKey) continue;
+    const typedHere = local[provider] && !importedKeys[provider];
+    if (typedHere) continue;
+    const preview = previewKey(apiKey);
+    if (local[provider] !== preview || !importedKeys[provider]) await setProviderKey(provider, apiKey);
+    next[provider] = preview;
+  }
+  // Keys deleted from the account disappear here too.
+  for (const provider of Object.keys(importedKeys)) {
+    if (!next[provider] && isProviderId(provider)) await removeProviderKey(provider);
+  }
+  await setSyncState({ importedKeys: next });
+  return 'ok';
+}
+
+/** A key typed or removed in this browser is the user's own from now on. */
+export async function markKeyLocal(provider: ProviderId): Promise<void> {
+  const { importedKeys } = await getSyncState();
+  if (!(provider in importedKeys)) return;
+  const next = { ...importedKeys };
+  delete next[provider];
+  await setSyncState({ importedKeys: next });
+}
+
+/** Signs out and removes the keys that came from the account. */
+export async function signOutEverywhere(): Promise<void> {
+  const { importedKeys } = await getSyncState();
+  try {
+    await studio.signOut();
+  } finally {
+    for (const provider of Object.keys(importedKeys)) if (isProviderId(provider)) await removeProviderKey(provider);
+    await setSyncState({ importedKeys: {}, accountKeys: [], keyImport: null });
   }
 }
 

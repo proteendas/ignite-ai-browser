@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/themes/theme_service.cc b/chrome/browser/themes/theme_service.cc
+--- a/chrome/browser/themes/theme_service.cc
++++ b/chrome/browser/themes/theme_service.cc
+@@ -323,7 +323,9 @@
+   registry->RegisterIntegerPref(themes::kPolicyThemeColor, SK_ColorTRANSPARENT);
+   registry->RegisterIntegerPref(
+       prefs::kBrowserColorScheme,
+-      std::to_underlying(ThemeService::BrowserColorScheme::kSystem));
++      // IgniteAI Browser: dark by default, like the IgniteAI pages (users can
++      // still pick Light or Device in Settings > Appearance).
++      std::to_underlying(ThemeService::BrowserColorScheme::kDark));
+   registry->RegisterIntegerPref(prefs::kUserColor, SK_ColorTRANSPARENT);
+   registry->RegisterIntegerPref(
+       prefs::kBrowserColorVariant,

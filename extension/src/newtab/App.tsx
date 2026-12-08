@@ -16,6 +16,7 @@ import { Icon } from '@/ui/icons';
 import { useChat } from '@/ui/useChat';
 import { ImagesTab, VideosTab } from './MediaTabs';
 import { MOD_KEY, Sidebar } from './Sidebar';
+import { CustomizePanel, Wallpaper, Widgets, useNtpPrefs, useWallpaper } from './Widgets';
 
 const NARROW = 960;
 type Tab = 'answer' | 'links' | 'images' | 'videos';
@@ -65,6 +66,9 @@ export function App() {
   const usingStudio = settings.engine === 'studio' || (settings.engine === 'auto' && account.signedIn);
   const noEngine = !account.signedIn && engines.length <= 2;
   const inThread = chat.messages.length > 0 || chat.loading;
+  const [ntp, setNtp] = useNtpPrefs();
+  const wallpaper = useWallpaper(ntp.wallpaper === 'image');
+  const [customizing, setCustomizing] = useState(false);
 
   const lastQuestion = useMemo(() => [...chat.messages].reverse().find((m) => m.role === 'user')?.content ?? '', [chat.messages]);
   const lastSources = useMemo(() => [...chat.messages].reverse().find((m) => m.role === 'assistant' && m.sources?.length)?.sources ?? [], [chat.messages]);
@@ -227,7 +231,7 @@ export function App() {
 
   return (
     <div className="relative flex h-full overflow-hidden">
-      <Backdrop />
+      {wallpaper && !inThread ? <Wallpaper url={wallpaper} dim={ntp.dim} /> : <Backdrop />}
 
       {sidebar && (
         <Sidebar
@@ -296,6 +300,7 @@ export function App() {
                   </div>
                 ) : (
                   <div className="mt-8 space-y-7">
+                    <Widgets prefs={ntp} />
                     {openTabs.length > 0 && (
                       <section aria-labelledby="open-tabs-h">
                         <div className="mb-2.5 flex items-center gap-2">
@@ -385,7 +390,15 @@ export function App() {
                   </div>
                 )}
 
-                <div className="mt-12 flex items-center justify-center gap-5 text-[12px] text-content-muted">
+                <div className="relative mt-12 flex items-center justify-center gap-5 text-[12px] text-content-muted">
+                  {customizing && <CustomizePanel prefs={ntp} onChange={setNtp} onClose={() => setCustomizing(false)} />}
+                  <button
+                    onClick={() => setCustomizing((c) => !c)}
+                    aria-expanded={customizing}
+                    className="press focus-ignite glass-chip inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-content"
+                  >
+                    <Icon name="sliders" /> Customize
+                  </button>
                   <span className="flex items-center gap-1.5"><Kbd>{MOD_KEY}K</Kbd> New chat</span>
                   <span className="flex items-center gap-1.5"><Kbd>@</Kbd> Bring in a tab</span>
                   <span className="flex items-center gap-1.5"><Kbd>ai</Kbd> <Kbd>Space</Kbd> Ask from the address bar</span>

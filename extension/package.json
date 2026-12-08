@@ -1,6 +1,6 @@
 {
   "name": "ignite-browser-extension",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "The built-in IgniteAI component extension: new-tab chat, assistant side panel, in-browser agent and IgniteAI Studio account sync.",
   "type": "module",

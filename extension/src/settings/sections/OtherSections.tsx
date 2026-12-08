@@ -263,6 +263,10 @@ export function AboutSection() {
               IgniteAI {chrome.runtime.getManifest().version} · Chromium {ua}
             </div>
           </div>
+          <div className="flex-1" />
+          <Button icon="play-fill" onClick={() => void chrome.tabs.create({ url: chrome.runtime.getURL('onboarding.html') })}>
+            Welcome tour
+          </Button>
         </div>
       </Card>
     </div>

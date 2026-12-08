@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "IgniteAI",
   "short_name": "IgniteAI",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Chat on every new tab, an assistant that can act on pages, and sync with your IgniteAI Studio account.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv2jbctCv0QAgKWGv9E6PIwjw9yAaXLuOmWgGLP5J+zYR7zpIzmxZ+OKDjZkeczIhp/L4kRM2f6HMZACS+8mvsXpcj1Ha8gUWpbVJwUqOktn8LM9njJZ+2ltsZ4kh650KZS2AQKInTywHMgGGUgbJc6YRpvOjoeL3W+MG7+M7odTuyHGs6SBDw4hg5Y7Sml71LexK5JHHT7vSnPRnnfP0CpsO37XKIGmzBQw0vb/+CM7E5Dae+HPxWcCJJ/FYpL04yAjydUvNq0IuKrcu3/+A9imZ4/7UbMN0BozJ5GhjGyzq+txoT5/vtOkBrB8KkGA+uSZS/svwUFi6FuE11vxzEwIDAQAB",
   "minimum_chrome_version": "120",
@@ -48,7 +48,9 @@
     "alarms",
     "cookies",
     "favicon",
-    "webNavigation"
+    "webNavigation",
+    "declarativeNetRequestWithHostAccess",
+    "geolocation"
   ],
   "host_permissions": [
     "<all_urls>"

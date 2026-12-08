@@ -24,6 +24,7 @@ export default defineConfig({
         newtab: resolve(root, 'newtab.html'),
         sidepanel: resolve(root, 'sidepanel.html'),
         settings: resolve(root, 'settings.html'),
+        onboarding: resolve(root, 'onboarding.html'),
         background: resolve(root, 'src/background/index.ts'),
       },
       output: {

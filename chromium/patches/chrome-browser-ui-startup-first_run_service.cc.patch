@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/ui/startup/first_run_service.cc b/chrome/browser/ui/startup/first_run_service.cc
+--- a/chrome/browser/ui/startup/first_run_service.cc
++++ b/chrome/browser/ui/startup/first_run_service.cc
+@@ -310,6 +310,9 @@
+ // Helpers ---------------------------------------------------------------------
+ 
+ bool ShouldOpenFirstRun(Profile* profile) {
+-  return IsFirstRunEligibleProcess() && IsFirstRunEligibleProfile(profile) &&
++  // IgniteAI Browser: no Chromium sign-in intro. The built-in IgniteAI
++  // extension runs its own onboarding (welcome, features, account sign-in).
++  constexpr bool kShowChromiumFirstRun = false;
++  return kShowChromiumFirstRun && IsFirstRunEligibleProcess() && IsFirstRunEligibleProfile(profile) &&
+          !IsFirstRunMarkedFinishedInPrefs();
+ }

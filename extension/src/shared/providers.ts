@@ -9,6 +9,10 @@ export interface ProviderInfo {
   needsKey: boolean;
   /** Used only when the provider refuses to list models and none is pinned. */
   fallbackModel: string;
+  /** Model-list endpoint when it isn't `${baseUrl}/models`; null = the provider has none. */
+  modelsUrl?: string | null;
+  /** A few well-known models, offered when discovery isn't possible. */
+  knownModels?: string[];
   /** Exists in IgniteAI Studio's provider list, so keys/defaults can sync with the account. */
   inStudio: boolean;
   keyUrl?: string;
@@ -100,11 +104,12 @@ export const PROVIDERS: ProviderInfo[] = [
     id: 'github-models',
     label: 'GitHub Models',
     kind: 'cloud',
-    baseUrl: 'https://models.inference.ai.azure.com',
+    baseUrl: 'https://models.github.ai/inference',
     needsKey: true,
-    fallbackModel: 'gpt-4o-mini',
+    fallbackModel: 'openai/gpt-4.1-mini',
     inStudio: true,
     keyUrl: 'https://github.com/settings/tokens',
+    modelsUrl: 'https://models.github.ai/catalog/models',
     note: 'Free with a GitHub account.',
   },
   {
@@ -145,6 +150,8 @@ export const PROVIDERS: ProviderInfo[] = [
     needsKey: true,
     fallbackModel: '@cf/meta/llama-3.1-8b-instruct',
     inStudio: true,
+    modelsUrl: null,
+    knownModels: ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct', '@cf/qwen/qwen2.5-coder-32b-instruct'],
     fields: ['accountId'],
     keyUrl: 'https://dash.cloudflare.com/profile/api-tokens',
   },

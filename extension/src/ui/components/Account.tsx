@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { signOut, studioPageUrl } from '@/lib/studio';
-import { syncNow } from '@/lib/sync';
+import { studioPageUrl } from '@/lib/studio';
+import { signOutEverywhere, syncNow } from '@/lib/sync';
 import type { AccountState, SyncState } from '@/shared/types';
 import { Icon } from '@/ui/icons';
 import { relativeTime } from '../hooks';
@@ -72,7 +72,7 @@ export function AccountChip({ account, sync }: { account: AccountState; sync: Sy
         },
         { icon: 'box-arrow-up-right', label: 'Open IgniteAI Studio', onSelect: async () => void chrome.tabs.create({ url: await studioPageUrl() }) },
         { icon: 'gear', label: 'Account settings', onSelect: () => openSettings('account') },
-        { icon: 'box-arrow-left', label: 'Sign out', danger: true, onSelect: () => signOut() },
+        { icon: 'box-arrow-left', label: 'Sign out', danger: true, onSelect: () => signOutEverywhere() },
       ]}
       trigger={({ toggle, ref, open }) => (
         <button

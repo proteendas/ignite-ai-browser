@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import * as studio from '@/lib/studio';
-import { syncNow, updateSettings } from '@/lib/sync';
+import { syncNow, updateSettings, signOutEverywhere } from '@/lib/sync';
 import type { AccountState, Settings, SyncState } from '@/shared/types';
 import { Avatar } from '@/ui/components/Account';
 import { Spinner } from '@/ui/components/Glass';
@@ -12,7 +12,7 @@ import { Icon } from '@/ui/icons';
 const SYNCED = [
   { icon: 'chat-left-text', label: 'Chat history', detail: 'Chats answered by your account appear here and in Studio’s Chat page.' },
   { icon: 'sliders', label: 'AI preferences', detail: 'Default provider & model, connection type (cloud / local / auto), tone.' },
-  { icon: 'key', label: 'API keys', detail: 'Keys saved to your account are used server-side; previews show here.' },
+  { icon: 'key', label: 'API keys', detail: 'Keys saved in your account are added to this browser automatically (encrypted on this device).' },
   { icon: 'shield-check', label: 'Agent approvals', detail: 'Which assistant actions run without asking.' },
   { icon: 'circle-half', label: 'Theme', detail: 'Light, dark or system.' },
 ];
@@ -89,7 +89,7 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
               <Button icon="box-arrow-up-right" onClick={async () => void chrome.tabs.create({ url: await studio.studioPageUrl() })}>
                 Open Studio
               </Button>
-              <Button variant="danger" icon="box-arrow-left" onClick={() => void studio.signOut()}>
+              <Button variant="danger" icon="box-arrow-left" onClick={() => void signOutEverywhere()}>
                 Sign out
               </Button>
             </div>

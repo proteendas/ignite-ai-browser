@@ -1,0 +1,18 @@
+diff --git a/extensions/browser/extension_prefs.cc b/extensions/browser/extension_prefs.cc
+--- a/extensions/browser/extension_prefs.cc
++++ b/extensions/browser/extension_prefs.cc
+@@ -1523,8 +1523,12 @@
+ 
+ ExtensionIdList ExtensionPrefs::GetPinnedExtensions() const {
+   ExtensionIdList id_list_out;
+-  GetUserExtensionPrefIntoContainer(pref_names::kPinnedExtensions,
+-                                    &id_list_out);
++  if (!GetUserExtensionPrefIntoContainer(pref_names::kPinnedExtensions,
++                                         &id_list_out)) {
++    // IgniteAI Browser: until the user changes the toolbar, the built-in
++    // IgniteAI assistant (extension_misc::kIgniteExtensionId) is pinned.
++    id_list_out.push_back("jlemfefmeapccchdbenfapijomhlbolj");
++  }
+   return id_list_out;
+ }
+ 

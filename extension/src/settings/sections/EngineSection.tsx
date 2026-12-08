@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { complete, isReachable, listModels, runtimeFor } from '@/lib/llm';
 import { removeProviderKey, setProviderKey } from '@/lib/secrets';
 import * as studio from '@/lib/studio';
-import { pullFromAccount, updateSettings } from '@/lib/sync';
+import { markKeyLocal, pullFromAccount, updateSettings } from '@/lib/sync';
 import { PROVIDERS, type ProviderInfo } from '@/shared/providers';
 import type { AccountState, ConnectionType, EngineChoice, ProviderConfig, ProviderId, Settings, SyncState } from '@/shared/types';
 import { engineOptions } from '@/ui/components/Composer';
@@ -25,12 +25,15 @@ function ProviderCard({
   account,
   keyPreview,
   accountKey,
+  imported,
 }: {
   p: ProviderInfo;
   settings: Settings;
   account: AccountState;
   keyPreview?: string;
   accountKey?: string;
+  /** The stored key came from the IgniteAI account. */
+  imported?: boolean;
 }) {
   const cfg: ProviderConfig = settings.providers[p.id] ?? {};
   const [open, setOpen] = useState(false);
@@ -67,6 +70,7 @@ function ProviderCard({
     setStatus({ tone: 'busy', text: 'Saving…' });
     try {
       await setProviderKey(p.id, key);
+      await markKeyLocal(p.id);
       if (toAccount && account.signedIn && p.inStudio) {
         await studio.saveAccountKey(p.id, key);
         await pullFromAccount();
@@ -118,9 +122,9 @@ function ProviderCard({
                   ? `Running · ${cfg.model || 'auto model'}`
                   : 'Not running'
               : keyPreview
-                ? `Key ${keyPreview}${cfg.model ? ` · ${cfg.model}` : ''}`
+                ? `${imported ? 'From your account' : 'Key'} ${keyPreview}${cfg.model ? ` · ${cfg.model}` : ''}`
                 : accountKey
-                  ? `Account key ${accountKey} (used by IgniteAI Studio engine)`
+                  ? `Account key ${accountKey} · used through IgniteAI Studio`
                   : p.note ?? 'Not configured'}
           </span>
         </span>
@@ -164,7 +168,12 @@ function ProviderCard({
                     Save
                   </Button>
                   {keyPreview && (
-                    <Button variant="ghost" icon="trash3" aria-label="Remove key" onClick={() => void removeProviderKey(p.id)} />
+                    <Button
+                      variant="ghost"
+                      icon="trash3"
+                      aria-label="Remove key"
+                      onClick={() => void removeProviderKey(p.id).then(() => markKeyLocal(p.id))}
+                    />
                   )}
                 </div>
               </Field>
@@ -294,10 +303,27 @@ export function EngineSection({
         </div>
       </Card>
 
-      <Card title="Cloud providers" action={<span className="text-[11.5px] text-content-muted">Bring your own key</span>}>
+      {account.signedIn && sync.keyImport === 'unsupported' && (
+        <div className="rounded-2xl bg-content/[0.05] px-4 py-3 text-[12.5px] leading-relaxed text-content-muted">
+          Your IgniteAI Studio doesn’t share account keys with the browser yet (it needs the <code>/api/keys/export</code> update). Until
+          then, account keys are used through the IgniteAI engine, and keys you add here work directly.
+        </div>
+      )}
+      <Card
+        title="Cloud providers"
+        action={<span className="text-[11.5px] text-content-muted">{account.signedIn ? 'Your account keys sync here' : 'Bring your own key'}</span>}
+      >
         <div className="-mx-2 space-y-1">
           {PROVIDERS.filter((p) => p.kind === 'cloud').map((p) => (
-            <ProviderCard key={p.id} p={p} settings={settings} account={account} keyPreview={keys[p.id]} accountKey={accountKeys[p.id]} />
+            <ProviderCard
+              key={p.id}
+              p={p}
+              settings={settings}
+              account={account}
+              keyPreview={keys[p.id]}
+              accountKey={accountKeys[p.id]}
+              imported={Boolean(sync.importedKeys[p.id]) && sync.importedKeys[p.id] === keys[p.id]}
+            />
           ))}
         </div>
       </Card>

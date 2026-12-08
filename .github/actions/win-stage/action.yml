@@ -1,9 +1,9 @@
 name: Windows build stage
 description: >
   Compiles until shortly before the 6-hour job limit. If the build finishes it
-  packages the browser (installer + portable zip). In every other case — the
-  deadline, a build error, anything — it saves the whole tree as one zip first,
-  so a later stage or a brand-new run resumes exactly where this one stopped.
+  packages the browser (installer + portable zip). In every case — finished,
+  the deadline, a build error — it then saves the whole tree as one zip, so a
+  later stage or a brand-new run resumes exactly where this one stopped.
 inputs:
   deadline-seconds:
     description: Stop compiling after this many seconds (empty = automatic, based on the job start time)
@@ -69,8 +69,10 @@ runs:
         compression-level: 0
         if-no-files-found: error
 
+    # Saved even after a finished build: the next build (new patches, new extension) then only
+    # recompiles what changed instead of starting from scratch.
     - name: Save build state
-      if: steps.compile.outputs.done != 'true' && inputs.save-state == 'true'
+      if: ${{ !cancelled() && inputs.save-state == 'true' }}
       shell: pwsh
       run: |
         # One zip of the whole tree, minus git metadata and Blink's web test suite (not needed to build).
@@ -92,7 +94,7 @@ runs:
 
     # A unique name per run, attempt and stage: a failed upload can never destroy an earlier save.
     - name: Upload build state
-      if: steps.compile.outputs.done != 'true' && inputs.save-state == 'true'
+      if: ${{ !cancelled() && inputs.save-state == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ inputs.state-name }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.state-label }}

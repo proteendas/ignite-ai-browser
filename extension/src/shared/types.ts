@@ -135,8 +135,12 @@ export interface AccountState {
 export interface SyncState {
   lastSyncAt: number | null;
   lastError: string | null;
-  /** Providers that have a key stored in the studio account (preview only — keys never leave the server). */
+  /** Providers that have a key stored in the studio account (previews). */
   accountKeys: { provider: string; keyPreview: string }[];
+  /** Keys copied from the account into this browser (provider → preview), so they can be refreshed or removed with it. */
+  importedKeys: Partial<Record<string, string>>;
+  /** Whether the studio can hand account keys to the browser ('unsupported' = an older studio without /api/keys/export). */
+  keyImport: 'ok' | 'unsupported' | 'error' | null;
 }
 
 export interface Source {

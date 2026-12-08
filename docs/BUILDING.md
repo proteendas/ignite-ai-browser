@@ -57,7 +57,7 @@ Expect around 2–3 stages, or 10–15 hours end to end. Hosted runners are free
 
 ### If a run fails, the next run continues where it stopped
 
-A stage saves its tree whenever it stops without finishing: at the time limit **and** on a compile error. So nothing is lost to a failure:
+A stage saves its tree whenever it stops: at the time limit, on a compile error, **and** after a finished build (so the next build with new patches or a new extension recompiles only what changed). So nothing is lost to a failure:
 
 1. Fix the problem (a patch, the overlay, the extension, the workflow) and push.
 2. Run **Build Windows** again. Stage 1 finds the newest saved state from *any* earlier run (saved states are kept for 7 days) and downloads it.

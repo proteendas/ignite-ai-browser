@@ -72,7 +72,36 @@ async function endpointFor(
     headers['HTTP-Referer'] = 'https://igniteai.browser';
     headers['X-Title'] = 'IgniteAI Browser';
   }
-  return { base, chatUrl: `${base}/chat/completions`, modelsUrl: `${base}/models`, headers };
+  const modelsUrl = info.modelsUrl === undefined ? `${base}/models` : info.modelsUrl;
+  return { base, chatUrl: `${base}/chat/completions`, modelsUrl, headers };
+}
+
+/** Human explanation for a failed model listing, with the fix. */
+function listError(id: ProviderId, status: number, detail: string): string {
+  const label = PROVIDER_BY_ID[id].label;
+  const local = PROVIDER_BY_ID[id].kind === 'local';
+  if (status === 401) return `${label} rejected the API key (401). Check the key in Settings → AI engine.`;
+  if (status === 403) {
+    if (id === 'ollama') {
+      return 'Ollama refused the request (403). Update Ollama, or start it with OLLAMA_ORIGINS="*" so the browser may use it.';
+    }
+    if (local) return `${label} refused the request (403). Allow requests from the browser in its server settings.`;
+    return `${label} refused access (403)${detail ? `: ${detail}` : ''}. The key may lack permission to list models, or the account/region isn't enabled.`;
+  }
+  if (status === 404) return `${label} has no model list at this address. Pick a model by name instead.`;
+  return `${label} couldn't list models (${status})${detail ? `: ${detail}` : ''}.`;
+}
+
+async function errorDetail(res: Response): Promise<string> {
+  const text = await res.text().catch(() => '');
+  try {
+    const parsed = JSON.parse(text) as { error?: { message?: string } | string; message?: string };
+    const msg = typeof parsed.error === 'string' ? parsed.error : parsed.error?.message ?? parsed.message;
+    if (msg) return msg.slice(0, 200);
+  } catch {
+    // not JSON
+  }
+  return text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
 }
 
 /** Lists chat-capable model ids the configured key/runtime can use. */
@@ -83,12 +112,27 @@ export async function listModels(id: ProviderId, settings: Settings, force = fal
     if (cached && Date.now() - cached.at < MODEL_CACHE_TTL) return cached.models;
   }
   const ep = await endpointFor(id, settings);
-  if (!ep?.modelsUrl) return [];
-  const res = await fetch(ep.modelsUrl, { headers: ep.headers, signal: AbortSignal.timeout(8_000) });
-  if (!res.ok) throw new LlmError(`${PROVIDER_BY_ID[id].label} refused to list models (${res.status}).`, id);
-  const body = (await res.json()) as { data?: { id: string }[]; models?: { name?: string; id?: string }[] };
-  const ids = (body.data ?? body.models ?? [])
-    .map((m) => ('id' in m && m.id ? m.id : (m as { name?: string }).name) ?? '')
+  if (!ep) return [];
+  if (!ep.modelsUrl) return PROVIDER_BY_ID[id].knownModels ?? [];
+  // Only the auth header goes to the model list (some lists reject a JSON content type on GET).
+  const headers = { ...ep.headers };
+  delete headers['Content-Type'];
+  let res: Response;
+  try {
+    res = await fetch(ep.modelsUrl, { headers, signal: AbortSignal.timeout(10_000), credentials: 'omit' });
+  } catch {
+    const local = PROVIDER_BY_ID[id].kind === 'local';
+    throw new LlmError(
+      local ? `${PROVIDER_BY_ID[id].label} isn't reachable at ${ep.base}. Is it running?` : `Couldn't reach ${PROVIDER_BY_ID[id].label}.`,
+      id
+    );
+  }
+  if (!res.ok) throw new LlmError(listError(id, res.status, await errorDetail(res)), id);
+  type Entry = { id?: string; name?: string; model?: string };
+  const body = (await res.json()) as Entry[] | { data?: Entry[]; models?: Entry[]; result?: Entry[] };
+  const list: Entry[] = Array.isArray(body) ? body : body.data ?? body.models ?? body.result ?? [];
+  const ids = list
+    .map((m) => m.id || m.name || m.model || '')
     .map((m) => m.replace(/^models\//, ''))
     .filter((m) => m && !NON_CHAT.test(m));
   const models = rankModels([...new Set(ids)]);
@@ -145,7 +189,9 @@ export async function isReachable(id: ProviderId, settings: Settings): Promise<b
   if (hit && Date.now() - hit.at < 30_000) return hit.ok;
   let ok = false;
   try {
-    ok = (await fetch(ep.modelsUrl, { headers: ep.headers, signal: AbortSignal.timeout(1_500) })).ok;
+    const headers = { ...ep.headers };
+    delete headers['Content-Type'];
+    ok = (await fetch(ep.modelsUrl, { headers, signal: AbortSignal.timeout(1_500), credentials: 'omit' })).ok;
   } catch {
     ok = false;
   }
@@ -194,6 +240,7 @@ async function postChat(
       headers: rt.headers,
       body: JSON.stringify(body),
       signal: opts.signal,
+      credentials: 'omit',
     });
   } catch (err) {
     if ((err as Error).name === 'AbortError') throw err;
@@ -215,8 +262,11 @@ async function postChat(
       // Not JSON; keep the raw snippet.
     }
     const retryable = res.status >= 429;
-    if (res.status === 401 || res.status === 403) {
+    if (res.status === 401) {
       throw new LlmError(`${rt.label} rejected the API key. Update it in Settings → AI engine.`, rt.id, true);
+    }
+    if (res.status === 403) {
+      throw new LlmError(listError(rt.id, 403, detail), rt.id, true);
     }
     if (res.status === 404 && /model/i.test(detail)) {
       throw new LlmError(

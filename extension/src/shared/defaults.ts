@@ -41,6 +41,8 @@ export const DEFAULT_SYNC: SyncState = {
   lastSyncAt: null,
   lastError: null,
   accountKeys: [],
+  importedKeys: {},
+  keyImport: null,
 };
 
 export const STORAGE_KEYS = {
