@@ -390,15 +390,17 @@ export function App() {
                   </div>
                 )}
 
-                <div className="relative mt-12 flex items-center justify-center gap-5 text-[12px] text-content-muted">
-                  {customizing && <CustomizePanel prefs={ntp} onChange={setNtp} onClose={() => setCustomizing(false)} />}
-                  <button
-                    onClick={() => setCustomizing((c) => !c)}
-                    aria-expanded={customizing}
-                    className="press focus-ignite glass-chip inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-content"
-                  >
-                    <Icon name="sliders" /> Customize
-                  </button>
+                <div className="mt-12 flex items-center justify-center gap-5 text-[12px] text-content-muted">
+                  <div className="relative">
+                    {customizing && <CustomizePanel prefs={ntp} onChange={setNtp} onClose={() => setCustomizing(false)} />}
+                    <button
+                      onClick={() => setCustomizing((c) => !c)}
+                      aria-expanded={customizing}
+                      className="press focus-ignite glass-chip inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-content"
+                    >
+                      <Icon name="sliders" /> Customize
+                    </button>
+                  </div>
                   <span className="flex items-center gap-1.5"><Kbd>{MOD_KEY}K</Kbd> New chat</span>
                   <span className="flex items-center gap-1.5"><Kbd>@</Kbd> Bring in a tab</span>
                   <span className="flex items-center gap-1.5"><Kbd>ai</Kbd> <Kbd>Space</Kbd> Ask from the address bar</span>

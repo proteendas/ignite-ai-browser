@@ -132,6 +132,15 @@ body {
       var(--shadow-pop);
   }
 
+  /* Opaque floating surface for menus/popovers that sit over text (glass there hurts legibility). */
+  .popover {
+    background: rgb(var(--c-surface-2));
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--glass-rim)),
+      inset 0 1px 0 0 rgb(var(--glass-spec)),
+      var(--shadow-pop);
+  }
+
   /* Small translucent controls (chips, inputs, secondary buttons). */
   .glass-chip {
     background: rgb(var(--c-content) / 0.055);

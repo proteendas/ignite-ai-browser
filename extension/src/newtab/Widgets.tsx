@@ -265,7 +265,11 @@ export function CustomizePanel({ prefs, onChange, onClose }: { prefs: NtpPrefs; 
     </label>
   );
   return (
-    <div className="glass glass-pop absolute bottom-14 left-1/2 z-30 w-[320px] -translate-x-1/2 rounded-2xl p-3 animate-fade-up" role="dialog" aria-label="Customize new tab">
+    <div
+      className="popover absolute bottom-11 left-0 z-30 w-[300px] rounded-2xl p-3 animate-fade-up"
+      role="dialog"
+      aria-label="Customize new tab"
+    >
       <div className="mb-1 flex items-center px-2 pt-1">
         <span className="flex-1 text-[13px] font-semibold text-content">Customize</span>
         <button onClick={onClose} aria-label="Close" className="focus-ignite rounded-md p-1 text-content-muted hover:text-content">
