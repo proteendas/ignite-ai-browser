@@ -1,0 +1,71 @@
+diff --git a/components/vector_icons/lightbulb_outline_old.icon b/components/vector_icons/lightbulb_outline_old.icon
+--- a/components/vector_icons/lightbulb_outline_old.icon
++++ b/components/vector_icons/lightbulb_outline_old.icon
+@@ -1,35 +1,33 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "lightbulb" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 9, 21,
+-R_CUBIC_TO, 0, 0.55, 0.45, 1, 1, 1,
+-R_H_LINE_TO, 4,
+-R_CUBIC_TO, 0.55, 0, 1, -0.45, 1, -1,
+-R_V_LINE_TO, -1,
+-H_LINE_TO, 9,
+-R_V_LINE_TO, 1,
+-CLOSE,
+-R_MOVE_TO, 3, -19,
+-CUBIC_TO, 8.14, 2, 5, 5.14, 5, 9,
+-R_CUBIC_TO, 0, 2.38, 1.19, 4.47, 3, 5.74,
+-V_LINE_TO, 17,
+-R_CUBIC_TO, 0, 0.55, 0.45, 1, 1, 1,
+-R_H_LINE_TO, 6,
+-R_CUBIC_TO, 0.55, 0, 1, -0.45, 1, -1,
+-R_V_LINE_TO, -2.26,
+-R_CUBIC_TO, 1.81, -1.27, 3, -3.36, 3, -5.74,
+-R_CUBIC_TO, 0, -3.86, -3.14, -7, -7, -7,
+-CLOSE,
+-R_MOVE_TO, 2.85, 11.1,
+-R_LINE_TO, -0.85, 0.6,
+-V_LINE_TO, 16,
+-R_H_LINE_TO, -4,
+-R_V_LINE_TO, -2.3,
+-R_LINE_TO, -0.85, -0.6,
+-ARC_TO, 5, 5, 0, 0, 1, 7, 9,
+-R_CUBIC_TO, 0, -2.76, 2.24, -5, 5, -5,
+-R_CUBIC_TO, 2.76, 0, 5, 2.24, 5, 5,
+-R_CUBIC_TO, 0, 1.63, -0.8, 3.16, -2.15, 4.1,
+-CLOSE
+\ No newline at end of file
++FILL_RULE_NONZERO,
++MOVE_TO, 4.8f, 9.6f,
++ARC_TO, 7.2f, 7.2f, 0, 1, 1, 17.009f, 14.772f,
++CUBIC_TO, 16.765f, 15.007f, 16.578f, 15.252f, 16.465f, 15.515f,
++LINE_TO, 15.551f, 17.638f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 15, 18,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 15, 19.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 15, 20.4f,
++LINE_TO, 14.731f, 20.936f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 13.658f, 21.6f,
++LINE_TO, 10.342f, 21.6f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 9.269f, 20.936f,
++LINE_TO, 9, 20.4f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 9, 19.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 9, 18,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 8.448f, 17.638f,
++LINE_TO, 7.535f, 15.514f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 0, 6.991f, 14.772f,
++ARC_TO, 7.176f, 7.176f, 0, 0, 1, 4.8f, 9.6f,
++MOVE_TO, 12, 3.6f,
++ARC_TO, 6, 6, 0, 0, 0, 7.825f, 13.91f,
++CUBIC_TO, 8.141f, 14.215f, 8.442f, 14.587f, 8.636f, 15.04f,
++LINE_TO, 9.396f, 16.8f,
++LINE_TO, 14.606f, 16.8f,
++LINE_TO, 15.365f, 15.04f,
++CUBIC_TO, 15.559f, 14.587f, 15.86f, 14.215f, 16.176f, 13.91f,
++ARC_TO, 6, 6, 0, 0, 0, 12, 3.6f

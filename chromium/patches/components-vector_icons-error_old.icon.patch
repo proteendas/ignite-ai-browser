@@ -1,0 +1,47 @@
+diff --git a/components/vector_icons/error_old.icon b/components/vector_icons/error_old.icon
+--- a/components/vector_icons/error_old.icon
++++ b/components/vector_icons/error_old.icon
+@@ -1,23 +1,23 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "exclamation-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 8, 0.91,
+-CUBIC_TO, 4.07, 0.91, 0.89, 4.1, 0.89, 8.03,
+-CUBIC_TO, 0.89, 11.96, 4.07, 15.14, 8, 15.14,
+-CUBIC_TO, 11.93, 15.14, 15.11, 11.96, 15.11, 8.03,
+-CUBIC_TO, 15.11, 4.1, 11.93, 0.91, 8, 0.91,
+-CLOSE,
+-MOVE_TO, 8.89, 11.55,
+-LINE_TO, 7.11, 11.55,
+-LINE_TO, 7.11, 9.78,
+-LINE_TO, 8.89, 9.78,
+-CLOSE,
+-MOVE_TO, 8.89, 8.89,
+-LINE_TO, 7.11, 8.89,
+-LINE_TO, 7.11, 4.45,
+-LINE_TO, 8.89, 4.45,
+-CLOSE,
+-MOVE_TO, 8.89, 8.89,
++FILL_RULE_NONZERO,
++MOVE_TO, 8, 14.125f,
++ARC_TO, 6.125f, 6.125f, 0, 1, 1, 8, 1.875f,
++ARC_TO, 6.125f, 6.125f, 0, 0, 1, 8, 14.125f,
++MOVE_TO, 8, 15,
++ARC_TO, 7, 7, 0, 1, 0, 8, 1,
++ARC_TO, 7, 7, 0, 0, 0, 8, 15,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 7.127f, 10.625f,
++ARC_TO, 0.875f, 0.875f, 0, 1, 1, 8.877f, 10.625f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 1, 7.127f, 10.625f,
++MOVE_TO, 7.212f, 5.371f,
++ARC_TO, 0.792f, 0.792f, 0, 1, 1, 8.788f, 5.371f,
++LINE_TO, 8.481f, 8.439f,
++ARC_TO, 0.483f, 0.483f, 0, 0, 1, 7.519f, 8.439f,
+ CLOSE

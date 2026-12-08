@@ -1,0 +1,66 @@
+diff --git a/chrome/app/vector_icons/dock_to_left_old.icon b/chrome/app/vector_icons/dock_to_left_old.icon
+--- a/chrome/app/vector_icons/dock_to_left_old.icon
++++ b/chrome/app/vector_icons/dock_to_left_old.icon
+@@ -1,37 +1,30 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "layout-sidebar" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 3.52f, 13.6f,
+-CUBIC_TO, 3.21f, 13.6f, 2.94f, 13.49f, 2.72f, 13.28f,
+-CUBIC_TO, 2.51f, 13.06f, 2.4f, 12.79f, 2.4f, 12.48f,
+-V_LINE_TO, 3.52f,
+-CUBIC_TO, 2.4f, 3.21f, 2.51f, 2.94f, 2.72f, 2.73f,
+-CUBIC_TO, 2.94f, 2.51f, 3.21f, 2.4f, 3.52f, 2.4f,
+-H_LINE_TO, 12.48f,
+-CUBIC_TO, 12.79f, 2.4f, 13.06f, 2.51f, 13.27f, 2.73f,
+-CUBIC_TO, 13.49f, 2.94f, 13.6f, 3.21f, 13.6f, 3.52f,
+-V_LINE_TO, 12.48f,
+-CUBIC_TO, 13.6f, 12.79f, 13.49f, 13.06f, 13.27f, 13.28f,
+-CUBIC_TO, 13.06f, 13.49f, 12.79f, 13.6f, 12.48f, 13.6f,
+-H_LINE_TO, 3.52f,
++MOVE_TO, 1, 3.625f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 2.75f, 1.875f,
++LINE_TO, 13.25f, 1.875f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 15, 3.625f,
++LINE_TO, 15, 12.375f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 13.25f, 14.125f,
++LINE_TO, 2.75f, 14.125f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 1, 12.375f,
+ CLOSE,
+-MOVE_TO, 5.6f, 12.4f,
+-V_LINE_TO, 3.6f,
+-H_LINE_TO, 3.6f,
+-V_LINE_TO, 12.4f,
+-H_LINE_TO, 5.6f,
++MOVE_TO, 5.375f, 2.75f,
++LINE_TO, 5.375f, 13.25f,
++LINE_TO, 13.25f, 13.25f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 14.125f, 12.375f,
++LINE_TO, 14.125f, 3.625f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 13.25f, 2.75f,
+ CLOSE,
+-MOVE_TO, 6.8f, 12.4f,
+-H_LINE_TO, 12.4f,
+-V_LINE_TO, 3.6f,
+-H_LINE_TO, 6.8f,
+-V_LINE_TO, 12.4f,
+-CLOSE,
+-MOVE_TO, 5.6f, 12.4f,
+-H_LINE_TO, 3.6f,
+-H_LINE_TO, 5.6f,
+-CLOSE,
+-NEW_PATH
++MOVE_TO, 4.5f, 2.75f,
++LINE_TO, 2.75f, 2.75f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 1.875f, 3.625f,
++LINE_TO, 1.875f, 12.375f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 2.75f, 13.25f,
++LINE_TO, 4.5f, 13.25f,
++CLOSE

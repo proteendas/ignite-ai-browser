@@ -1,0 +1,83 @@
+diff --git a/components/omnibox/browser/vector_icons/share_mac_chrome_refresh_old.icon b/components/omnibox/browser/vector_icons/share_mac_chrome_refresh_old.icon
+--- a/components/omnibox/browser/vector_icons/share_mac_chrome_refresh_old.icon
++++ b/components/omnibox/browser/vector_icons/share_mac_chrome_refresh_old.icon
+@@ -1,42 +1,39 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
+-
+-// Appearance Description: Square with rounded corners and an arrow pointing up
+-//   from the center.
+-// Note: Share icon specifically for MacOS.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "box-arrow-up" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+-MOVE_TO, 5.49, 19,
+-R_CUBIC_TO, -0.41, 0, -0.76, -0.15, -1.06, -0.44,
+-R_CUBIC_TO, -0.29, -0.29, -0.44, -0.65, -0.44, -1.06,
+-R_V_LINE_TO, -9,
+-R_CUBIC_TO, 0, -0.41, 0.15, -0.77, 0.44, -1.06,
+-R_CUBIC_TO, 0.29, -0.29, 0.65, -0.44, 1.06, -0.44,
+-R_H_LINE_TO, 2.5,
+-R_V_LINE_TO, 1.5,
+-R_H_LINE_TO, -2.5,
+-R_V_LINE_TO, 9,
+-R_H_LINE_TO, 9.01,
+-R_V_LINE_TO, -9,
+-H_LINE_TO, 12,
+-V_LINE_TO, 7,
+-R_H_LINE_TO, 2.5,
+-R_CUBIC_TO, 0.42, 0, 0.77, 0.15, 1.06, 0.44,
+-R_CUBIC_TO, 0.29, 0.29, 0.44, 0.65, 0.44, 1.06,
+-R_V_LINE_TO, 9,
+-R_CUBIC_TO, 0, 0.41, -0.15, 0.77, -0.44, 1.06,
+-R_CUBIC_TO, -0.29, 0.29, -0.65, 0.44, -1.06, 0.44,
+-H_LINE_TO, 5.49,
++MOVE_TO, 5.5f, 8,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 5, 8.5f,
++LINE_TO, 5, 16.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 5.5f, 17,
++LINE_TO, 14.5f, 17,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 15, 16.5f,
++LINE_TO, 15, 8.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 14.5f, 8,
++LINE_TO, 12.5f, 8,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 12.5f, 7,
++LINE_TO, 14.5f, 7,
++ARC_TO, 1.5f, 1.5f, 0, 0, 1, 16, 8.5f,
++LINE_TO, 16, 16.5f,
++ARC_TO, 1.5f, 1.5f, 0, 0, 1, 14.5f, 18,
++LINE_TO, 5.5f, 18,
++ARC_TO, 1.5f, 1.5f, 0, 0, 1, 4, 16.5f,
++LINE_TO, 4, 8.5f,
++ARC_TO, 1.5f, 1.5f, 0, 0, 1, 5.5f, 7,
++LINE_TO, 7.5f, 7,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 7.5f, 8,
+ CLOSE,
+-R_MOVE_TO, 3.76, -6,
+-V_LINE_TO, 3.88,
+-LINE_TO, 8.06, 5.07,
+-LINE_TO, 7, 4.01,
+-R_LINE_TO, 3, -3,
+-R_LINE_TO, 3, 3,
+-R_LINE_TO, -1.06, 1.06,
+-R_LINE_TO, -1.19, -1.19,
+-V_LINE_TO, 13,
+-R_H_LINE_TO, -1.5,
+-CLOSE
+\ No newline at end of file
++NEW_PATH,
++MOVE_TO, 9.646f, 2.146f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 10.354f, 2.146f,
++LINE_TO, 13.354f, 5.146f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 12.646f, 5.854f,
++LINE_TO, 10.5f, 3.707f,
++LINE_TO, 10.5f, 12.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 9.5f, 12.5f,
++LINE_TO, 9.5f, 3.707f,
++LINE_TO, 7.354f, 5.854f,
++ARC_TO, 0.5f, 0.5f, 0, 1, 1, 6.646f, 5.146f,
++CLOSE

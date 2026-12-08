@@ -1,0 +1,33 @@
+diff --git a/ui/views/vector_icons/arrow_drop_up.icon b/ui/views/vector_icons/arrow_drop_up.icon
+--- a/ui/views/vector_icons/arrow_drop_up.icon
++++ b/ui/views/vector_icons/arrow_drop_up.icon
+@@ -1,18 +1,15 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "caret-up-fill" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 6.9f, 12,
+-R_ARC_TO, 0.35f, 0.35f, 0, 0, 1, -0.27f, -0.11f,
+-R_ARC_TO, 0.37f, 0.37f, 0, 0, 1, -0.1f, -0.26f,
+-R_CUBIC_TO, 0, -0.02f, 0.04f, -0.1f, 0.13f, -0.27f,
+-R_LINE_TO, 2.96f, -2.96f,
+-ARC_TO, 0.55f, 0.55f, 0, 0, 1, 10, 8.23f,
+-R_ARC_TO, 0.54f, 0.54f, 0, 0, 1, 0.4f, 0.17f,
+-R_LINE_TO, 2.96f, 2.96f,
+-R_CUBIC_TO, 0.04f, 0.04f, 0.08f, 0.09f, 0.09f, 0.13f,
+-R_ARC_TO, 0.36f, 0.36f, 0, 0, 1, -0.07f, 0.4f,
+-R_ARC_TO, 0.35f, 0.35f, 0, 0, 1, -0.27f, 0.11f,
++MOVE_TO, 9.247f, 6.86f,
++LINE_TO, 4.451f, 12.341f,
++CUBIC_TO, 3.885f, 12.988f, 4.345f, 14, 5.204f, 14,
++LINE_TO, 14.796f, 14,
++ARC_TO, 1, 1, 0, 0, 0, 15.549f, 12.341f,
++LINE_TO, 10.753f, 6.861f,
++ARC_TO, 1, 1, 0, 0, 0, 9.247f, 6.861f,
+ CLOSE

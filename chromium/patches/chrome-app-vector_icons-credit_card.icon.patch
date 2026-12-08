@@ -1,0 +1,71 @@
+diff --git a/chrome/app/vector_icons/credit_card.icon b/chrome/app/vector_icons/credit_card.icon
+--- a/chrome/app/vector_icons/credit_card.icon
++++ b/chrome/app/vector_icons/credit_card.icon
+@@ -1,33 +1,41 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "credit-card" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 22, 6,
+-R_V_LINE_TO, 12,
+-R_CUBIC_TO, 0, 0.55f, -0.19f, 1.02f, -0.59f, 1.41f,
+-R_CUBIC_TO, -0.39f, 0.39f, -0.86f, 0.59f, -1.41f, 0.59f,
+-H_LINE_TO, 4,
+-R_CUBIC_TO, -0.55f, 0, -1.02f, -0.19f, -1.41f, -0.59f,
+-ARC_TO, 1.94f, 1.94f, 0, 0, 1, 2, 18,
+-V_LINE_TO, 6,
+-R_CUBIC_TO, 0, -0.55f, 0.2f, -1.02f, 0.59f, -1.41f,
+-CUBIC_TO, 2.98f, 4.2f, 3.45f, 4, 4, 4,
+-R_H_LINE_TO, 16,
+-R_CUBIC_TO, 0.55f, 0, 1.02f, 0.2f, 1.41f, 0.59f,
+-R_CUBIC_TO, 0.39f, 0.39f, 0.59f, 0.86f, 0.59f, 1.41f,
++MOVE_TO, 2.4f, 7.2f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 4.8f, 4.8f,
++LINE_TO, 19.2f, 4.8f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 21.6f, 7.2f,
++LINE_TO, 21.6f, 16.8f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 19.2f, 19.2f,
++LINE_TO, 4.8f, 19.2f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 2.4f, 16.8f,
+ CLOSE,
+-MOVE_TO, 4, 8,
+-R_H_LINE_TO, 16,
+-V_LINE_TO, 6,
+-H_LINE_TO, 4,
++MOVE_TO, 4.8f, 6,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 3.6f, 7.2f,
++LINE_TO, 3.6f, 8.4f,
++LINE_TO, 20.4f, 8.4f,
++LINE_TO, 20.4f, 7.2f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 19.2f, 6,
+ CLOSE,
+-R_MOVE_TO, 0, 4,
+-R_V_LINE_TO, 6,
+-R_H_LINE_TO, 16,
+-R_V_LINE_TO, -6,
++MOVE_TO, 20.4f, 10.8f,
++LINE_TO, 3.6f, 10.8f,
++LINE_TO, 3.6f, 16.8f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 4.8f, 18,
++LINE_TO, 19.2f, 18,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 20.4f, 16.8f,
+ CLOSE,
+-R_MOVE_TO, 0, 6,
+-V_LINE_TO, 6,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 4.8f, 14.4f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 6, 13.2f,
++LINE_TO, 7.2f, 13.2f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 8.4f, 14.4f,
++LINE_TO, 8.4f, 15.6f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 7.2f, 16.8f,
++LINE_TO, 6, 16.8f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 4.8f, 15.6f,
+ CLOSE

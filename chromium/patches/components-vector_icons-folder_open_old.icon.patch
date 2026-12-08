@@ -1,0 +1,65 @@
+diff --git a/components/vector_icons/folder_open_old.icon b/components/vector_icons/folder_open_old.icon
+--- a/components/vector_icons/folder_open_old.icon
++++ b/components/vector_icons/folder_open_old.icon
+@@ -1,22 +1,42 @@
+-// Copyright 2019 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "folder2-open" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-MOVE_TO, 40, 12,
+-H_LINE_TO, 24,
+-R_LINE_TO, -4, -4,
+-H_LINE_TO, 8,
+-R_CUBIC_TO, -2.21, 0, -3.98, 1.79, -3.98, 4,
+-LINE_TO, 4, 36,
+-R_CUBIC_TO, 0, 2.21, 1.79, 4, 4, 4,
+-R_H_LINE_TO, 32,
+-R_CUBIC_TO, 2.21, 0, 4, -1.79, 4, -4,
+-V_LINE_TO, 16,
+-R_CUBIC_TO, 0, -2.21, -1.79, -4, -4, -4,
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 7.2f, 13.2f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 10.8f, 9.6f,
++LINE_TO, 17.434f, 9.6f,
++CUBIC_TO, 19.733f, 9.6f, 21.658f, 10.944f, 22.98f, 12.442f,
++CUBIC_TO, 23.964f, 13.555f, 25.152f, 14.4f, 26.4f, 14.4f,
++LINE_TO, 37.2f, 14.4f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 40.8f, 18,
++LINE_TO, 40.8f, 19.536f,
++CUBIC_TO, 42.168f, 20.172f, 43.056f, 21.638f, 42.854f, 23.246f,
++LINE_TO, 41.318f, 35.544f,
++ARC_TO, 6, 6, 0, 0, 1, 35.359f, 40.8f,
++LINE_TO, 12.638f, 40.8f,
++ARC_TO, 6, 6, 0, 0, 1, 6.684f, 35.544f,
++LINE_TO, 5.148f, 23.246f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 7.2f, 19.536f,
+ CLOSE,
+-R_MOVE_TO, 0, 24,
+-H_LINE_TO, 8,
+-V_LINE_TO, 16,
+-R_H_LINE_TO, 32,
+-R_V_LINE_TO, 20,
++MOVE_TO, 9.6f, 19.2f,
++LINE_TO, 38.4f, 19.2f,
++LINE_TO, 38.4f, 18,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 37.2f, 16.8f,
++LINE_TO, 26.4f, 16.8f,
++CUBIC_TO, 24.086f, 16.8f, 22.296f, 15.29f, 21.182f, 14.03f,
++CUBIC_TO, 20.098f, 12.802f, 18.768f, 12, 17.434f, 12,
++LINE_TO, 10.8f, 12,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 9.6f, 13.2f,
++CLOSE,
++MOVE_TO, 8.719f, 21.6f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 7.529f, 22.949f,
++LINE_TO, 9.065f, 35.246f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 0, 12.638f, 38.4f,
++LINE_TO, 35.362f, 38.4f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 0, 38.935f, 35.246f,
++LINE_TO, 40.471f, 22.949f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 39.281f, 21.6f,
+ CLOSE

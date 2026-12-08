@@ -1,0 +1,44 @@
+diff --git a/chrome/app/vector_icons/user_account_avatar_old.icon b/chrome/app/vector_icons/user_account_avatar_old.icon
+--- a/chrome/app/vector_icons/user_account_avatar_old.icon
++++ b/chrome/app/vector_icons/user_account_avatar_old.icon
+@@ -1,23 +1,19 @@
+-// Copyright 2016 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "person-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 64,
+-MOVE_TO, 32, 0,
+-CUBIC_TO, 14.34, 0, 0, 14.34, 0, 32,
+-CUBIC_TO, 0, 49.66, 14.34, 64, 32, 64,
+-CUBIC_TO, 49.66, 64, 64, 49.66, 64, 32,
+-CUBIC_TO, 64, 14.34, 49.66, 0, 32, 0,
+-CLOSE,
+-MOVE_TO, 32, 9.6,
+-CUBIC_TO, 37.31, 9.6, 41.6, 13.89, 41.6, 19.2,
+-CUBIC_TO, 41.6, 24.51, 37.31, 28.8, 32, 28.8,
+-CUBIC_TO, 26.69, 28.8, 22.4, 24.51, 22.4, 19.2,
+-CUBIC_TO, 22.4, 13.89, 26.69, 9.6, 32, 9.6,
+-CLOSE,
+-MOVE_TO, 32, 55.04,
+-CUBIC_TO, 24, 55.04, 16.93, 50.94, 12.8, 44.74,
+-CUBIC_TO, 12.9, 38.37, 25.6, 34.88, 32, 34.88,
+-CUBIC_TO, 38.37, 34.88, 51.1, 38.37, 51.2, 44.74,
+-CUBIC_TO, 47.07, 50.94, 40, 55.04, 32, 55.04,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 41.6f, 25.6f,
++ARC_TO, 9.6f, 9.6f, 0, 1, 1, 22.4f, 25.6f,
++ARC_TO, 9.6f, 9.6f, 0, 0, 1, 41.6f, 25.6f,
++NEW_PATH,
++MOVE_TO, 6.4f, 32,
++ARC_TO, 25.6f, 25.6f, 0, 1, 1, 57.6f, 32,
++ARC_TO, 25.6f, 25.6f, 0, 0, 1, 6.4f, 32,
++MOVE_TO, 32, 9.6f,
++ARC_TO, 22.4f, 22.4f, 0, 0, 0, 14.502f, 45.984f,
++CUBIC_TO, 16.774f, 42.323f, 21.776f, 38.4f, 32, 38.4f,
++CUBIC_TO, 42.224f, 38.4f, 47.222f, 42.32f, 49.498f, 45.984f,
++ARC_TO, 22.4f, 22.4f, 0, 0, 0, 32, 9.6f

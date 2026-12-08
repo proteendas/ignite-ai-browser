@@ -1,0 +1,30 @@
+diff --git a/chrome/app/vector_icons/keyboard_arrow_down_old.icon b/chrome/app/vector_icons/keyboard_arrow_down_old.icon
+--- a/chrome/app/vector_icons/keyboard_arrow_down_old.icon
++++ b/chrome/app/vector_icons/keyboard_arrow_down_old.icon
+@@ -1,13 +1,15 @@
+-// Copyright 2022 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-down" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 7.41, 8.59,
+-LINE_TO, 12, 13.17,
+-R_LINE_TO, 4.59, -4.58,
+-LINE_TO, 18, 10,
+-R_LINE_TO, -6, 6,
+-R_LINE_TO, -6, -6,
+-R_LINE_TO, 1.41, -1.41,
+-CLOSE
++MOVE_TO, 4.375f, 7.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 5.225f, 7.975f,
++LINE_TO, 12, 14.752f,
++LINE_TO, 18.775f, 7.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 19.625f, 8.825f,
++LINE_TO, 12.425f, 16.025f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 11.575f, 16.025f,
++LINE_TO, 4.375f, 8.825f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 4.375f, 7.975f

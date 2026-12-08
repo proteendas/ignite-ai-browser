@@ -1,0 +1,57 @@
+diff --git a/chrome/app/vector_icons/zoom_plus_menu_refresh_old.icon b/chrome/app/vector_icons/zoom_plus_menu_refresh_old.icon
+--- a/chrome/app/vector_icons/zoom_plus_menu_refresh_old.icon
++++ b/chrome/app/vector_icons/zoom_plus_menu_refresh_old.icon
+@@ -1,18 +1,37 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "zoom-in" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 7.31, 12.09,
+-R_V_LINE_TO, -3.4,
+-H_LINE_TO, 3.91,
+-V_LINE_TO, 7.31,
+-R_H_LINE_TO, 3.4,
+-R_V_LINE_TO, -3.4,
+-R_H_LINE_TO, 1.38,
+-R_V_LINE_TO, 3.4,
+-R_H_LINE_TO, 3.4,
+-R_V_LINE_TO, 1.38,
+-H_LINE_TO, 8.69,
+-R_V_LINE_TO, 3.4,
+-CLOSE
++MOVE_TO, 6.688f, 11.5f,
++ARC_TO, 4.812f, 4.812f, 0, 1, 0, 6.688f, 1.875f,
++ARC_TO, 4.812f, 4.812f, 0, 0, 0, 6.688f, 11.5f,
++MOVE_TO, 12.375f, 6.688f,
++ARC_TO, 5.688f, 5.688f, 0, 1, 1, 1, 6.688f,
++ARC_TO, 5.688f, 5.688f, 0, 0, 1, 12.375f, 6.688f,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 10.051f, 11.274f,
++QUADRATIC_TO, 10.089f, 11.327f, 10.137f, 11.375f,
++LINE_TO, 13.505f, 14.744f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 14.744f, 13.506f,
++LINE_TO, 11.375f, 10.138f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 11.274f, 10.05f,
++ARC_TO, 5.688f, 5.688f, 0, 0, 1, 10.051f, 11.275f,
++CLOSE,
++NEW_PATH,
++MOVE_TO, 6.688f, 3.625f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.125f, 4.062f,
++LINE_TO, 7.125f, 6.25f,
++LINE_TO, 9.312f, 6.25f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 9.312f, 7.125f,
++LINE_TO, 7.125f, 7.125f,
++LINE_TO, 7.125f, 9.312f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 6.25f, 9.312f,
++LINE_TO, 6.25f, 7.125f,
++LINE_TO, 4.062f, 7.125f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 4.062f, 6.25f,
++LINE_TO, 6.25f, 6.25f,
++LINE_TO, 6.25f, 4.062f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 6.688f, 3.625f

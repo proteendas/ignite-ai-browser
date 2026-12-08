@@ -1,0 +1,56 @@
+diff --git a/chrome/app/vector_icons/account_child_circle_old.icon b/chrome/app/vector_icons/account_child_circle_old.icon
+--- a/chrome/app/vector_icons/account_child_circle_old.icon
++++ b/chrome/app/vector_icons/account_child_circle_old.icon
+@@ -1,35 +1,19 @@
+-// Copyright 2016 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "person-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-CIRCLE, 12, 13.49, 1.5,
+-MOVE_TO, 12, 2,
+-CUBIC_TO, 6.48, 2, 2, 6.48, 2, 12,
+-R_CUBIC_TO, 0, 5.52, 4.48, 10, 10, 10,
+-R_CUBIC_TO, 5.52, 0, 10, -4.48, 10, -10,
+-CUBIC_TO, 22, 6.48, 17.52, 2, 12, 2,
+-CLOSE,
+-R_MOVE_TO, 0, 2,
+-R_CUBIC_TO, 1.38, 0, 2.5, 1.12, 2.5, 2.5,
+-CUBIC_TO, 14.5, 7.88, 13.38, 9, 12, 9,
+-CUBIC_TO, 10.62, 9, 9.5, 7.88, 9.5, 6.5,
+-CUBIC_TO, 9.5, 5.12, 10.62, 4, 12, 4,
+-CLOSE,
+-R_MOVE_TO, 5, 13.22,
+-R_CUBIC_TO, 0, 0.89, -0.84, 1.66, -2, 2.17,
+-R_V_LINE_TO, -1.72,
+-R_CUBIC_TO, 0, -0.73, -0.93, -1.32, -2, -1.55,
+-R_CUBIC_TO, -0.33, -0.08, -0.67, -0.12, -1, -0.12,
+-R_CUBIC_TO, -1.29, 0, -2.7, 0.59, -2.95, 1.4,
+-R_CUBIC_TO, 0.88, 0.38, 1.94, 0.6, 2.95, 0.6,
+-R_CUBIC_TO, 0.33, 0, 0.67, -0.03, 1, -0.08,
+-R_V_LINE_TO, 2,
+-R_CUBIC_TO, -0.33, 0.05, -0.67, 0.08, -1, 0.08,
+-R_CUBIC_TO, -1.03, 0, -2.11, -0.23, -3, -0.61,
+-R_CUBIC_TO, -1.16, -0.5, -2, -1.27, -2, -2.17,
+-R_V_LINE_TO, -4.44,
+-CUBIC_TO, 7, 11.2, 9.63, 10, 12, 10,
+-R_CUBIC_TO, 2.37, 0, 5, 1.2, 5, 2.78,
+-R_V_LINE_TO, 4.44,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 15.6f, 9.6f,
++ARC_TO, 3.6f, 3.6f, 0, 1, 1, 8.4f, 9.6f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 15.6f, 9.6f,
++NEW_PATH,
++MOVE_TO, 2.4f, 12,
++ARC_TO, 9.6f, 9.6f, 0, 1, 1, 21.6f, 12,
++ARC_TO, 9.6f, 9.6f, 0, 0, 1, 2.4f, 12,
++MOVE_TO, 12, 3.6f,
++ARC_TO, 8.4f, 8.4f, 0, 0, 0, 5.438f, 17.244f,
++CUBIC_TO, 6.29f, 15.871f, 8.166f, 14.4f, 12, 14.4f,
++CUBIC_TO, 15.834f, 14.4f, 17.708f, 15.87f, 18.562f, 17.244f,
++ARC_TO, 8.4f, 8.4f, 0, 0, 0, 12, 3.6f

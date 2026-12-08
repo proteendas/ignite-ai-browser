@@ -1,0 +1,62 @@
+diff --git a/chrome/app/vector_icons/download_warning_old.icon b/chrome/app/vector_icons/download_warning_old.icon
+--- a/chrome/app/vector_icons/download_warning_old.icon
++++ b/chrome/app/vector_icons/download_warning_old.icon
+@@ -1,24 +1,38 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "exclamation-triangle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+-MOVE_TO, 1, 17,
+-LINE_TO, 10, 2,
+-LINE_TO, 19, 17,
++FILL_RULE_NONZERO,
++MOVE_TO, 9.938f, 4.016f,
++ARC_TO, 0.13f, 0.13f, 0, 0, 1, 10.002f, 4,
++ARC_TO, 0.13f, 0.13f, 0, 0, 1, 10.065f, 4.016f,
++ARC_TO, 0.15f, 0.15f, 0, 0, 1, 10.119f, 4.073f,
++LINE_TO, 16.976f, 15.74f,
++CUBIC_TO, 17.012f, 15.8f, 17.011f, 15.864f, 16.978f, 15.923f,
++ARC_TO, 0.2f, 0.2f, 0, 0, 1, 16.924f, 15.983f,
++ARC_TO, 0.1f, 0.1f, 0, 0, 1, 16.858f, 16,
++LINE_TO, 3.146f, 16,
++ARC_TO, 0.1f, 0.1f, 0, 0, 1, 3.08f, 15.983f,
++ARC_TO, 0.2f, 0.2f, 0, 0, 1, 3.026f, 15.923f,
++ARC_TO, 0.18f, 0.18f, 0, 0, 1, 3.028f, 15.74f,
++LINE_TO, 9.884f, 4.073f,
++ARC_TO, 0.15f, 0.15f, 0, 0, 1, 9.938f, 4.016f,
++MOVE_TO, 10.982f, 3.566f,
++ARC_TO, 1.13f, 1.13f, 0, 0, 0, 9.022f, 3.566f,
++LINE_TO, 2.165f, 15.233f,
++CUBIC_TO, 1.708f, 16.011f, 2.256f, 17, 3.145f, 17,
++LINE_TO, 16.858f, 17,
++CUBIC_TO, 17.747f, 17, 18.296f, 16.01f, 17.838f, 15.233f,
+ CLOSE,
+-MOVE_TO, 10, 14.5,
+-CUBIC_TO, 10.21, 14.5, 10.39, 14.43, 10.53, 14.29,
+-CUBIC_TO, 10.68, 14.14, 10.75, 13.96, 10.75, 13.75,
+-CUBIC_TO, 10.75, 13.54, 10.68, 13.36, 10.54, 13.22,
+-CUBIC_TO, 10.39, 13.07, 10.21, 13, 10, 13,
+-CUBIC_TO, 9.79, 13, 9.61, 13.07, 9.47, 13.21,
+-CUBIC_TO, 9.32, 13.36, 9.25, 13.54, 9.25, 13.75,
+-CUBIC_TO, 9.25, 13.96, 9.32, 14.14, 9.46, 14.28,
+-CUBIC_TO, 9.61, 14.43, 9.79, 14.5, 10, 14.5,
+-CLOSE,
+-MOVE_TO, 9.25, 12,
+-LINE_TO, 10.75, 12,
+-LINE_TO, 10.75, 8,
+-LINE_TO, 9.25, 8,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 9.002f, 14,
++ARC_TO, 1, 1, 0, 1, 1, 11.002f, 14,
++ARC_TO, 1, 1, 0, 0, 1, 9.002f, 14,
++MOVE_TO, 9.1f, 7.995f,
++ARC_TO, 0.905f, 0.905f, 0, 1, 1, 10.9f, 7.995f,
++LINE_TO, 10.55f, 11.502f,
++ARC_TO, 0.552f, 0.552f, 0, 0, 1, 9.45f, 11.502f,
+ CLOSE

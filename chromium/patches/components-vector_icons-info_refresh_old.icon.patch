@@ -7,8 +7,8 @@ diff --git a/components/vector_icons/info_refresh_old.icon b/components/vector_i
 -// found in the LICENSE file.
 +// Copyright 2026 IgniteAI. All rights reserved.
 +// IgniteAI Browser: Bootstrap Icons "info-circle" (MIT, the IgniteAI Studio icon
-+// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
-+// matches IgniteAI Studio.
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
  
  CANVAS_DIMENSIONS, 16,
  FILL_RULE_NONZERO,

@@ -1,0 +1,53 @@
+diff --git a/chrome/app/vector_icons/open_in_full_old.icon b/chrome/app/vector_icons/open_in_full_old.icon
+--- a/chrome/app/vector_icons/open_in_full_old.icon
++++ b/chrome/app/vector_icons/open_in_full_old.icon
+@@ -1,21 +1,30 @@
+-// Copyright 2025 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "arrows-angle-expand" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 3, 21,
+-R_V_LINE_TO, -8,
+-R_H_LINE_TO, 2,
+-R_V_LINE_TO, 4.6,
+-LINE_TO, 17.6, 5,
+-H_LINE_TO, 13,
+-V_LINE_TO, 3,
+-R_H_LINE_TO, 8,
+-R_V_LINE_TO, 8,
+-R_H_LINE_TO, -2,
+-V_LINE_TO, 6.4,
+-LINE_TO, 6.4, 19,
+-H_LINE_TO, 11,
+-R_V_LINE_TO, 2,
+-CLOSE
++MOVE_TO, 9.394f, 14.606f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 8.545f, 14.606f,
++LINE_TO, 3.63f, 19.522f,
++LINE_TO, 3.63f, 16.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 2.43f, 16.2f,
++LINE_TO, 2.43f, 20.97f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 3.03f, 21.57f,
++LINE_TO, 7.8f, 21.57f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 7.8f, 20.37f,
++LINE_TO, 4.478f, 20.37f,
++LINE_TO, 9.394f, 15.455f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 9.394f, 14.606f,
++MOVE_TO, 14.606f, 9.394f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 15.455f, 9.394f,
++LINE_TO, 20.37f, 4.478f,
++LINE_TO, 20.37f, 7.8f,
++ARC_TO, 0.6f, 0.6f, 0, 1, 0, 21.57f, 7.8f,
++LINE_TO, 21.57f, 3.03f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 20.97f, 2.43f,
++LINE_TO, 16.2f, 2.43f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 16.2f, 3.63f,
++LINE_TO, 19.522f, 3.63f,
++LINE_TO, 14.606f, 8.545f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 14.606f, 9.394f

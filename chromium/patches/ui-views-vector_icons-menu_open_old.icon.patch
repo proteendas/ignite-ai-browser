@@ -1,0 +1,56 @@
+diff --git a/ui/views/vector_icons/menu_open_old.icon b/ui/views/vector_icons/menu_open_old.icon
+--- a/ui/views/vector_icons/menu_open_old.icon
++++ b/ui/views/vector_icons/menu_open_old.icon
+@@ -1,30 +1,24 @@
+-// Copyright 2025 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "list" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 3, 18,
+-LINE_TO, 3, 16,
+-LINE_TO, 16, 16,
+-LINE_TO, 16, 18,
+-CLOSE,
+-MOVE_TO, 19.6f, 17,
+-LINE_TO, 14.6f, 12,
+-LINE_TO, 19.6f, 7,
+-LINE_TO, 21, 8.4f,
+-LINE_TO, 17.4f, 12,
+-LINE_TO, 21, 15.6f,
+-CLOSE,
+-MOVE_TO, 3, 13,
+-LINE_TO, 3, 11,
+-LINE_TO, 13, 11,
+-LINE_TO, 13, 13,
+-CLOSE,
+-MOVE_TO, 3, 8,
+-LINE_TO, 3, 6,
+-LINE_TO, 16, 6,
+-LINE_TO, 16, 8,
+-CLOSE,
+-MOVE_TO, 3, 8,
+-CLOSE
++MOVE_TO, 5.4f, 16.8f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 6, 16.2f,
++LINE_TO, 18, 16.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18, 17.4f,
++LINE_TO, 6, 17.4f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 5.4f, 16.8f,
++MOVE_TO, 5.4f, 12,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 6, 11.4f,
++LINE_TO, 18, 11.4f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18, 12.6f,
++LINE_TO, 6, 12.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 5.4f, 12,
++MOVE_TO, 5.4f, 7.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 6, 6.6f,
++LINE_TO, 18, 6.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18, 7.8f,
++LINE_TO, 6, 7.8f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 5.4f, 7.2f

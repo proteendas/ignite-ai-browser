@@ -1,0 +1,64 @@
+diff --git a/components/omnibox/browser/vector_icons/share_win_chrome_refresh_old.icon b/components/omnibox/browser/vector_icons/share_win_chrome_refresh_old.icon
+--- a/components/omnibox/browser/vector_icons/share_win_chrome_refresh_old.icon
++++ b/components/omnibox/browser/vector_icons/share_win_chrome_refresh_old.icon
+@@ -1,36 +1,26 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
+-
+-// Appearance Description: A square open at the top with a curved arrow pointing
+-//   from the center to the right.
+-// Note: Share icon specifically for Windows.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "share" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+-MOVE_TO, 14.5, 15.5,
+-R_H_LINE_TO, -10,
+-V_LINE_TO, 4,
+-H_LINE_TO, 3,
+-R_V_LINE_TO, 11.5,
+-R_CUBIC_TO, 0, 0.83, 0.67, 1.5, 1.5, 1.5,
+-R_H_LINE_TO, 10,
+-R_CUBIC_TO, 0.83, 0, 1.5, -0.67, 1.5, -1.5,
+-V_LINE_TO, 12,
+-R_H_LINE_TO, -1.5,
+-R_V_LINE_TO, 3.5,
+-CLOSE,
+-NEW_PATH,
+-MOVE_TO, 7.5, 7.25,
+-R_H_LINE_TO, 6.63,
+-R_LINE_TO, -1.69, 1.69,
+-LINE_TO, 13.5, 10,
+-LINE_TO, 17, 6.5,
+-LINE_TO, 13.5, 3,
+-R_LINE_TO, -1.06, 1.06,
+-R_LINE_TO, 1.69, 1.69,
+-H_LINE_TO, 7.5,
+-R_CUBIC_TO, -0.83, 0, -1.5, 0.67, -1.5, 1.5,
+-R_V_LINE_TO, 4.25,
+-R_H_LINE_TO, 1.5,
+-V_LINE_TO, 7.25,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 15.5f, 3,
++ARC_TO, 1.5f, 1.5f, 0, 1, 0, 15.5f, 6,
++ARC_TO, 1.5f, 1.5f, 0, 0, 0, 15.5f, 3,
++MOVE_TO, 13, 4.5f,
++ARC_TO, 2.5f, 2.5f, 0, 1, 1, 13.603f, 6.128f,
++LINE_TO, 6.885f, 9.248f,
++ARC_TO, 2.5f, 2.5f, 0, 0, 1, 6.885f, 10.752f,
++LINE_TO, 13.603f, 13.872f,
++ARC_TO, 2.5f, 2.5f, 0, 1, 1, 13.115f, 14.748f,
++LINE_TO, 6.397f, 11.628f,
++ARC_TO, 2.5f, 2.5f, 0, 1, 1, 6.397f, 8.372f,
++LINE_TO, 13.115f, 5.252f,
++ARC_TO, 2.5f, 2.5f, 0, 0, 1, 13, 4.5f,
++MOVE_TO, 4.5f, 8.5f,
++ARC_TO, 1.5f, 1.5f, 0, 1, 0, 4.5f, 11.5f,
++ARC_TO, 1.5f, 1.5f, 0, 0, 0, 4.5f, 8.5f,
++MOVE_TO, 15.5f, 14,
++ARC_TO, 1.5f, 1.5f, 0, 1, 0, 15.5f, 17,
++ARC_TO, 1.5f, 1.5f, 0, 0, 0, 15.5f, 14

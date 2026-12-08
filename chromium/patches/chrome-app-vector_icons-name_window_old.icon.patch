@@ -7,8 +7,8 @@ diff --git a/chrome/app/vector_icons/name_window_old.icon b/chrome/app/vector_ic
 -// found in the LICENSE file.
 +// Copyright 2026 IgniteAI. All rights reserved.
 +// IgniteAI Browser: Bootstrap Icons "window" (MIT, the IgniteAI Studio icon
-+// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
-+// matches IgniteAI Studio.
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
  
  CANVAS_DIMENSIONS, 16,
  FILL_RULE_NONZERO,

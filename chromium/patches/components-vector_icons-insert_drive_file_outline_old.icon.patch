@@ -1,0 +1,50 @@
+diff --git a/components/vector_icons/insert_drive_file_outline_old.icon b/components/vector_icons/insert_drive_file_outline_old.icon
+--- a/components/vector_icons/insert_drive_file_outline_old.icon
++++ b/components/vector_icons/insert_drive_file_outline_old.icon
+@@ -1,23 +1,27 @@
+-// Copyright 2019 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "file-earmark" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 14, 2,
+-H_LINE_TO, 6,
+-R_CUBIC_TO, -1.1, 0, -1.99, 0.9, -1.99, 2,
+-LINE_TO, 4, 20,
+-R_CUBIC_TO, 0, 1.1, 0.89, 2, 1.99, 2,
+-H_LINE_TO, 18,
+-R_CUBIC_TO, 1.1, 0, 2, -0.9, 2, -2,
+-V_LINE_TO, 8,
+-R_LINE_TO, -6, -6,
++FILL_RULE_NONZERO,
++MOVE_TO, 19.2f, 7.8f,
++LINE_TO, 19.2f, 19.2f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 16.8f, 21.6f,
++LINE_TO, 7.2f, 21.6f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 4.8f, 19.2f,
++LINE_TO, 4.8f, 4.8f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 7.2f, 2.4f,
++LINE_TO, 13.8f, 2.4f,
+ CLOSE,
+-MOVE_TO, 6, 20,
+-V_LINE_TO, 4,
+-R_H_LINE_TO, 7,
+-R_V_LINE_TO, 5,
+-R_H_LINE_TO, 5,
+-R_V_LINE_TO, 11,
+-H_LINE_TO, 6,
++MOVE_TO, 15.6f, 7.8f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 13.8f, 6,
++LINE_TO, 13.8f, 3.6f,
++LINE_TO, 7.2f, 3.6f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 6, 4.8f,
++LINE_TO, 6, 19.2f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 7.2f, 20.4f,
++LINE_TO, 16.8f, 20.4f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 18, 19.2f,
++LINE_TO, 18, 7.8f,
+ CLOSE

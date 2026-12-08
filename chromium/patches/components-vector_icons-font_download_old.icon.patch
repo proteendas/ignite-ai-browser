@@ -1,0 +1,64 @@
+diff --git a/components/vector_icons/font_download_old.icon b/components/vector_icons/font_download_old.icon
+--- a/components/vector_icons/font_download_old.icon
++++ b/components/vector_icons/font_download_old.icon
+@@ -1,39 +1,24 @@
+-// Copyright 2020 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "fonts" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 20, 2,
+-H_LINE_TO, 4,
+-R_CUBIC_TO, -1.1, 0, -2, 0.9, -2, 2,
+-R_V_LINE_TO, 16,
+-R_CUBIC_TO, 0, 1.1, 0.9, 2, 2, 2,
+-R_H_LINE_TO, 16,
+-R_CUBIC_TO, 1.1, 0, 2, -0.9, 2, -2,
+-V_LINE_TO, 4,
+-R_CUBIC_TO, 0, -1.1, -0.9, -2, -2, -2,
+-CLOSE,
+-R_MOVE_TO, 0, 18,
+-H_LINE_TO, 4,
+-V_LINE_TO, 4,
+-R_H_LINE_TO, 16,
+-R_V_LINE_TO, 16,
+-CLOSE,
+-MOVE_TO, 10.69, 6,
+-R_H_LINE_TO, 2.6,
+-R_LINE_TO, 4.51, 12,
+-R_H_LINE_TO, -2.5,
+-R_LINE_TO, -1.01, -2.87,
+-H_LINE_TO, 9.7,
+-LINE_TO, 8.7, 18,
+-H_LINE_TO, 6.2,
+-R_LINE_TO, 4.49, -12,
+-CLOSE,
+-R_MOVE_TO, 2.87, 7.06,
+-R_LINE_TO, -1.06, -3.02,
+-R_LINE_TO, -0.43, -1.44,
+-R_H_LINE_TO, -0.13,
+-R_LINE_TO, -0.44, 1.44,
+-R_LINE_TO, -1.07, 3.02,
+-R_H_LINE_TO, 3.13,
++FILL_RULE_NONZERO,
++MOVE_TO, 17.11f, 6,
++LINE_TO, 6.898f, 6,
++LINE_TO, 6.798f, 8.952f,
++LINE_TO, 7.373f, 8.952f,
++CUBIC_TO, 7.685f, 7.099f, 8.282f, 6.812f, 10.604f, 6.738f,
++LINE_TO, 11.113f, 6.722f,
++LINE_TO, 11.113f, 16.115f,
++CUBIC_TO, 11.113f, 16.91f, 10.94f, 17.099f, 9.553f, 17.222f,
++LINE_TO, 9.553f, 17.846f,
++LINE_TO, 14.452f, 17.846f,
++LINE_TO, 14.452f, 17.222f,
++CUBIC_TO, 13.057f, 17.099f, 12.884f, 16.91f, 12.884f, 16.115f,
++LINE_TO, 12.884f, 6.722f,
++LINE_TO, 13.402f, 6.738f,
++CUBIC_TO, 15.722f, 6.812f, 16.322f, 7.099f, 16.633f, 8.953f,
++LINE_TO, 17.208f, 8.953f,
+ CLOSE

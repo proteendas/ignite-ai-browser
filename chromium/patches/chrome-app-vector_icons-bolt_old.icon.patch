@@ -1,0 +1,53 @@
+diff --git a/chrome/app/vector_icons/bolt_old.icon b/chrome/app/vector_icons/bolt_old.icon
+--- a/chrome/app/vector_icons/bolt_old.icon
++++ b/chrome/app/vector_icons/bolt_old.icon
+@@ -1,24 +1,30 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "lightning" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+ FILL_RULE_NONZERO,
+-R_MOVE_TO, 7.34f, 11.77f,
+-R_LINE_TO, 2.97f, -3.77f,
+-H_LINE_TO, 7.88f,
+-R_LINE_TO, 0.42f, -3.57f,
+-R_LINE_TO, -2.82f, 4.38f,
+-R_H_LINE_TO, 2.41f,
++MOVE_TO, 5.83f, 1.314f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 6.25f, 1,
++LINE_TO, 9.75f, 1,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 10.165f, 1.576f,
++LINE_TO, 8.607f, 6.25f,
++LINE_TO, 11.938f, 6.25f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 12.283f, 6.956f,
++LINE_TO, 6.158f, 14.831f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.394f, 14.434f,
++LINE_TO, 6.97f, 9.312f,
++LINE_TO, 4.062f, 9.312f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 3.643f, 8.752f,
+ CLOSE,
+-MOVE_TO, 5.48f, 14.55f,
+-R_LINE_TO, 0.8f, -4.4f,
+-H_LINE_TO, 3,
+-LINE_TO, 8.61f, 1.45f,
+-R_H_LINE_TO, 1.37f,
+-R_LINE_TO, -0.6f, 5.2f,
+-R_H_LINE_TO, 3.71f,
+-LINE_TO, 6.85f, 14.55f,
+-CLOSE,
+-R_MOVE_TO, 2.42f, -6.46f,
++MOVE_TO, 6.577f, 1.875f,
++LINE_TO, 4.647f, 8.438f,
++LINE_TO, 7.562f, 8.438f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.981f, 9.004f,
++LINE_TO, 6.933f, 12.41f,
++LINE_TO, 11.043f, 7.125f,
++LINE_TO, 8, 7.125f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.585f, 6.549f,
++LINE_TO, 9.143f, 1.875f,
+ CLOSE

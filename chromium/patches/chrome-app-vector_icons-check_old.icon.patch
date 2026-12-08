@@ -1,0 +1,33 @@
+diff --git a/chrome/app/vector_icons/check_old.icon b/chrome/app/vector_icons/check_old.icon
+--- a/chrome/app/vector_icons/check_old.icon
++++ b/chrome/app/vector_icons/check_old.icon
+@@ -1,15 +1,18 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "check-lg" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 9.55f, 18,
+-LINE_TO, 3.85f, 12.3f,
+-LINE_TO, 5.27f, 10.88f,
+-LINE_TO, 9.55f, 15.15f,
+-LINE_TO, 18.73f, 5.98f,
+-LINE_TO, 20.15f, 7.4f,
+-CLOSE,
+-MOVE_TO, 9.55f, 18,
++MOVE_TO, 17.683f, 7.164f,
++ARC_TO, 0.88f, 0.88f, 0, 0, 1, 18.94f, 7.164f,
++CUBIC_TO, 19.283f, 7.511f, 19.288f, 8.071f, 18.952f, 8.424f,
++LINE_TO, 11.856f, 16.812f,
++ARC_TO, 0.88f, 0.88f, 0, 0, 1, 10.578f, 16.836f,
++LINE_TO, 6.26f, 12.461f,
++ARC_TO, 0.908f, 0.908f, 0, 0, 1, 6.26f, 11.189f,
++ARC_TO, 0.88f, 0.88f, 0, 0, 1, 7.517f, 11.189f,
++LINE_TO, 11.179f, 14.9f,
++LINE_TO, 17.659f, 7.19f,
+ CLOSE

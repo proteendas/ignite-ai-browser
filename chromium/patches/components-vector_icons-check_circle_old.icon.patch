@@ -1,0 +1,39 @@
+diff --git a/components/vector_icons/check_circle_old.icon b/components/vector_icons/check_circle_old.icon
+--- a/components/vector_icons/check_circle_old.icon
++++ b/components/vector_icons/check_circle_old.icon
+@@ -1,12 +1,24 @@
+-// Copyright 2015 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "check-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-CIRCLE, 24, 24, 20,
+-MOVE_TO, 20, 34,
+-LINE_TO, 10, 24,
+-R_LINE_TO, 2.83, -2.83,
+-LINE_TO, 20, 28.34,
+-R_LINE_TO, 15.17, -15.17,
+-LINE_TO, 38, 16,
+-LINE_TO, 20, 34
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 24, 40.8f,
++ARC_TO, 16.8f, 16.8f, 0, 1, 1, 24, 7.2f,
++ARC_TO, 16.8f, 16.8f, 0, 0, 1, 24, 40.8f,
++MOVE_TO, 24, 43.2f,
++ARC_TO, 19.2f, 19.2f, 0, 1, 0, 24, 4.8f,
++ARC_TO, 19.2f, 19.2f, 0, 0, 0, 24, 43.2f,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 31.128f, 16.728f,
++LINE_TO, 31.08f, 16.781f,
++LINE_TO, 22.745f, 27.401f,
++LINE_TO, 17.722f, 22.375f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 0, 15.178f, 24.919f,
++LINE_TO, 21.528f, 31.272f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 0, 24.118f, 31.224f,
++LINE_TO, 33.698f, 19.248f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 0, 31.128f, 16.728f

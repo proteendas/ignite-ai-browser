@@ -1,0 +1,67 @@
+diff --git a/components/omnibox/browser/vector_icons/trending_up.icon b/components/omnibox/browser/vector_icons/trending_up.icon
+--- a/components/omnibox/browser/vector_icons/trending_up.icon
++++ b/components/omnibox/browser/vector_icons/trending_up.icon
+@@ -1,34 +1,31 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "graph-up-arrow" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 1.97f, 12.37f,
+-R_ARC_TO, 0.7f, 0.7f, 0, 0, 1, -0.22f, -0.49f,
+-R_ARC_TO, 0.66f, 0.66f, 0, 0, 1, 0.2f, -0.49f,
+-R_LINE_TO, 3.38f, -3.37f,
+-R_CUBIC_TO, 0.27f, -0.27f, 0.6f, -0.41f, 0.98f, -0.41f,
+-R_CUBIC_TO, 0.38f, 0, 0.71f, 0.14f, 0.98f, 0.41f,
+-LINE_TO, 8.84f, 9.57f,
+-R_LINE_TO, 3.34f, -3.33f,
+-R_H_LINE_TO, -1.22f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, -0.49f, -0.2f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, -0.2f, -0.49f,
+-R_CUBIC_TO, 0, -0.19f, 0.07f, -0.36f, 0.2f, -0.49f,
+-R_ARC_TO, 0.66f, 0.66f, 0, 0, 1, 0.49f, -0.2f,
+-R_H_LINE_TO, 2.89f,
+-R_ARC_TO, 0.68f, 0.68f, 0, 0, 1, 0.69f, 0.69f,
+-R_V_LINE_TO, 2.88f,
+-R_CUBIC_TO, 0, 0.2f, -0.07f, 0.36f, -0.2f, 0.49f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, -0.49f, 0.2f,
+-R_ARC_TO, 0.68f, 0.68f, 0, 0, 1, -0.49f, -0.19f,
+-R_ARC_TO, 0.63f, 0.63f, 0, 0, 1, -0.2f, -0.48f,
+-V_LINE_TO, 7.22f,
+-R_LINE_TO, -3.34f, 3.34f,
+-R_ARC_TO, 1.33f, 1.33f, 0, 0, 1, -0.98f, 0.41f,
+-R_CUBIC_TO, -0.38f, 0, -0.71f, -0.14f, -0.98f, -0.41f,
+-R_LINE_TO, -1.55f, -1.57f,
+-R_LINE_TO, -3.36f, 3.38f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, -0.98f, 0,
+-CLOSE
++MOVE_TO, 1, 1,
++LINE_TO, 1.875f, 1,
++LINE_TO, 1.875f, 14.125f,
++LINE_TO, 15, 14.125f,
++LINE_TO, 15, 15,
++LINE_TO, 1, 15,
++CLOSE,
++MOVE_TO, 9.75f, 4.062f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 10.188f, 3.625f,
++LINE_TO, 13.688f, 3.625f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 14.125f, 4.062f,
++LINE_TO, 14.125f, 7.562f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 13.25f, 7.562f,
++LINE_TO, 13.25f, 5.288f,
++LINE_TO, 10.089f, 9.152f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 9.441f, 9.185f,
++LINE_TO, 7.177f, 6.921f,
++LINE_TO, 3.978f, 11.32f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 3.271f, 10.805f,
++LINE_TO, 6.771f, 5.993f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.435f, 5.94f,
++LINE_TO, 9.718f, 8.224f,
++LINE_TO, 12.764f, 4.5f,
++LINE_TO, 10.188f, 4.5f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 9.75f, 4.062f

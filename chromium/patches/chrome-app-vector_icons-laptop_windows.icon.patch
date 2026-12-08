@@ -1,0 +1,64 @@
+diff --git a/chrome/app/vector_icons/laptop_windows.icon b/chrome/app/vector_icons/laptop_windows.icon
+--- a/chrome/app/vector_icons/laptop_windows.icon
++++ b/chrome/app/vector_icons/laptop_windows.icon
+@@ -1,39 +1,26 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "laptop" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 1, 20,
+-R_ARC_TO, 0.96f, 0.96f, 0, 0, 1, -0.71f, -0.29f,
+-ARC_TO, 0.96f, 0.96f, 0, 0, 1, 0, 19,
+-R_CUBIC_TO, 0, -0.28f, 0.1f, -0.52f, 0.29f, -0.71f,
+-ARC_TO, 0.96f, 0.96f, 0, 0, 1, 1, 18,
+-R_H_LINE_TO, 3,
+-R_V_LINE_TO, -1,
+-R_CUBIC_TO, -0.55f, 0, -1.02f, -0.19f, -1.41f, -0.59f,
+-ARC_TO, 1.94f, 1.94f, 0, 0, 1, 2, 15,
+-V_LINE_TO, 5,
+-R_CUBIC_TO, 0, -0.55f, 0.2f, -1.02f, 0.59f, -1.41f,
+-CUBIC_TO, 2.98f, 3.2f, 3.45f, 3, 4, 3,
+-R_H_LINE_TO, 16,
+-R_CUBIC_TO, 0.55f, 0, 1.02f, 0.2f, 1.41f, 0.59f,
+-R_CUBIC_TO, 0.39f, 0.39f, 0.59f, 0.86f, 0.59f, 1.41f,
+-R_V_LINE_TO, 10,
+-R_CUBIC_TO, 0, 0.55f, -0.19f, 1.02f, -0.59f, 1.41f,
+-R_CUBIC_TO, -0.39f, 0.39f, -0.86f, 0.59f, -1.41f, 0.59f,
+-R_V_LINE_TO, 1,
+-R_H_LINE_TO, 3,
+-R_CUBIC_TO, 0.28f, 0, 0.52f, 0.1f, 0.71f, 0.29f,
+-R_CUBIC_TO, 0.19f, 0.19f, 0.29f, 0.43f, 0.29f, 0.71f,
+-R_CUBIC_TO, 0, 0.28f, -0.1f, 0.52f, -0.29f, 0.71f,
+-ARC_TO, 0.96f, 0.96f, 0, 0, 1, 23, 20,
++MOVE_TO, 18.6f, 6,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 19.2f, 6.6f,
++LINE_TO, 19.2f, 15.6f,
++LINE_TO, 4.8f, 15.6f,
++LINE_TO, 4.8f, 6.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 5.4f, 6,
+ CLOSE,
+-R_MOVE_TO, 3, -5,
+-R_H_LINE_TO, 16,
+-V_LINE_TO, 5,
+-H_LINE_TO, 4,
++MOVE_TO, 5.4f, 4.8f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 0, 3.6f, 6.6f,
++LINE_TO, 3.6f, 16.8f,
++LINE_TO, 20.4f, 16.8f,
++LINE_TO, 20.4f, 6.6f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 0, 18.6f, 4.8f,
+ CLOSE,
+-R_MOVE_TO, 0, 0,
+-V_LINE_TO, 5,
+-CLOSE
++MOVE_TO, 2.4f, 17.4f,
++LINE_TO, 21.6f, 17.4f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 19.8f, 19.2f,
++LINE_TO, 4.2f, 19.2f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 2.4f, 17.4f

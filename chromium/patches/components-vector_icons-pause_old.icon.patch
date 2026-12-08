@@ -1,0 +1,39 @@
+diff --git a/components/vector_icons/pause_old.icon b/components/vector_icons/pause_old.icon
+--- a/components/vector_icons/pause_old.icon
++++ b/components/vector_icons/pause_old.icon
+@@ -1,16 +1,19 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "pause-fill" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-MOVE_TO, 12, 38,
+-R_H_LINE_TO, 8,
+-V_LINE_TO, 10,
+-R_H_LINE_TO, -8,
+-R_V_LINE_TO, 28,
+-CLOSE,
+-R_MOVE_TO, 16, -28,
+-R_V_LINE_TO, 28,
+-R_H_LINE_TO, 8,
+-V_LINE_TO, 10,
+-R_H_LINE_TO, -8,
+-CLOSE
+\ No newline at end of file
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 18, 13.2f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 21.6f, 16.8f,
++LINE_TO, 21.6f, 31.2f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 14.4f, 31.2f,
++LINE_TO, 14.4f, 16.8f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 18, 13.2f,
++MOVE_TO, 30, 13.2f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 33.6f, 16.8f,
++LINE_TO, 33.6f, 31.2f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 26.4f, 31.2f,
++LINE_TO, 26.4f, 16.8f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 30, 13.2f

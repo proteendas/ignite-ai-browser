@@ -1,0 +1,61 @@
+diff --git a/components/vector_icons/videocam_filled.icon b/components/vector_icons/videocam_filled.icon
+--- a/components/vector_icons/videocam_filled.icon
++++ b/components/vector_icons/videocam_filled.icon
+@@ -1,27 +1,33 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "camera-video" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 5.4f, 19.2f,
+-R_CUBIC_TO, -0.48f, 0, -0.9f, -0.18f, -1.26f, -0.54f,
+-R_ARC_TO, 1.73f, 1.73f, 0, 0, 1, -0.53f, -1.27f,
+-V_LINE_TO, 6.6f,
+-R_CUBIC_TO, 0, -0.5f, 0.18f, -0.92f, 0.54f, -1.27f,
+-R_ARC_TO, 1.75f, 1.75f, 0, 0, 1, 1.26f, -0.53f,
+-H_LINE_TO, 16.2f,
+-R_CUBIC_TO, 0.5f, 0, 0.92f, 0.18f, 1.27f, 0.53f,
+-R_CUBIC_TO, 0.35f, 0.35f, 0.53f, 0.78f, 0.53f, 1.27f,
+-V_LINE_TO, 10.8f,
+-R_LINE_TO, 2.82f, -2.82f,
+-R_CUBIC_TO, 0.13f, -0.14f, 0.3f, -0.17f, 0.49f, -0.1f,
+-R_CUBIC_TO, 0.19f, 0.07f, 0.29f, 0.2f, 0.29f, 0.39f,
+-R_V_LINE_TO, 7.45f,
+-R_CUBIC_TO, 0, 0.2f, -0.1f, 0.34f, -0.29f, 0.4f,
+-R_CUBIC_TO, -0.19f, 0.07f, -0.35f, 0.04f, -0.49f, -0.1f,
+-LINE_TO, 18, 13.2f,
+-R_V_LINE_TO, 4.2f,
+-R_CUBIC_TO, 0, 0.48f, -0.18f, 0.91f, -0.53f, 1.26f,
+-R_ARC_TO, 1.74f, 1.74f, 0, 0, 1, -1.27f, 0.54f,
++MOVE_TO, 2.4f, 8.4f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 4.8f, 6,
++LINE_TO, 13.8f, 6,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 16.18f, 8.086f,
++LINE_TO, 19.912f, 6.427f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 21.6f, 7.523f,
++LINE_TO, 21.6f, 16.477f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 19.913f, 17.573f,
++LINE_TO, 16.18f, 15.914f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 13.8f, 18,
++LINE_TO, 4.8f, 18,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 2.4f, 15.6f,
++CLOSE,
++MOVE_TO, 16.2f, 14.61f,
++LINE_TO, 20.4f, 16.477f,
++LINE_TO, 20.4f, 7.523f,
++LINE_TO, 16.2f, 9.39f,
++CLOSE,
++MOVE_TO, 4.8f, 7.2f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 3.6f, 8.4f,
++LINE_TO, 3.6f, 15.6f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 4.8f, 16.8f,
++LINE_TO, 13.8f, 16.8f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 15, 15.6f,
++LINE_TO, 15, 8.4f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 13.8f, 7.2f,
+ CLOSE

@@ -1,0 +1,35 @@
+diff --git a/chrome/app/vector_icons/keyboard_arrow_right.icon b/chrome/app/vector_icons/keyboard_arrow_right.icon
+--- a/chrome/app/vector_icons/keyboard_arrow_right.icon
++++ b/chrome/app/vector_icons/keyboard_arrow_right.icon
+@@ -1,18 +1,15 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 8.57f, 8,
+-LINE_TO, 5.9f, 5.33f,
+-R_ARC_TO, 0.68f, 0.68f, 0, 0, 1, 0, -0.98f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, 0.98f, 0,
+-R_LINE_TO, 3.16f, 3.16f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, 0.2f, 0.48f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, -0.2f, 0.48f,
+-R_LINE_TO, -3.16f, 3.16f,
+-R_CUBIC_TO, -0.14f, 0.14f, -0.3f, 0.21f, -0.48f, 0.2f,
+-R_ARC_TO, 0.71f, 0.71f, 0, 0, 1, -0.48f, -0.22f,
+-R_ARC_TO, 0.67f, 0.67f, 0, 0, 1, 0, -0.98f,
+-CLOSE
++MOVE_TO, 5.065f, 2.44f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.685f, 2.44f,
++LINE_TO, 10.935f, 7.69f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 10.935f, 8.31f,
++LINE_TO, 5.685f, 13.56f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.065f, 12.94f,
++LINE_TO, 10.006f, 8,
++LINE_TO, 5.065f, 3.06f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.065f, 2.44f

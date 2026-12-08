@@ -1,0 +1,60 @@
+diff --git a/chrome/app/vector_icons/dock_to_left.icon b/chrome/app/vector_icons/dock_to_left.icon
+--- a/chrome/app/vector_icons/dock_to_left.icon
++++ b/chrome/app/vector_icons/dock_to_left.icon
+@@ -1,32 +1,30 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "layout-sidebar" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 3.57f, 13.73f,
+-R_ARC_TO, 1.25f, 1.25f, 0, 0, 1, -0.92f, -0.38f,
+-R_ARC_TO, 1.25f, 1.25f, 0, 0, 1, -0.38f, -0.92f,
+-V_LINE_TO, 3.57f,
+-R_CUBIC_TO, 0, -0.36f, 0.13f, -0.67f, 0.38f, -0.92f,
+-R_ARC_TO, 1.25f, 1.25f, 0, 0, 1, 0.92f, -0.38f,
+-R_H_LINE_TO, 8.87f,
+-R_CUBIC_TO, 0.36f, 0, 0.67f, 0.13f, 0.92f, 0.38f,
+-R_CUBIC_TO, 0.25f, 0.25f, 0.38f, 0.56f, 0.38f, 0.92f,
+-R_V_LINE_TO, 8.87f,
+-R_CUBIC_TO, 0, 0.36f, -0.13f, 0.67f, -0.38f, 0.92f,
+-R_ARC_TO, 1.25f, 1.25f, 0, 0, 1, -0.92f, 0.38f,
++MOVE_TO, 1, 3.625f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 2.75f, 1.875f,
++LINE_TO, 13.25f, 1.875f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 15, 3.625f,
++LINE_TO, 15, 12.375f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 13.25f, 14.125f,
++LINE_TO, 2.75f, 14.125f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 1, 12.375f,
+ CLOSE,
+-R_MOVE_TO, 6.87f, -1.38f,
+-R_H_LINE_TO, 1.92f,
+-V_LINE_TO, 3.65f,
+-R_H_LINE_TO, -1.92f,
++MOVE_TO, 5.375f, 2.75f,
++LINE_TO, 5.375f, 13.25f,
++LINE_TO, 13.25f, 13.25f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 14.125f, 12.375f,
++LINE_TO, 14.125f, 3.625f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 13.25f, 2.75f,
+ CLOSE,
+-R_MOVE_TO, -1.39f, 0,
+-V_LINE_TO, 3.65f,
+-H_LINE_TO, 3.65f,
+-R_V_LINE_TO, 8.7f,
+-CLOSE,
+-R_MOVE_TO, 1.39f, 0,
+-R_H_LINE_TO, 1.92f,
++MOVE_TO, 4.5f, 2.75f,
++LINE_TO, 2.75f, 2.75f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 1.875f, 3.625f,
++LINE_TO, 1.875f, 12.375f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 2.75f, 13.25f,
++LINE_TO, 4.5f, 13.25f,
+ CLOSE

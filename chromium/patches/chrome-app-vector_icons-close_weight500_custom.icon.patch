@@ -1,0 +1,49 @@
+diff --git a/chrome/app/vector_icons/close_weight500_custom.icon b/chrome/app/vector_icons/close_weight500_custom.icon
+--- a/chrome/app/vector_icons/close_weight500_custom.icon
++++ b/chrome/app/vector_icons/close_weight500_custom.icon
+@@ -1,27 +1,20 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "x-lg" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+ FILL_RULE_NONZERO,
+-R_MOVE_TO, 12, 13.59f,
+-R_LINE_TO, -4.8f, 4.81f,
+-R_ARC_TO, 1.08f, 1.08f, 0, 0, 1, -0.8f, 0.32f,
+-ARC_TO, 1.08f, 1.08f, 0, 0, 1, 5.29f, 17.6f,
+-R_CUBIC_TO, 0, -0.32f, 0.11f, -0.58f, 0.32f, -0.8f,
+-LINE_TO, 10.41f, 12,
+-LINE_TO, 5.61f, 7.2f,
+-R_ARC_TO, 1.08f, 1.08f, 0, 0, 1, -0.32f, -0.8f,
+-ARC_TO, 1.08f, 1.08f, 0, 0, 1, 6.4f, 5.29f,
+-R_CUBIC_TO, 0.32f, 0, 0.59f, 0.11f, 0.8f, 0.32f,
+-LINE_TO, 12, 10.41f,
+-R_LINE_TO, 4.81f, -4.8f,
+-R_CUBIC_TO, 0.21f, -0.21f, 0.48f, -0.32f, 0.8f, -0.32f,
+-ARC_TO, 1.08f, 1.08f, 0, 0, 1, 18.71f, 6.4f,
+-R_CUBIC_TO, 0, 0.32f, -0.11f, 0.59f, -0.32f, 0.8f,
+-LINE_TO, 13.59f, 12,
+-R_LINE_TO, 4.81f, 4.81f,
+-R_CUBIC_TO, 0.21f, 0.21f, 0.32f, 0.48f, 0.32f, 0.8f,
+-R_ARC_TO, 1.08f, 1.08f, 0, 0, 1, -1.11f, 1.11f,
+-R_ARC_TO, 1.08f, 1.08f, 0, 0, 1, -0.8f, -0.32f,
+-CLOSE
+\ No newline at end of file
++MOVE_TO, 4.975f, 5.825f,
++ARC_TO, 0.6f, 0.6f, 0, 1, 1, 5.825f, 4.975f,
++LINE_TO, 12, 11.152f,
++LINE_TO, 18.175f, 4.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 19.025f, 5.825f,
++LINE_TO, 12.848f, 12,
++LINE_TO, 19.025f, 18.175f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18.175f, 19.025f,
++LINE_TO, 12, 12.848f,
++LINE_TO, 5.825f, 19.025f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 4.975f, 18.175f,
++LINE_TO, 11.152f, 12,
++CLOSE

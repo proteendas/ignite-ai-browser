@@ -1,0 +1,75 @@
+diff --git a/components/vector_icons/location_on_old.icon b/components/vector_icons/location_on_old.icon
+--- a/components/vector_icons/location_on_old.icon
++++ b/components/vector_icons/location_on_old.icon
+@@ -1,25 +1,50 @@
+-// Copyright 2015 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "geo-alt" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-MOVE_TO, 24, 4,
+-R_CUBIC_TO, -7.73, 0, -14, 6.27, -14, 14,
+-R_CUBIC_TO, 0, 10.5, 14, 26, 14, 26,
+-R_CUBIC_TO, 0, 0, 14, -15.5, 14, -26,
+-R_CUBIC_TO, 0, -7.73, -6.27, -14, -14, -14,
+-CLOSE,
+-CIRCLE, 24, 18, 5
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 33.998f, 26.256f,
++CUBIC_TO, 32.741f, 28.805f, 31.037f, 31.344f, 29.294f, 33.624f,
++ARC_TO, 76.8f, 76.8f, 0, 0, 1, 24, 39.792f,
++ARC_TO, 76.8f, 76.8f, 0, 0, 1, 18.706f, 33.624f,
++CUBIC_TO, 16.963f, 31.344f, 15.259f, 28.805f, 14.002f, 26.256f,
++CUBIC_TO, 12.73f, 23.681f, 12, 21.269f, 12, 19.2f,
++ARC_TO, 12, 12, 0, 0, 1, 36, 19.2f,
++CUBIC_TO, 36, 21.269f, 35.268f, 23.681f, 33.998f, 26.256f,
++MOVE_TO, 24, 43.2f,
++CUBIC_TO, 24, 43.2f, 38.4f, 29.554f, 38.4f, 19.2f,
++ARC_TO, 14.4f, 14.4f, 0, 0, 0, 9.6f, 19.2f,
++CUBIC_TO, 9.6f, 29.554f, 24, 43.2f, 24, 43.2f,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 24, 24,
++ARC_TO, 4.8f, 4.8f, 0, 1, 1, 24, 14.4f,
++ARC_TO, 4.8f, 4.8f, 0, 0, 1, 24, 24,
++MOVE_TO, 24, 26.4f,
++ARC_TO, 7.2f, 7.2f, 0, 1, 0, 24, 12,
++ARC_TO, 7.2f, 7.2f, 0, 0, 0, 24, 26.4f
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 8, 1,
+-CUBIC_TO, 5.24, 1, 3, 3.19, 3, 5.9,
+-CUBIC_TO, 3, 9.57, 8, 15, 8, 15,
+-CUBIC_TO, 8, 15, 13, 9.57, 13, 5.9,
+-CUBIC_TO, 13, 3.19, 10.76, 1, 8, 1,
+-CLOSE,
++FILL_RULE_NONZERO,
++MOVE_TO, 11.645f, 8.822f,
++CUBIC_TO, 11.187f, 9.752f, 10.566f, 10.677f, 9.93f, 11.509f,
++ARC_TO, 28, 28, 0, 0, 1, 8, 13.758f,
++ARC_TO, 28, 28, 0, 0, 1, 6.07f, 11.509f,
++CUBIC_TO, 5.435f, 10.678f, 4.813f, 9.752f, 4.355f, 8.822f,
++CUBIC_TO, 3.891f, 7.884f, 3.625f, 7.004f, 3.625f, 6.25f,
++ARC_TO, 4.375f, 4.375f, 0, 0, 1, 12.375f, 6.25f,
++CUBIC_TO, 12.375f, 7.004f, 12.108f, 7.884f, 11.645f, 8.822f,
++MOVE_TO, 8, 15,
++CUBIC_TO, 8, 15, 13.25f, 10.025f, 13.25f, 6.25f,
++ARC_TO, 5.25f, 5.25f, 0, 0, 0, 2.75f, 6.25f,
++CUBIC_TO, 2.75f, 10.025f, 8, 15, 8, 15,
++NEW_PATH,
++FILL_RULE_NONZERO,
+ MOVE_TO, 8, 8,
+-CUBIC_TO, 6.9, 8, 6, 7.1, 6, 6,
+-CUBIC_TO, 6, 4.9, 6.9, 4, 8, 4,
+-CUBIC_TO, 9.1, 4, 10, 4.9, 10, 6,
+-CUBIC_TO, 10, 7.1, 9.1, 8, 8, 8,
+-CLOSE
++ARC_TO, 1.75f, 1.75f, 0, 1, 1, 8, 4.5f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 8, 8,
++MOVE_TO, 8, 8.875f,
++ARC_TO, 2.625f, 2.625f, 0, 1, 0, 8, 3.625f,
++ARC_TO, 2.625f, 2.625f, 0, 0, 0, 8, 8.875f

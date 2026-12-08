@@ -1,0 +1,52 @@
+diff --git a/chrome/app/vector_icons/laptop_old.icon b/chrome/app/vector_icons/laptop_old.icon
+--- a/chrome/app/vector_icons/laptop_old.icon
++++ b/chrome/app/vector_icons/laptop_old.icon
+@@ -1,24 +1,26 @@
+-// Copyright 2015 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "laptop" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-MOVE_TO, 40, 36,
+-R_CUBIC_TO, 2.2, 0, 4, -1.8, 4, -4,
+-V_LINE_TO, 12,
+-R_CUBIC_TO, 0, -2.2, -1.8, -4, -4, -4,
+-H_LINE_TO, 8,
+-R_CUBIC_TO, -2.2, 0, -4, 1.8, -4, 4,
+-R_V_LINE_TO, 20,
+-R_CUBIC_TO, 0, 2.2, 1.8, 4, 4, 4,
+-H_LINE_TO, 0,
+-R_V_LINE_TO, 4,
+-R_H_LINE_TO, 48,
+-R_V_LINE_TO, -4,
+-R_H_LINE_TO, -8,
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 37.2f, 12,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 38.4f, 13.2f,
++LINE_TO, 38.4f, 31.2f,
++LINE_TO, 9.6f, 31.2f,
++LINE_TO, 9.6f, 13.2f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 10.8f, 12,
+ CLOSE,
+-MOVE_TO, 8, 12,
+-R_H_LINE_TO, 32,
+-R_V_LINE_TO, 20,
+-H_LINE_TO, 8,
+-V_LINE_TO, 12,
+-CLOSE
++MOVE_TO, 10.8f, 9.6f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 0, 7.2f, 13.2f,
++LINE_TO, 7.2f, 33.6f,
++LINE_TO, 40.8f, 33.6f,
++LINE_TO, 40.8f, 13.2f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 0, 37.2f, 9.6f,
++CLOSE,
++MOVE_TO, 4.8f, 34.8f,
++LINE_TO, 43.2f, 34.8f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 39.6f, 38.4f,
++LINE_TO, 8.4f, 38.4f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 4.8f, 34.8f

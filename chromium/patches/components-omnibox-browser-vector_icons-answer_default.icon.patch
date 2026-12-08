@@ -1,0 +1,43 @@
+diff --git a/components/omnibox/browser/vector_icons/answer_default.icon b/components/omnibox/browser/vector_icons/answer_default.icon
+--- a/components/omnibox/browser/vector_icons/answer_default.icon
++++ b/components/omnibox/browser/vector_icons/answer_default.icon
+@@ -1,22 +1,19 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
+-
+-// Source: mono-g_16px.svg --> SVGOMG --> Skiafy
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "search" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 8.14, 9.33,
+-V_LINE_TO, 6.73,
+-R_H_LINE_TO, 6.68,
+-R_CUBIC_TO, 0.1, 0.44, 0.18, 0.85, 0.18, 1.44,
+-CUBIC_TO, 15, 12.16, 12.27, 15, 8.15, 15,
+-CUBIC_TO, 4.2, 15, 1, 11.86, 1, 8,
+-R_CUBIC_TO, 0, -3.86, 3.2, -7, 7.14, -7,
+-R_CUBIC_TO, 1.93, 0, 3.54, 0.69, 4.78, 1.83,
+-R_LINE_TO, -2.03, 1.93,
+-R_CUBIC_TO, -0.51, -0.48, -1.41, -1.04, -2.75, -1.04,
+-ARC_TO, 4.3, 4.3, 0, 0, 0, 3.85, 8,
+-R_ARC_TO, 4.3, 4.3, 0, 0, 0, 4.29, 4.28,
+-R_CUBIC_TO, 2.74, 0, 3.74, -1.85, 3.93, -2.95,
+-H_LINE_TO, 8.14,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 11.274f, 10.051f,
++ARC_TO, 5.688f, 5.688f, 0, 1, 0, 10.052f, 11.274f,
++LINE_TO, 10.051f, 11.274f,
++QUADRATIC_TO, 10.09f, 11.327f, 10.137f, 11.375f,
++LINE_TO, 13.506f, 14.744f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 14.744f, 13.506f,
++LINE_TO, 11.375f, 10.138f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 11.274f, 10.05f,
++CLOSE,
++MOVE_TO, 11.5f, 6.688f,
++ARC_TO, 4.812f, 4.812f, 0, 1, 1, 1.875f, 6.688f,
++ARC_TO, 4.812f, 4.812f, 0, 0, 1, 11.5f, 6.688f

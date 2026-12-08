@@ -1,0 +1,56 @@
+diff --git a/components/vector_icons/cancel_old.icon b/components/vector_icons/cancel_old.icon
+--- a/components/vector_icons/cancel_old.icon
++++ b/components/vector_icons/cancel_old.icon
+@@ -1,25 +1,29 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "x-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 12, 2,
+-CUBIC_TO, 6.47, 2, 2, 6.47, 2, 12,
+-R_CUBIC_TO, 0, 5.53, 4.47, 10, 10, 10,
+-R_CUBIC_TO, 5.53, 0, 10, -4.47, 10, -10,
+-CUBIC_TO, 22, 6.47, 17.53, 2, 12, 2,
+-CLOSE,
+-MOVE_TO, 17, 15.59,
+-LINE_TO, 15.59, 17,
+-LINE_TO, 12, 13.41,
+-LINE_TO, 8.41, 17,
+-LINE_TO, 7, 15.59,
+-LINE_TO, 10.59, 12,
+-LINE_TO, 7, 8.41,
+-LINE_TO, 8.41, 7,
+-LINE_TO, 12, 10.59,
+-LINE_TO, 15.59, 7,
+-LINE_TO, 17, 8.41,
+-LINE_TO, 13.41, 12,
+-LINE_TO, 17, 15.59,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 12, 20.4f,
++ARC_TO, 8.4f, 8.4f, 0, 1, 1, 12, 3.6f,
++ARC_TO, 8.4f, 8.4f, 0, 0, 1, 12, 20.4f,
++MOVE_TO, 12, 21.6f,
++ARC_TO, 9.6f, 9.6f, 0, 1, 0, 12, 2.4f,
++ARC_TO, 9.6f, 9.6f, 0, 0, 0, 12, 21.6f,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 7.975f, 7.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 8.825f, 7.975f,
++LINE_TO, 12, 11.152f,
++LINE_TO, 15.175f, 7.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 16.025f, 8.825f,
++LINE_TO, 12.848f, 12,
++LINE_TO, 16.025f, 15.175f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 15.175f, 16.025f,
++LINE_TO, 12, 12.848f,
++LINE_TO, 8.825f, 16.025f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 7.975f, 15.175f,
++LINE_TO, 11.152f, 12,
++LINE_TO, 7.975f, 8.825f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 7.975f, 7.975f

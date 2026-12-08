@@ -1,0 +1,52 @@
+diff --git a/components/vector_icons/code_old.icon b/components/vector_icons/code_old.icon
+--- a/components/vector_icons/code_old.icon
++++ b/components/vector_icons/code_old.icon
+@@ -1,20 +1,30 @@
+-// Copyright 2015 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "code-slash" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-MOVE_TO, 18.8, 33.2,
+-LINE_TO, 9.7, 24,
+-R_LINE_TO, 9.2, -9.2,
+-LINE_TO, 16, 12,
+-LINE_TO, 4, 24,
+-R_LINE_TO, 12, 12,
+-R_LINE_TO, 2.8, -2.8,
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 29.947f, 8.753f,
++ARC_TO, 1.2f, 1.2f, 0, 1, 0, 27.653f, 8.047f,
++LINE_TO, 18.053f, 39.247f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 20.347f, 39.953f,
+ CLOSE,
+-R_MOVE_TO, 10.4, 0,
+-R_LINE_TO, 9.2, -9.2,
+-R_LINE_TO, -9.2, -9.2,
+-LINE_TO, 32, 12,
+-R_LINE_TO, 12, 12,
+-R_LINE_TO, -12, 12,
+-R_LINE_TO, -2.8, -2.8,
+-CLOSE
++MOVE_TO, 16.45f, 14.75f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 16.45f, 16.45f,
++LINE_TO, 8.897f, 24,
++LINE_TO, 16.45f, 31.55f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 14.75f, 33.25f,
++LINE_TO, 6.35f, 24.85f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 6.35f, 23.15f,
++LINE_TO, 14.75f, 14.75f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 1, 16.45f, 14.75f,
++MOVE_TO, 31.55f, 14.75f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 31.55f, 16.45f,
++LINE_TO, 39.103f, 24,
++LINE_TO, 31.55f, 31.55f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 33.25f, 33.25f,
++LINE_TO, 41.65f, 24.85f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 41.65f, 23.15f,
++LINE_TO, 33.25f, 14.75f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 31.55f, 14.75f

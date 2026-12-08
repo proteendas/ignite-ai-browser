@@ -1,0 +1,36 @@
+diff --git a/chrome/app/vector_icons/arrow_back_old.icon b/chrome/app/vector_icons/arrow_back_old.icon
+--- a/chrome/app/vector_icons/arrow_back_old.icon
++++ b/chrome/app/vector_icons/arrow_back_old.icon
+@@ -1,16 +1,18 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "arrow-left" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+-FILL_RULE_NONZERO,
+-R_MOVE_TO, 6.88f, 10.75f,
+-R_LINE_TO, 4.19f, 4.19f,
+-LINE_TO, 10, 16,
+-R_LINE_TO, -6, -6,
+-R_LINE_TO, 6, -6,
+-R_LINE_TO, 1.06f, 1.06f,
+-LINE_TO, 6.88f, 9.25f,
+-H_LINE_TO, 16,
+-R_V_LINE_TO, 1.5f,
+-CLOSE
++MOVE_TO, 17, 10,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 16.5f, 9.5f,
++LINE_TO, 4.707f, 9.5f,
++LINE_TO, 7.854f, 6.354f,
++ARC_TO, 0.5f, 0.5f, 0, 1, 0, 7.146f, 5.646f,
++LINE_TO, 3.146f, 9.646f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 3.146f, 10.354f,
++LINE_TO, 7.146f, 14.354f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 7.854f, 13.646f,
++LINE_TO, 4.707f, 10.5f,
++LINE_TO, 16.5f, 10.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 17, 10

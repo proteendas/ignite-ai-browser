@@ -1,0 +1,32 @@
+diff --git a/components/vector_icons/expand_more_old.icon b/components/vector_icons/expand_more_old.icon
+--- a/components/vector_icons/expand_more_old.icon
++++ b/components/vector_icons/expand_more_old.icon
+@@ -1,14 +1,15 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-down" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-R_MOVE_TO, 8, 10.74,
+-R_LINE_TO, -4.3, -4.3,
+-R_LINE_TO, 1.15, -1.15,
+-LINE_TO, 8, 8.44,
+-R_LINE_TO, 3.15, -3.15,
+-R_LINE_TO, 1.15, 1.15,
+-CLOSE,
+-R_MOVE_TO, 0, 0,
+-CLOSE
+\ No newline at end of file
++MOVE_TO, 2.44f, 5.065f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 3.06f, 5.065f,
++LINE_TO, 8, 10.006f,
++LINE_TO, 12.94f, 5.065f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 13.56f, 5.685f,
++LINE_TO, 8.31f, 10.935f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.69f, 10.935f,
++LINE_TO, 2.44f, 5.685f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 2.44f, 5.065f

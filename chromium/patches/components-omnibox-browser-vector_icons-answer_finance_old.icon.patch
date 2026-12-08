@@ -1,0 +1,51 @@
+diff --git a/components/omnibox/browser/vector_icons/answer_finance_old.icon b/components/omnibox/browser/vector_icons/answer_finance_old.icon
+--- a/components/omnibox/browser/vector_icons/answer_finance_old.icon
++++ b/components/omnibox/browser/vector_icons/answer_finance_old.icon
+@@ -1,25 +1,25 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
+-
+-// Source: stock_16px.svg --> SVGOMG --> Skiafy
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "graph-up" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 9, 12,
+-V_LINE_TO, 7,
+-R_H_LINE_TO, 2,
+-R_V_LINE_TO, 5,
+-R_H_LINE_TO, 2,
+-R_LINE_TO, -3, 3,
+-R_LINE_TO, -3, -3,
+-R_H_LINE_TO, 2,
++MOVE_TO, 1, 1,
++LINE_TO, 1.875f, 1,
++LINE_TO, 1.875f, 14.125f,
++LINE_TO, 15, 14.125f,
++LINE_TO, 15, 15,
++LINE_TO, 1, 15,
+ CLOSE,
+-MOVE_TO, 7, 4,
+-R_V_LINE_TO, 5,
+-H_LINE_TO, 5,
+-V_LINE_TO, 4,
+-H_LINE_TO, 3,
+-R_LINE_TO, 3, -3,
+-R_LINE_TO, 3, 3,
+-H_LINE_TO, 7,
+-CLOSE
++MOVE_TO, 13.965f, 3.724f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 14.026f, 4.34f,
++LINE_TO, 10.089f, 9.152f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 9.441f, 9.185f,
++LINE_TO, 7.177f, 6.921f,
++LINE_TO, 3.978f, 11.32f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 3.271f, 10.805f,
++LINE_TO, 6.771f, 5.993f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.435f, 5.94f,
++LINE_TO, 9.718f, 8.224f,
++LINE_TO, 13.349f, 3.785f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 13.965f, 3.724f

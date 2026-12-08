@@ -1,0 +1,27 @@
+diff --git a/chrome/app/vector_icons/keyboard_arrow_up_old.icon b/chrome/app/vector_icons/keyboard_arrow_up_old.icon
+--- a/chrome/app/vector_icons/keyboard_arrow_up_old.icon
++++ b/chrome/app/vector_icons/keyboard_arrow_up_old.icon
+@@ -1,12 +1,14 @@
+-// Copyright 2022 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-up" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 7.41, 15.41,
+-LINE_TO, 12, 10.83,
+-R_LINE_TO, 4.59, 4.58,
+-LINE_TO, 18, 14,
+-R_LINE_TO, -6, -6,
+-R_LINE_TO, -6, 6,
++MOVE_TO, 11.575f, 7.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 12.425f, 7.975f,
++LINE_TO, 19.625f, 15.175f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18.775f, 16.025f,
++LINE_TO, 12, 9.248f,
++LINE_TO, 5.225f, 16.025f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 4.375f, 15.175f,
+ CLOSE

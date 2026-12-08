@@ -1,0 +1,52 @@
+diff --git a/chrome/app/vector_icons/tablet_old.icon b/chrome/app/vector_icons/tablet_old.icon
+--- a/chrome/app/vector_icons/tablet_old.icon
++++ b/chrome/app/vector_icons/tablet_old.icon
+@@ -1,20 +1,30 @@
+-// Copyright 2015 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "tablet" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-MOVE_TO, 42, 8,
+-H_LINE_TO, 6,
+-R_CUBIC_TO, -2.21, 0, -4, 1.79, -4, 4,
+-R_V_LINE_TO, 24,
+-R_CUBIC_TO, 0, 2.21, 1.79, 4, 4, 4,
+-R_H_LINE_TO, 36,
+-R_CUBIC_TO, 2.21, 0, 3.98, -1.79, 3.98, -4,
+-LINE_TO, 46, 12,
+-R_CUBIC_TO, 0, -2.21, -1.79, -4, -4, -4,
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 33.6f, 7.2f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 36, 9.6f,
++LINE_TO, 36, 38.4f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 33.6f, 40.8f,
++LINE_TO, 14.4f, 40.8f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 12, 38.4f,
++LINE_TO, 12, 9.6f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 14.4f, 7.2f,
+ CLOSE,
+-R_MOVE_TO, -4, 28,
+-H_LINE_TO, 10,
+-V_LINE_TO, 12,
+-R_H_LINE_TO, 28,
+-R_V_LINE_TO, 24,
+-CLOSE
++MOVE_TO, 14.4f, 4.8f,
++ARC_TO, 4.8f, 4.8f, 0, 0, 0, 9.6f, 9.6f,
++LINE_TO, 9.6f, 38.4f,
++ARC_TO, 4.8f, 4.8f, 0, 0, 0, 14.4f, 43.2f,
++LINE_TO, 33.6f, 43.2f,
++ARC_TO, 4.8f, 4.8f, 0, 0, 0, 38.4f, 38.4f,
++LINE_TO, 38.4f, 9.6f,
++ARC_TO, 4.8f, 4.8f, 0, 0, 0, 33.6f, 4.8f,
++CLOSE,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 24, 38.4f,
++ARC_TO, 2.4f, 2.4f, 0, 1, 0, 24, 33.6f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 0, 24, 38.4f

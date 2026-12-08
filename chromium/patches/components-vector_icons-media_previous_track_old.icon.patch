@@ -1,0 +1,47 @@
+diff --git a/components/vector_icons/media_previous_track_old.icon b/components/vector_icons/media_previous_track_old.icon
+--- a/components/vector_icons/media_previous_track_old.icon
++++ b/components/vector_icons/media_previous_track_old.icon
+@@ -1,14 +1,33 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "skip-backward" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 6, 6,
+-R_H_LINE_TO, 2,
+-R_V_LINE_TO, 12,
+-H_LINE_TO, 6,
++FILL_RULE_NONZERO,
++MOVE_TO, 3, 6.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 3.6f, 7.2f,
++LINE_TO, 3.6f, 11.098f,
++LINE_TO, 11.12f, 6.734f,
++CUBIC_TO, 11.744f, 6.372f, 12.6f, 6.786f, 12.6f, 7.57f,
++LINE_TO, 12.6f, 11.098f,
++LINE_TO, 20.12f, 6.734f,
++CUBIC_TO, 20.744f, 6.372f, 21.6f, 6.786f, 21.6f, 7.57f,
++LINE_TO, 21.6f, 16.43f,
++CUBIC_TO, 21.6f, 17.214f, 20.744f, 17.628f, 20.12f, 17.266f,
++LINE_TO, 12.6f, 12.902f,
++LINE_TO, 12.6f, 16.43f,
++CUBIC_TO, 12.6f, 17.214f, 11.744f, 17.628f, 11.12f, 17.266f,
++LINE_TO, 3.6f, 12.902f,
++LINE_TO, 3.6f, 16.8f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 2.4f, 16.8f,
++LINE_TO, 2.4f, 7.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 3, 6.6f,
++MOVE_TO, 11.4f, 7.96f,
++LINE_TO, 4.435f, 12,
++LINE_TO, 11.4f, 16.04f,
+ CLOSE,
+-R_MOVE_TO, 3.5, 6,
+-R_LINE_TO, 8.5, 6,
+-V_LINE_TO, 6,
++MOVE_TO, 20.4f, 7.96f,
++LINE_TO, 13.435f, 12,
++LINE_TO, 20.4f, 16.04f,
+ CLOSE

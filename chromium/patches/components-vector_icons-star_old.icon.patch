@@ -1,0 +1,59 @@
+diff --git a/components/vector_icons/star_old.icon b/components/vector_icons/star_old.icon
+--- a/components/vector_icons/star_old.icon
++++ b/components/vector_icons/star_old.icon
+@@ -1,18 +1,41 @@
+-// Copyright 2024 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "star" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 13,
+ FILL_RULE_NONZERO,
+-R_MOVE_TO, 3.39, 10.41,
+-R_LINE_TO, 0.83, -3.49,
+-R_LINE_TO, -2.76, -2.35,
+-R_LINE_TO, 3.62, -0.31,
+-R_LINE_TO, 1.42, -3.3,
+-R_LINE_TO, 1.42, 3.31,
+-R_LINE_TO, 3.62, 0.3,
+-R_LINE_TO, -2.76, 2.35,
+-R_LINE_TO, 0.83, 3.5,
+-LINE_TO, 6.5, 8.55,
+-R_LINE_TO, -3.11, 1.86,
++MOVE_TO, 3.163f, 10.953f,
++CUBIC_TO, 3.112f, 11.241f, 3.397f, 11.467f, 3.648f, 11.338f,
++LINE_TO, 6.501f, 9.872f,
++LINE_TO, 9.354f, 11.338f,
++CUBIC_TO, 9.605f, 11.467f, 9.89f, 11.241f, 9.839f, 10.953f,
++LINE_TO, 9.3f, 7.879f,
++LINE_TO, 11.589f, 5.697f,
++CUBIC_TO, 11.803f, 5.493f, 11.693f, 5.12f, 11.406f, 5.08f,
++LINE_TO, 8.222f, 4.627f,
++LINE_TO, 6.802f, 1.815f,
++ARC_TO, 0.333f, 0.333f, 0, 0, 0, 6.2f, 1.815f,
++LINE_TO, 4.78f, 4.628f,
++LINE_TO, 1.596f, 5.08f,
++CUBIC_TO, 1.31f, 5.121f, 1.199f, 5.494f, 1.412f, 5.698f,
++LINE_TO, 3.702f, 7.879f,
++LINE_TO, 3.163f, 10.954f,
++CLOSE,
++MOVE_TO, 6.351f, 9.154f,
++LINE_TO, 3.955f, 10.385f,
++LINE_TO, 4.406f, 7.813f,
++ARC_TO, 0.364f, 0.364f, 0, 0, 0, 4.3f, 7.485f,
++LINE_TO, 2.411f, 5.684f,
++LINE_TO, 5.045f, 5.31f,
++ARC_TO, 0.345f, 0.345f, 0, 0, 0, 5.301f, 5.123f,
++LINE_TO, 6.5f, 2.745f,
++LINE_TO, 7.701f, 5.123f,
++ARC_TO, 0.345f, 0.345f, 0, 0, 0, 7.956f, 5.31f,
++LINE_TO, 10.59f, 5.684f,
++LINE_TO, 8.701f, 7.484f,
++ARC_TO, 0.364f, 0.364f, 0, 0, 0, 8.595f, 7.813f,
++LINE_TO, 9.046f, 10.385f,
++LINE_TO, 6.65f, 9.154f,
++ARC_TO, 0.325f, 0.325f, 0, 0, 0, 6.35f, 9.154f,
+ CLOSE

@@ -1,0 +1,27 @@
+diff --git a/components/vector_icons/play_arrow_old.icon b/components/vector_icons/play_arrow_old.icon
+--- a/components/vector_icons/play_arrow_old.icon
++++ b/components/vector_icons/play_arrow_old.icon
+@@ -1,9 +1,14 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "play-fill" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+-FLIPS_IN_RTL,
+-MOVE_TO, 16, 10,
+-R_V_LINE_TO, 28,
+-R_LINE_TO, 22, -14,
+-CLOSE
+\ No newline at end of file
++CANVAS_DIMENSIONS, 48,
++FILL_RULE_NONZERO,
++MOVE_TO, 32.63f, 25.673f,
++LINE_TO, 17.359f, 34.534f,
++CUBIC_TO, 16.063f, 35.285f, 14.4f, 34.375f, 14.4f, 32.861f,
++LINE_TO, 14.4f, 15.139f,
++CUBIC_TO, 14.4f, 13.627f, 16.061f, 12.715f, 17.359f, 13.469f,
++LINE_TO, 32.63f, 22.33f,
++ARC_TO, 1.925f, 1.925f, 0, 0, 1, 32.63f, 25.673f

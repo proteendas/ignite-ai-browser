@@ -1,0 +1,83 @@
+diff --git a/chrome/app/vector_icons/bookmarkbar_overflow_refresh_old.icon b/chrome/app/vector_icons/bookmarkbar_overflow_refresh_old.icon
+--- a/chrome/app/vector_icons/bookmarkbar_overflow_refresh_old.icon
++++ b/chrome/app/vector_icons/bookmarkbar_overflow_refresh_old.icon
+@@ -1,37 +1,46 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-double-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 9.57, 12,
+-LINE_TO, 5, 7.4,
+-LINE_TO, 6.4, 6,
+-R_LINE_TO, 6, 6,
+-R_LINE_TO, -6, 6,
+-LINE_TO, 5, 16.6,
+-CLOSE,
+-R_MOVE_TO, 6.6, 0,
+-R_LINE_TO, -4.57, -4.6,
+-LINE_TO, 13, 6,
+-R_LINE_TO, 6, 6,
+-R_LINE_TO, -6, 6,
+-R_LINE_TO, -1.4, -1.4,
+-CLOSE
++MOVE_TO, 6.775f, 4.375f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 7.625f, 4.375f,
++LINE_TO, 14.825f, 11.575f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 14.825f, 12.425f,
++LINE_TO, 7.625f, 19.625f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 6.775f, 18.775f,
++LINE_TO, 13.552f, 12,
++LINE_TO, 6.775f, 5.225f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 6.775f, 4.375f,
++NEW_PATH,
++MOVE_TO, 11.575f, 4.375f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 12.425f, 4.375f,
++LINE_TO, 19.625f, 11.575f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 19.625f, 12.425f,
++LINE_TO, 12.425f, 19.625f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 11.575f, 18.775f,
++LINE_TO, 18.352f, 12,
++LINE_TO, 11.575f, 5.225f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 11.575f, 4.375f
+ 
+ CANVAS_DIMENSIONS, 16,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 6.2, 8,
+-LINE_TO, 3.05, 4.85,
+-R_LINE_TO, 0.98, -0.98,
+-LINE_TO, 8.15, 8,
+-R_LINE_TO, -4.12, 4.13,
+-R_LINE_TO, -0.98, -0.98,
+-CLOSE,
+-MOVE_TO, 11, 8,
+-LINE_TO, 7.85, 4.85,
+-R_LINE_TO, 0.98, -0.98,
+-LINE_TO, 12.95, 8,
+-R_LINE_TO, -4.13, 4.13,
+-R_LINE_TO, -0.98, -0.98,
+-CLOSE
++MOVE_TO, 4.19f, 2.44f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 4.81f, 2.44f,
++LINE_TO, 10.06f, 7.69f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 10.06f, 8.31f,
++LINE_TO, 4.81f, 13.56f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 4.19f, 12.94f,
++LINE_TO, 9.131f, 8,
++LINE_TO, 4.19f, 3.06f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 4.19f, 2.44f,
++NEW_PATH,
++MOVE_TO, 7.69f, 2.44f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 8.31f, 2.44f,
++LINE_TO, 13.56f, 7.69f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 13.56f, 8.31f,
++LINE_TO, 8.31f, 13.56f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.69f, 12.94f,
++LINE_TO, 12.631f, 8,
++LINE_TO, 7.69f, 3.06f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 7.69f, 2.44f

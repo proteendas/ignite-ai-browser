@@ -1,0 +1,40 @@
+diff --git a/components/vector_icons/replay_old.icon b/components/vector_icons/replay_old.icon
+--- a/components/vector_icons/replay_old.icon
++++ b/components/vector_icons/replay_old.icon
+@@ -1,18 +1,20 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "arrow-counterclockwise" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 12, 5,
+-V_LINE_TO, 1,
+-LINE_TO, 7, 6,
+-R_LINE_TO, 5, 5,
+-V_LINE_TO, 7,
+-R_CUBIC_TO, 3.31, 0, 6, 2.69, 6, 6,
+-R_CUBIC_TO, 0, 3.31, -2.69, 6, -6, 6,
+-R_CUBIC_TO, -3.31, 0, -6, -2.69, -6, -6,
+-H_LINE_TO, 4,
+-R_CUBIC_TO, 0, 4.42, 3.58, 8, 8, 8,
+-R_CUBIC_TO, 4.42, 0, 8, -3.58, 8, -8,
+-R_CUBIC_TO, 0, -4.42, -3.58, -8, -8, -8,
+-CLOSE
++MOVE_TO, 12, 6,
++ARC_TO, 6, 6, 0, 1, 1, 6.545f, 9.497f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 5.455f, 8.996f,
++ARC_TO, 7.2f, 7.2f, 0, 1, 0, 12, 4.8f,
++CLOSE,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 12, 7.759f,
++LINE_TO, 12, 3.041f,
++ARC_TO, 0.3f, 0.3f, 0, 0, 0, 11.508f, 2.81f,
++LINE_TO, 8.676f, 5.17f,
++ARC_TO, 0.3f, 0.3f, 0, 0, 0, 8.676f, 5.63f,
++LINE_TO, 11.508f, 7.99f,
++ARC_TO, 0.3f, 0.3f, 0, 0, 0, 12, 7.759f

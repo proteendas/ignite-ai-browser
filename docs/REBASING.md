@@ -22,6 +22,15 @@ cd -
 python3 scripts/update_patches.py     # rewrites every patch from the checkout
 ```
 
+Icon patches (`*.icon.patch`, the IgniteAI Studio icon set) are generated, not hand-edited. If any of them fail, or upstream renamed or added icons, regenerate them from the new checkout instead of resolving conflicts:
+
+```bash
+(cd extension && npm install)          # provides bootstrap-icons
+python3 scripts/studio_icons.py        # rewrites every *.icon.patch from chromium/icons/studio_icons.json
+```
+
+Drop mapping entries for icons that no longer exist upstream. Add entries for new icons that have a Studio equivalent.
+
 Then run `python3 scripts/apply.py` and `python3 scripts/build.py`. Smoke-test:
 
 - [ ] A new tab opens the IgniteAI chat page. No "change back" dialog appears.
@@ -29,6 +38,7 @@ Then run `python3 scripts/apply.py` and `python3 scripts/build.py`. Smoke-test:
 - [ ] The agent can run on a page without Chromium's debugging infobar.
 - [ ] macOS 26 (Apple Silicon): the tab strip / title bar is translucent Liquid Glass.
 - [ ] About page and menus say "IgniteAI Browser".
+- [ ] Toolbar, omnibox, menus and tab strip show the Studio (Bootstrap) icons; active tab is a red pill.
 
 ## Where things usually move
 

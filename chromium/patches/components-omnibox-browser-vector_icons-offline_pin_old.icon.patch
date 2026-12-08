@@ -1,0 +1,51 @@
+diff --git a/components/omnibox/browser/vector_icons/offline_pin_old.icon b/components/omnibox/browser/vector_icons/offline_pin_old.icon
+--- a/components/omnibox/browser/vector_icons/offline_pin_old.icon
++++ b/components/omnibox/browser/vector_icons/offline_pin_old.icon
+@@ -1,25 +1,24 @@
+-// Copyright 2017 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "check-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 12, 2,
+-CUBIC_TO, 6.5, 2, 2, 6.5, 2, 12,
+-R_CUBIC_TO, 0, 5.5, 4.5, 10, 10, 10,
+-R_CUBIC_TO, 5.5, 0, 10, -4.5, 10, -10,
+-R_CUBIC_TO, 0, -5.5, -4.5, -10, -10, -10,
+-CLOSE,
+-R_MOVE_TO, 5, 16,
+-H_LINE_TO, 7,
+-R_V_LINE_TO, -2,
+-R_H_LINE_TO, 10,
+-R_V_LINE_TO, 2,
+-CLOSE,
+-R_MOVE_TO, -6.7, -4,
+-LINE_TO, 7, 10.7,
+-R_LINE_TO, 1.4, -1.4,
+-R_LINE_TO, 1.9, 1.9,
+-R_LINE_TO, 5.3, -5.3,
+-LINE_TO, 17, 7.3,
+-LINE_TO, 10.3, 14,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 12, 20.4f,
++ARC_TO, 8.4f, 8.4f, 0, 1, 1, 12, 3.6f,
++ARC_TO, 8.4f, 8.4f, 0, 0, 1, 12, 20.4f,
++MOVE_TO, 12, 21.6f,
++ARC_TO, 9.6f, 9.6f, 0, 1, 0, 12, 2.4f,
++ARC_TO, 9.6f, 9.6f, 0, 0, 0, 12, 21.6f,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 15.564f, 8.364f,
++LINE_TO, 15.54f, 8.39f,
++LINE_TO, 11.372f, 13.7f,
++LINE_TO, 8.861f, 11.188f,
++ARC_TO, 0.9f, 0.9f, 0, 0, 0, 7.589f, 12.46f,
++LINE_TO, 10.764f, 15.636f,
++ARC_TO, 0.9f, 0.9f, 0, 0, 0, 12.059f, 15.612f,
++LINE_TO, 16.849f, 9.624f,
++ARC_TO, 0.9f, 0.9f, 0, 0, 0, 15.564f, 8.364f

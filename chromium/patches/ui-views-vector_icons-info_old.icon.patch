@@ -1,0 +1,60 @@
+diff --git a/ui/views/vector_icons/info_old.icon b/ui/views/vector_icons/info_old.icon
+--- a/ui/views/vector_icons/info_old.icon
++++ b/ui/views/vector_icons/info_old.icon
+@@ -1,29 +1,30 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "info-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+-MOVE_TO, 9, 14,
+-R_H_LINE_TO, 2,
+-R_V_LINE_TO, -4,
+-H_LINE_TO, 9,
+-R_V_LINE_TO, 4,
++FILL_RULE_NONZERO,
++MOVE_TO, 10, 17,
++ARC_TO, 7, 7, 0, 1, 1, 10, 3,
++ARC_TO, 7, 7, 0, 0, 1, 10, 17,
++MOVE_TO, 10, 18,
++ARC_TO, 8, 8, 0, 1, 0, 10, 2,
++ARC_TO, 8, 8, 0, 0, 0, 10, 18,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 10.93f, 8.588f,
++LINE_TO, 8.64f, 8.875f,
++LINE_TO, 8.558f, 9.255f,
++LINE_TO, 9.008f, 9.338f,
++CUBIC_TO, 9.302f, 9.408f, 9.36f, 9.514f, 9.296f, 9.807f,
++LINE_TO, 8.558f, 13.275f,
++CUBIC_TO, 8.364f, 14.172f, 8.663f, 14.594f, 9.366f, 14.594f,
++CUBIC_TO, 9.911f, 14.594f, 10.544f, 14.342f, 10.831f, 13.996f,
++LINE_TO, 10.919f, 13.58f,
++CUBIC_TO, 10.719f, 13.756f, 10.427f, 13.826f, 10.233f, 13.826f,
++CUBIC_TO, 9.958f, 13.826f, 9.858f, 13.633f, 9.929f, 13.293f,
+ CLOSE,
+-R_MOVE_TO, 1, -12,
+-R_CUBIC_TO, -4.42, 0, -8, 3.58, -8, 8,
+-R_CUBIC_TO, 0, 4.42, 3.58, 8, 8, 8,
+-R_CUBIC_TO, 4.42, 0, 8, -3.58, 8, -8,
+-R_CUBIC_TO, 0, -4.42, -3.58, -8, -8, -8,
+-CLOSE,
+-R_MOVE_TO, 0, 14,
+-R_CUBIC_TO, -3.31, 0, -6, -2.69, -6, -6,
+-R_CUBIC_TO, 0, -3.31, 2.69, -6, 6, -6,
+-R_CUBIC_TO, 3.31, 0, 6, 2.69, 6, 6,
+-R_CUBIC_TO, 0, 3.31, -2.69, 6, -6, 6,
+-CLOSE,
+-MOVE_TO, 9, 8,
+-R_H_LINE_TO, 2,
+-V_LINE_TO, 6,
+-H_LINE_TO, 9,
+-R_V_LINE_TO, 2,
+-CLOSE
++MOVE_TO, 11, 6.5f,
++ARC_TO, 1, 1, 0, 1, 1, 9, 6.5f,
++ARC_TO, 1, 1, 0, 0, 1, 11, 6.5f

@@ -1,0 +1,35 @@
+diff --git a/chrome/app/vector_icons/browser_tools_touch_old.icon b/chrome/app/vector_icons/browser_tools_touch_old.icon
+--- a/chrome/app/vector_icons/browser_tools_touch_old.icon
++++ b/chrome/app/vector_icons/browser_tools_touch_old.icon
+@@ -1,17 +1,16 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "three-dots-vertical" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 12, 8,
+-R_ARC_TO, 2, 2, 0, 1, 0, 0, -4,
+-R_ARC_TO, 2, 2, 0, 0, 0, 0, 4,
+-CLOSE,
+-R_MOVE_TO, 0, 2,
+-R_ARC_TO, 2, 2, 0, 1, 0, 0, 4,
+-R_ARC_TO, 2, 2, 0, 0, 0, 0, -4,
+-CLOSE,
+-R_MOVE_TO, 0, 6,
+-R_ARC_TO, 2, 2, 0, 1, 0, 0, 4,
+-R_ARC_TO, 2, 2, 0, 0, 0, 0, -4,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 13.8f, 18,
++ARC_TO, 1.8f, 1.8f, 0, 1, 1, 10.2f, 18,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 13.8f, 18,
++MOVE_TO, 13.8f, 12,
++ARC_TO, 1.8f, 1.8f, 0, 1, 1, 10.2f, 12,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 13.8f, 12,
++MOVE_TO, 13.8f, 6,
++ARC_TO, 1.8f, 1.8f, 0, 1, 1, 10.2f, 6,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 13.8f, 6

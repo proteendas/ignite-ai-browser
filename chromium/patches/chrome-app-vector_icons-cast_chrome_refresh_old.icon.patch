@@ -7,8 +7,8 @@ diff --git a/chrome/app/vector_icons/cast_chrome_refresh_old.icon b/chrome/app/v
 -// found in the LICENSE file.
 +// Copyright 2026 IgniteAI. All rights reserved.
 +// IgniteAI Browser: Bootstrap Icons "cast" (MIT, the IgniteAI Studio icon
-+// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
-+// matches IgniteAI Studio.
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
  
  CANVAS_DIMENSIONS, 16,
  FILL_RULE_NONZERO,

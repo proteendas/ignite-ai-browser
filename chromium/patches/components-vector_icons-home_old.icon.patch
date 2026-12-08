@@ -1,0 +1,63 @@
+diff --git a/components/vector_icons/home_old.icon b/components/vector_icons/home_old.icon
+--- a/components/vector_icons/home_old.icon
++++ b/components/vector_icons/home_old.icon
+@@ -1,30 +1,34 @@
+-// Copyright 2025 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "house" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 5, 15.83f,
+-LINE_TO, 7.5f, 15.83f,
+-LINE_TO, 7.5f, 10.83f,
+-LINE_TO, 12.5f, 10.83f,
+-LINE_TO, 12.5f, 15.83f,
+-LINE_TO, 15, 15.83f,
+-LINE_TO, 15, 8.33f,
+-LINE_TO, 10, 4.58f,
+-LINE_TO, 5, 8.33f,
++MOVE_TO, 10.707f, 3.5f,
++ARC_TO, 1, 1, 0, 0, 0, 9.293f, 3.5f,
++LINE_TO, 2.646f, 10.146f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 3.354f, 10.854f,
++LINE_TO, 4, 10.207f,
++LINE_TO, 4, 15.5f,
++ARC_TO, 1.5f, 1.5f, 0, 0, 0, 5.5f, 17,
++LINE_TO, 14.5f, 17,
++ARC_TO, 1.5f, 1.5f, 0, 0, 0, 16, 15.5f,
++LINE_TO, 16, 10.207f,
++LINE_TO, 16.646f, 10.854f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 17.354f, 10.146f,
++LINE_TO, 15, 7.793f,
++LINE_TO, 15, 4.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 14.5f, 4,
++LINE_TO, 13.5f, 4,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 13, 4.5f,
++LINE_TO, 13, 5.793f,
+ CLOSE,
+-MOVE_TO, 3.33f, 17.5f,
+-LINE_TO, 3.33f, 7.5f,
+-LINE_TO, 10, 2.5f,
+-LINE_TO, 16.67f, 7.5f,
+-LINE_TO, 16.67f, 17.5f,
+-LINE_TO, 10.83f, 17.5f,
+-LINE_TO, 10.83f, 12.5f,
+-LINE_TO, 9.17f, 12.5f,
+-LINE_TO, 9.17f, 17.5f,
+-CLOSE,
+-MOVE_TO, 10, 10.21f,
+-CLOSE,
+-MOVE_TO, 10, 10.21f,
++MOVE_TO, 15, 9.207f,
++LINE_TO, 15, 15.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 14.5f, 16,
++LINE_TO, 5.5f, 16,
++ARC_TO, 0.5f, 0.5f, 0, 0, 1, 5, 15.5f,
++LINE_TO, 5, 9.207f,
++LINE_TO, 10, 4.207f,
+ CLOSE

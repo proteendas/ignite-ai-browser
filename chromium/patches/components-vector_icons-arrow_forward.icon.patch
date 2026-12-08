@@ -1,0 +1,48 @@
+diff --git a/components/vector_icons/arrow_forward.icon b/components/vector_icons/arrow_forward.icon
+--- a/components/vector_icons/arrow_forward.icon
++++ b/components/vector_icons/arrow_forward.icon
+@@ -1,28 +1,18 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "arrow-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 16.18f, 13,
+-H_LINE_TO, 5,
+-R_ARC_TO, 0.96f, 0.96f, 0, 0, 1, -0.71f, -0.29f,
+-ARC_TO, 0.96f, 0.96f, 0, 0, 1, 4, 12,
+-R_CUBIC_TO, 0, -0.28f, 0.1f, -0.52f, 0.29f, -0.71f,
+-ARC_TO, 0.96f, 0.96f, 0, 0, 1, 5, 11,
+-R_H_LINE_TO, 11.18f,
+-R_LINE_TO, -4.9f, -4.9f,
+-R_ARC_TO, 0.93f, 0.93f, 0, 0, 1, -0.28f, -0.7f,
+-R_CUBIC_TO, 0.01f, -0.26f, 0.11f, -0.5f, 0.31f, -0.7f,
+-R_CUBIC_TO, 0.2f, -0.18f, 0.43f, -0.28f, 0.7f, -0.28f,
+-R_CUBIC_TO, 0.27f, -0.01f, 0.5f, 0.09f, 0.7f, 0.28f,
+-R_LINE_TO, 6.6f, 6.6f,
+-R_ARC_TO, 0.85f, 0.85f, 0, 0, 1, 0.21f, 0.32f,
+-R_CUBIC_TO, 0.04f, 0.12f, 0.06f, 0.24f, 0.06f, 0.38f,
+-R_CUBIC_TO, 0, 0.14f, -0.02f, 0.26f, -0.06f, 0.38f,
+-R_ARC_TO, 0.85f, 0.85f, 0, 0, 1, -0.21f, 0.32f,
+-R_LINE_TO, -6.6f, 6.6f,
+-R_ARC_TO, 0.93f, 0.93f, 0, 0, 1, -0.69f, 0.27f,
+-R_ARC_TO, 0.98f, 0.98f, 0, 0, 1, -1.01f, -0.99f,
+-R_CUBIC_TO, 0, -0.27f, 0.1f, -0.51f, 0.3f, -0.71f,
+-CLOSE
++MOVE_TO, 3.6f, 12,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 4.2f, 11.4f,
++LINE_TO, 18.352f, 11.4f,
++LINE_TO, 14.575f, 7.625f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 15.425f, 6.775f,
++LINE_TO, 20.225f, 11.575f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 20.225f, 12.425f,
++LINE_TO, 15.425f, 17.225f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 14.575f, 16.375f,
++LINE_TO, 18.352f, 12.6f,
++LINE_TO, 4.2f, 12.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 3.6f, 12

@@ -1,0 +1,46 @@
+diff --git a/chrome/app/vector_icons/arrow_upward.icon b/chrome/app/vector_icons/arrow_upward.icon
+--- a/chrome/app/vector_icons/arrow_upward.icon
++++ b/chrome/app/vector_icons/arrow_upward.icon
+@@ -1,26 +1,18 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "arrow-up" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+-FILL_RULE_NONZERO,
+-R_MOVE_TO, 9.25f, 6.88f,
+-R_LINE_TO, -3.67f, 3.67f,
+-R_ARC_TO, 0.72f, 0.72f, 0, 0, 1, -0.53f, 0.22f,
+-R_ARC_TO, 0.76f, 0.76f, 0, 0, 1, -0.76f, -0.76f,
+-R_ARC_TO, 0.72f, 0.72f, 0, 0, 1, 0.22f, -0.53f,
+-R_LINE_TO, 4.96f, -4.96f,
+-R_ARC_TO, 0.72f, 0.72f, 0, 0, 1, 0.53f, -0.21f,
+-R_CUBIC_TO, 0.1f, 0, 0.2f, 0.02f, 0.28f, 0.05f,
+-R_CUBIC_TO, 0.09f, 0.04f, 0.17f, 0.09f, 0.24f, 0.16f,
+-R_LINE_TO, 4.96f, 4.96f,
+-R_ARC_TO, 0.72f, 0.72f, 0, 0, 1, 0.01f, 1.04f,
+-R_ARC_TO, 0.77f, 0.77f, 0, 0, 1, -0.54f, 0.23f,
+-R_ARC_TO, 0.71f, 0.71f, 0, 0, 1, -0.53f, -0.23f,
+-LINE_TO, 10.75f, 6.88f,
+-R_V_LINE_TO, 8.38f,
+-R_CUBIC_TO, 0, 0.21f, -0.07f, 0.39f, -0.21f, 0.54f,
+-R_ARC_TO, 0.71f, 0.71f, 0, 0, 1, -0.53f, 0.22f,
+-R_CUBIC_TO, -0.21f, 0, -0.39f, -0.07f, -0.53f, -0.21f,
+-R_ARC_TO, 0.73f, 0.73f, 0, 0, 1, -0.22f, -0.53f,
+-CLOSE
++MOVE_TO, 10, 17,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 10.5f, 16.5f,
++LINE_TO, 10.5f, 4.707f,
++LINE_TO, 13.646f, 7.854f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 14.354f, 7.146f,
++LINE_TO, 10.354f, 3.146f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 9.646f, 3.146f,
++LINE_TO, 5.646f, 7.146f,
++ARC_TO, 0.5f, 0.5f, 0, 1, 0, 6.354f, 7.854f,
++LINE_TO, 9.5f, 4.707f,
++LINE_TO, 9.5f, 16.5f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 10, 17

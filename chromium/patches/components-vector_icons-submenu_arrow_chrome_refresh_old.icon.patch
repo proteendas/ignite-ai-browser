@@ -1,0 +1,31 @@
+diff --git a/components/vector_icons/submenu_arrow_chrome_refresh_old.icon b/components/vector_icons/submenu_arrow_chrome_refresh_old.icon
+--- a/components/vector_icons/submenu_arrow_chrome_refresh_old.icon
++++ b/components/vector_icons/submenu_arrow_chrome_refresh_old.icon
+@@ -1,13 +1,15 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-FLIPS_IN_RTL,
+-R_MOVE_TO, 6.4, 12.13,
+-R_LINE_TO, -0.98, -0.98,
+-LINE_TO, 8.57, 8,
+-LINE_TO, 5.42, 4.85,
+-R_LINE_TO, 0.98, -0.98,
+-LINE_TO, 10.53, 8,
+-CLOSE
+\ No newline at end of file
++MOVE_TO, 5.065f, 2.44f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.685f, 2.44f,
++LINE_TO, 10.935f, 7.69f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 10.935f, 8.31f,
++LINE_TO, 5.685f, 13.56f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.065f, 12.94f,
++LINE_TO, 10.006f, 8,
++LINE_TO, 5.065f, 3.06f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.065f, 2.44f

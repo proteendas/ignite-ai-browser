@@ -1,0 +1,52 @@
+diff --git a/chrome/app/vector_icons/navigate_stop_touch_old.icon b/chrome/app/vector_icons/navigate_stop_touch_old.icon
+--- a/chrome/app/vector_icons/navigate_stop_touch_old.icon
++++ b/chrome/app/vector_icons/navigate_stop_touch_old.icon
+@@ -1,31 +1,20 @@
+-// Copyright 2018 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "x-lg" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 17.51, 5,
+-R_LINE_TO, 0.09, 0.09,
+-R_ARC_TO, 1, 1, 0, 0, 1, 1.32, 1.32,
+-R_LINE_TO, 0.09, 0.09,
+-LINE_TO, 14.49, 11,
+-R_LINE_TO, -0.99, 1,
+-R_LINE_TO, 0.99, 1,
+-LINE_TO, 19, 17.51,
+-R_LINE_TO, -0.09, 0.09,
+-R_ARC_TO, 1, 1, 0, 0, 1, -1.32, 1.32,
+-R_LINE_TO, -0.09, 0.09,
+-LINE_TO, 12, 13.5,
+-LINE_TO, 6.49, 19,
+-R_LINE_TO, -0.09, -0.09,
+-R_ARC_TO, 1, 1, 0, 0, 1, -1.32, -1.32,
+-LINE_TO, 5, 17.51,
+-LINE_TO, 9.51, 13,
+-R_LINE_TO, 0.99, -1,
+-R_LINE_TO, -0.99, -1,
+-LINE_TO, 5, 6.49,
+-R_LINE_TO, 0.09, -0.09,
+-R_ARC_TO, 1, 1, 0, 0, 1, 1.32, -1.32,
+-LINE_TO, 6.5, 5,
+-LINE_TO, 12, 10.51,
+-LINE_TO, 17.51, 5,
++FILL_RULE_NONZERO,
++MOVE_TO, 4.975f, 5.825f,
++ARC_TO, 0.6f, 0.6f, 0, 1, 1, 5.825f, 4.975f,
++LINE_TO, 12, 11.152f,
++LINE_TO, 18.175f, 4.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 19.025f, 5.825f,
++LINE_TO, 12.848f, 12,
++LINE_TO, 19.025f, 18.175f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18.175f, 19.025f,
++LINE_TO, 12, 12.848f,
++LINE_TO, 5.825f, 19.025f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 4.975f, 18.175f,
++LINE_TO, 11.152f, 12,
+ CLOSE

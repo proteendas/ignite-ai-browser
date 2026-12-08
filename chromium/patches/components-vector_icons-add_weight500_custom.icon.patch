@@ -1,0 +1,55 @@
+diff --git a/components/vector_icons/add_weight500_custom.icon b/components/vector_icons/add_weight500_custom.icon
+--- a/components/vector_icons/add_weight500_custom.icon
++++ b/components/vector_icons/add_weight500_custom.icon
+@@ -1,33 +1,20 @@
+-// Copyright 2026 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "plus-lg" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 10.86f, 13.14f,
+-R_H_LINE_TO, -4.93f,
+-R_QUADRATIC_TO, -0.48f, 0, -0.81f, -0.33f,
+-ARC_TO, 1.1f, 1.1f, 0, 0, 1, 4.8f, 12,
+-R_QUADRATIC_TO, 0, -0.48f, 0.33f, -0.81f,
+-R_QUADRATIC_TO, 0.33f, -0.33f, 0.81f, -0.33f,
+-R_H_LINE_TO, 4.93f,
+-R_V_LINE_TO, -4.93f,
+-R_QUADRATIC_TO, 0, -0.48f, 0.33f, -0.81f,
+-R_QUADRATIC_TO, 0.33f, -0.33f, 0.81f, -0.33f,
+-R_QUADRATIC_TO, 0.48f, 0, 0.81f, 0.33f,
+-R_QUADRATIC_TO, 0.33f, 0.33f, 0.33f, 0.81f,
+-R_V_LINE_TO, 4.93f,
+-R_H_LINE_TO, 4.93f,
+-R_QUADRATIC_TO, 0.48f, 0, 0.81f, 0.33f,
+-R_QUADRATIC_TO, 0.33f, 0.33f, 0.33f, 0.81f,
+-R_QUADRATIC_TO, 0, 0.48f, -0.33f, 0.81f,
+-R_ARC_TO, 1.1f, 1.1f, 0, 0, 1, -0.81f, 0.33f,
+-R_H_LINE_TO, -4.93f,
+-R_V_LINE_TO, 4.93f,
+-R_QUADRATIC_TO, 0, 0.48f, -0.33f, 0.81f,
+-R_ARC_TO, 1.1f, 1.1f, 0, 0, 1, -0.81f, 0.33f,
+-R_QUADRATIC_TO, -0.48f, 0, -0.81f, -0.33f,
+-R_ARC_TO, 1.1f, 1.1f, 0, 0, 1, -0.33f, -0.81f,
+-CLOSE,
+-R_MOVE_TO, 0, 0,
+-CLOSE
++MOVE_TO, 12, 4.8f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 12.6f, 5.4f,
++LINE_TO, 12.6f, 11.4f,
++LINE_TO, 18.6f, 11.4f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18.6f, 12.6f,
++LINE_TO, 12.6f, 12.6f,
++LINE_TO, 12.6f, 18.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 11.4f, 18.6f,
++LINE_TO, 11.4f, 12.6f,
++LINE_TO, 5.4f, 12.6f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 5.4f, 11.4f,
++LINE_TO, 11.4f, 11.4f,
++LINE_TO, 11.4f, 5.4f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 12, 4.8f

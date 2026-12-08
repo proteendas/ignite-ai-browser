@@ -1,0 +1,62 @@
+diff --git a/components/vector_icons/close_old.icon b/components/vector_icons/close_old.icon
+--- a/components/vector_icons/close_old.icon
++++ b/components/vector_icons/close_old.icon
+@@ -1,27 +1,36 @@
+-// Copyright 2017 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "x-lg" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 19, 6.41,
+-LINE_TO, 17.59, 5,
+-LINE_TO, 12, 10.59,
+-LINE_TO, 6.41, 5,
+-LINE_TO, 5, 6.41,
+-LINE_TO, 10.59, 12,
+-LINE_TO, 5, 17.59,
+-LINE_TO, 6.41, 19,
+-LINE_TO, 12, 13.41,
+-LINE_TO, 17.59, 19,
+-LINE_TO, 19, 17.59,
+-LINE_TO, 13.41, 12,
++FILL_RULE_NONZERO,
++MOVE_TO, 4.975f, 5.825f,
++ARC_TO, 0.6f, 0.6f, 0, 1, 1, 5.825f, 4.975f,
++LINE_TO, 12, 11.152f,
++LINE_TO, 18.175f, 4.975f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 19.025f, 5.825f,
++LINE_TO, 12.848f, 12,
++LINE_TO, 19.025f, 18.175f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 18.175f, 19.025f,
++LINE_TO, 12, 12.848f,
++LINE_TO, 5.825f, 19.025f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 4.975f, 18.175f,
++LINE_TO, 11.152f, 12,
+ CLOSE
+ 
+-// A variant of ic_close with rounded corners and optimized for 1x scale factor
+-// devices.
+ CANVAS_DIMENSIONS, 16,
+-STROKE, 1.85,
+-MOVE_TO, 4, 4,
+-R_LINE_TO, 8, 8,
+-MOVE_TO, 4, 12,
+-R_LINE_TO, 8, -8
++FILL_RULE_NONZERO,
++MOVE_TO, 2.878f, 3.497f,
++ARC_TO, 0.438f, 0.438f, 0, 1, 1, 3.497f, 2.878f,
++LINE_TO, 8, 7.381f,
++LINE_TO, 12.503f, 2.878f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 13.122f, 3.497f,
++LINE_TO, 8.619f, 8,
++LINE_TO, 13.122f, 12.503f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 12.503f, 13.122f,
++LINE_TO, 8, 8.619f,
++LINE_TO, 3.497f, 13.122f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 2.878f, 12.503f,
++LINE_TO, 7.381f, 8,
++CLOSE

@@ -1,0 +1,29 @@
+diff --git a/chrome/app/vector_icons/chevron_right_old.icon b/chrome/app/vector_icons/chevron_right_old.icon
+--- a/chrome/app/vector_icons/chevron_right_old.icon
++++ b/chrome/app/vector_icons/chevron_right_old.icon
+@@ -1,12 +1,15 @@
+-// Copyright 2020 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 7.59, 18.59,
+-LINE_TO, 9, 20,
+-R_LINE_TO, 8, -8,
+-R_LINE_TO, -8, -8,
+-R_LINE_TO, -1.41, 1.41,
+-LINE_TO, 14.17, 12,
+-CLOSE
++MOVE_TO, 7.975f, 4.375f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 8.825f, 4.375f,
++LINE_TO, 16.025f, 11.575f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 16.025f, 12.425f,
++LINE_TO, 8.825f, 19.625f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 7.975f, 18.775f,
++LINE_TO, 14.752f, 12,
++LINE_TO, 7.975f, 5.225f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 1, 7.975f, 4.375f

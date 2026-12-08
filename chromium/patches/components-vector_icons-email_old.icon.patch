@@ -1,0 +1,63 @@
+diff --git a/components/vector_icons/email_old.icon b/components/vector_icons/email_old.icon
+--- a/components/vector_icons/email_old.icon
++++ b/components/vector_icons/email_old.icon
+@@ -1,23 +1,40 @@
+-// Copyright 2021 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "envelope" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 20, 4,
+-H_LINE_TO, 4,
+-R_CUBIC_TO, -1.1, 0, -1.99, 0.9, -1.99, 2,
+-LINE_TO, 2, 18,
+-R_CUBIC_TO, 0, 1.1, 0.9, 2, 2, 2,
+-R_H_LINE_TO, 16,
+-R_CUBIC_TO, 1.1, 0, 2, -0.9, 2, -2,
+-V_LINE_TO, 6,
+-R_CUBIC_TO, 0, -1.1, -0.9, -2, -2, -2,
++FILL_RULE_NONZERO,
++MOVE_TO, 2.4f, 7.2f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 4.8f, 4.8f,
++LINE_TO, 19.2f, 4.8f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 21.6f, 7.2f,
++LINE_TO, 21.6f, 16.8f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 19.2f, 19.2f,
++LINE_TO, 4.8f, 19.2f,
++ARC_TO, 2.4f, 2.4f, 0, 0, 1, 2.4f, 16.8f,
+ CLOSE,
+-R_MOVE_TO, 0, 4,
+-R_LINE_TO, -8, 5,
+-R_LINE_TO, -8, -5,
+-V_LINE_TO, 6,
+-R_LINE_TO, 8, 5,
+-R_LINE_TO, 8, -5,
+-R_V_LINE_TO, 2,
++MOVE_TO, 4.8f, 6,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 3.6f, 7.2f,
++LINE_TO, 3.6f, 7.46f,
++LINE_TO, 12, 12.5f,
++LINE_TO, 20.4f, 7.46f,
++LINE_TO, 20.4f, 7.2f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 19.2f, 6,
++CLOSE,
++MOVE_TO, 20.4f, 8.86f,
++LINE_TO, 14.75f, 12.25f,
++LINE_TO, 20.4f, 15.726f,
++CLOSE,
++MOVE_TO, 20.359f, 17.111f,
++LINE_TO, 13.591f, 12.946f,
++LINE_TO, 12, 13.9f,
++LINE_TO, 10.409f, 12.946f,
++LINE_TO, 3.641f, 17.11f,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 4.8f, 18,
++LINE_TO, 19.2f, 18,
++ARC_TO, 1.2f, 1.2f, 0, 0, 0, 20.359f, 17.111f,
++MOVE_TO, 3.6f, 15.726f,
++LINE_TO, 9.25f, 12.25f,
++LINE_TO, 3.6f, 8.86f,
+ CLOSE

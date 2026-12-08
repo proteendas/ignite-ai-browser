@@ -1,0 +1,70 @@
+diff --git a/chrome/app/vector_icons/logout_old.icon b/chrome/app/vector_icons/logout_old.icon
+--- a/chrome/app/vector_icons/logout_old.icon
++++ b/chrome/app/vector_icons/logout_old.icon
+@@ -1,31 +1,39 @@
+-// Copyright 2024 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "box-arrow-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 960,
+-FILL_RULE_NONZERO,
+-MOVE_TO, 216, 816,
+-R_QUADRATIC_TO, -29.7, 0, -50.85, -21.15,
+-QUADRATIC_TO, 144, 773.7, 144, 744,
+-R_V_LINE_TO, -528,
+-R_QUADRATIC_TO, 0, -29.7, 21.15, -50.85,
+-QUADRATIC_TO, 186.3, 144, 216, 144,
+-R_H_LINE_TO, 264,
+-R_V_LINE_TO, 72,
+-H_LINE_TO, 216,
+-R_V_LINE_TO, 528,
+-R_H_LINE_TO, 264,
+-R_V_LINE_TO, 72,
+-H_LINE_TO, 216,
++MOVE_TO, 576, 696,
++ARC_TO, 24, 24, 0, 0, 1, 552, 720,
++LINE_TO, 168, 720,
++ARC_TO, 24, 24, 0, 0, 1, 144, 696,
++LINE_TO, 144, 264,
++ARC_TO, 24, 24, 0, 0, 1, 168, 240,
++LINE_TO, 552, 240,
++ARC_TO, 24, 24, 0, 0, 1, 576, 264,
++LINE_TO, 576, 360,
++ARC_TO, 24, 24, 0, 0, 0, 624, 360,
++LINE_TO, 624, 264,
++ARC_TO, 72, 72, 0, 0, 0, 552, 192,
++LINE_TO, 168, 192,
++ARC_TO, 72, 72, 0, 0, 0, 96, 264,
++LINE_TO, 96, 696,
++ARC_TO, 72, 72, 0, 0, 0, 168, 768,
++LINE_TO, 552, 768,
++ARC_TO, 72, 72, 0, 0, 0, 624, 696,
++LINE_TO, 624, 600,
++ARC_TO, 24, 24, 0, 0, 0, 576, 600,
+ CLOSE,
+-R_MOVE_TO, 432, -168,
+-R_LINE_TO, -51, -51,
+-R_LINE_TO, 81, -81,
+-H_LINE_TO, 384,
+-R_V_LINE_TO, -72,
+-R_H_LINE_TO, 294,
+-R_LINE_TO, -81, -81,
+-R_LINE_TO, 51, -51,
+-R_LINE_TO, 168, 168,
+-R_LINE_TO, -168, 168,
++NEW_PATH,
++MOVE_TO, 856.992f, 496.992f,
++ARC_TO, 24, 24, 0, 0, 0, 856.992f, 463.008f,
++LINE_TO, 712.992f, 319.008f,
++ARC_TO, 24, 24, 0, 0, 0, 679.008f, 352.992f,
++LINE_TO, 782.064f, 456,
++LINE_TO, 360, 456,
++ARC_TO, 24, 24, 0, 0, 0, 360, 504,
++LINE_TO, 782.064f, 504,
++LINE_TO, 679.008f, 607.008f,
++ARC_TO, 24, 24, 0, 0, 0, 712.992f, 640.992f,
+ CLOSE

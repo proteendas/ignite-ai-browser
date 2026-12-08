@@ -1,0 +1,45 @@
+diff --git a/components/vector_icons/submenu_arrow_old.icon b/components/vector_icons/submenu_arrow_old.icon
+--- a/components/vector_icons/submenu_arrow_old.icon
++++ b/components/vector_icons/submenu_arrow_old.icon
+@@ -1,19 +1,26 @@
+-// Copyright 2015 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "chevron-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-FLIPS_IN_RTL,
+-MOVE_TO, 3, 16,
+-R_LINE_TO, 11, -8,
+-LINE_TO, 3, 0,
+-R_V_LINE_TO, 16,
+-CLOSE
++MOVE_TO, 5.065f, 2.44f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.685f, 2.44f,
++LINE_TO, 10.935f, 7.69f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 10.935f, 8.31f,
++LINE_TO, 5.685f, 13.56f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.065f, 12.94f,
++LINE_TO, 10.006f, 8,
++LINE_TO, 5.065f, 3.06f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.065f, 2.44f
+ 
+ CANVAS_DIMENSIONS, 8,
+-FLIPS_IN_RTL,
+-MOVE_TO, 2, 8,
+-R_LINE_TO, 5, -4,
+-R_LINE_TO, -5, -4,
+-R_V_LINE_TO, 8,
+-CLOSE
++MOVE_TO, 2.658f, 1.458f,
++ARC_TO, 0.2f, 0.2f, 0, 0, 1, 2.942f, 1.458f,
++LINE_TO, 5.342f, 3.858f,
++ARC_TO, 0.2f, 0.2f, 0, 0, 1, 5.342f, 4.142f,
++LINE_TO, 2.942f, 6.542f,
++ARC_TO, 0.2f, 0.2f, 0, 0, 1, 2.658f, 6.258f,
++LINE_TO, 4.917f, 4,
++LINE_TO, 2.658f, 1.742f,
++ARC_TO, 0.2f, 0.2f, 0, 0, 1, 2.658f, 1.458f

@@ -1,0 +1,61 @@
+diff --git a/components/vector_icons/visibility_old.icon b/components/vector_icons/visibility_old.icon
+--- a/components/vector_icons/visibility_old.icon
++++ b/components/vector_icons/visibility_old.icon
+@@ -1,29 +1,31 @@
+-// Copyright 2020 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "eye" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 12, 7,
+-R_CUBIC_TO, -2.48, 0, -4.5, 2.02, -4.5, 4.5,
+-CUBIC_TO_SHORTHAND, 9.52, 16, 12, 16,
+-R_CUBIC_TO, 2.48, 0, 4.5, -2.02, 4.5, -4.5,
+-CUBIC_TO_SHORTHAND, 14.48, 7, 12, 7,
++FILL_RULE_NONZERO,
++MOVE_TO, 21.6f, 12,
++CUBIC_TO, 21.6f, 12, 18, 5.4f, 12, 5.4f,
++CUBIC_TO, 6, 5.4f, 2.4f, 12, 2.4f, 12,
++CUBIC_TO, 2.4f, 12, 6, 18.6f, 12, 18.6f,
++CUBIC_TO, 18, 18.6f, 21.6f, 12, 21.6f, 12,
++MOVE_TO, 3.808f, 12,
++ARC_TO, 15.6f, 15.6f, 0, 0, 1, 5.8f, 9.548f,
++CUBIC_TO, 7.344f, 8.002f, 9.456f, 6.6f, 12, 6.6f,
++CUBIC_TO, 14.544f, 6.6f, 16.655f, 8.002f, 18.202f, 9.548f,
++ARC_TO, 15.6f, 15.6f, 0, 0, 1, 20.194f, 12,
++QUADRATIC_TO, 20.09f, 12.156f, 19.96f, 12.346f,
++CUBIC_TO, 19.558f, 12.922f, 18.964f, 13.69f, 18.202f, 14.452f,
++CUBIC_TO, 16.655f, 15.998f, 14.543f, 17.4f, 12, 17.4f,
++CUBIC_TO, 9.457f, 17.4f, 7.345f, 15.998f, 5.798f, 14.452f,
++ARC_TO, 15.6f, 15.6f, 0, 0, 1, 3.806f, 12,
+ CLOSE,
+-R_MOVE_TO, 0, 7.2,
+-R_CUBIC_TO, -1.49, 0, -2.7, -1.21, -2.7, -2.7,
+-R_CUBIC_TO, 0, -1.49, 1.21, -2.7, 2.7, -2.7,
+-R_CUBIC_TO, 1.49, 0, 2.7, 1.21, 2.7, 2.7,
+-R_CUBIC_TO, 0, 1.49, -1.21, 2.7, -2.7, 2.7,
+-CLOSE,
+-MOVE_TO, 12, 4,
+-CUBIC_TO, 7, 4, 2.73, 7.11, 1, 11.5,
+-CUBIC_TO, 2.73, 15.89, 7, 19, 12, 19,
+-R_CUBIC_TO, 5, 0, 9.27, -3.11, 11, -7.5,
+-CUBIC_TO, 21.27, 7.11, 17, 4, 12, 4,
+-CLOSE,
+-R_MOVE_TO, 0, 13,
+-R_CUBIC_TO, -3.79, 0, -7.17, -2.13, -8.82, -5.5,
+-CUBIC_TO, 4.83, 8.13, 8.21, 6, 12, 6,
+-R_CUBIC_TO, 3.79, 0, 7.17, 2.13, 8.82, 5.5,
+-CUBIC_TO, 19.17, 14.87, 15.79, 17, 12, 17,
+-CLOSE
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 12, 9,
++ARC_TO, 3, 3, 0, 1, 0, 12, 15,
++ARC_TO, 3, 3, 0, 0, 0, 12, 9,
++MOVE_TO, 7.8f, 12,
++ARC_TO, 4.2f, 4.2f, 0, 1, 1, 16.2f, 12,
++ARC_TO, 4.2f, 4.2f, 0, 0, 1, 7.8f, 12

@@ -1,0 +1,50 @@
+diff --git a/components/vector_icons/skip_previous_old.icon b/components/vector_icons/skip_previous_old.icon
+--- a/components/vector_icons/skip_previous_old.icon
++++ b/components/vector_icons/skip_previous_old.icon
+@@ -1,23 +1,25 @@
+-// Copyright 2024 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "skip-backward-fill" (MIT, the IgniteAI Studio icon
++// set), converted from SVG by scripts/studio_icons.py. Replaces Chromium's
++// glyph so the native UI matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 960,
+-MOVE_TO, 220, 720,
+-R_V_LINE_TO, -480,
+-R_H_LINE_TO, 80,
+-R_V_LINE_TO, 480,
+-R_H_LINE_TO, -80,
+-CLOSE,
+-R_MOVE_TO, 520, 0,
+-LINE_TO, 380, 480,
+-R_LINE_TO, 360, -240,
+-R_V_LINE_TO, 480,
+-CLOSE,
+-R_MOVE_TO, -80, -240,
+-CLOSE,
+-R_MOVE_TO, 0, 90,
+-R_V_LINE_TO, -180,
+-R_LINE_TO, -136, 90,
+-R_LINE_TO, 136, 90,
+-CLOSE
++FILL_RULE_NONZERO,
++MOVE_TO, 120, 264,
++ARC_TO, 24, 24, 0, 0, 0, 96, 288,
++LINE_TO, 96, 672,
++ARC_TO, 24, 24, 0, 0, 0, 144, 672,
++LINE_TO, 144, 516.144f,
++LINE_TO, 444.816f, 690.672f,
++CUBIC_TO, 470.736f, 705.696f, 504, 687.504f, 504, 657.216f,
++LINE_TO, 504, 516.096f,
++LINE_TO, 804.816f, 690.624f,
++CUBIC_TO, 830.736f, 705.696f, 864, 687.504f, 864, 657.216f,
++LINE_TO, 864, 302.784f,
++CUBIC_TO, 864, 272.544f, 830.736f, 254.304f, 804.816f, 269.376f,
++LINE_TO, 504, 443.904f,
++LINE_TO, 504, 302.784f,
++CUBIC_TO, 504, 272.544f, 470.784f, 254.304f, 444.816f, 269.376f,
++LINE_TO, 144, 443.904f,
++LINE_TO, 144, 288,
++ARC_TO, 24, 24, 0, 0, 0, 120, 264
