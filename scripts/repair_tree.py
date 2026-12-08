@@ -20,6 +20,8 @@ import re
 import subprocess
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -31,6 +33,9 @@ ARCHIVE = "https://chromium.googlesource.com/chromium/src/+archive/refs/tags/{ve
 RAW_FILE = "https://chromium.googlesource.com/chromium/src/+/refs/tags/{version}/{path}?format=TEXT"
 BLINK_WEB_TESTS = "third_party/blink/web_tests"  # thousands of files; only individual files are fetched
 MAX_ROUNDS = 80
+# Gitiles answers 429/5xx now and then; a saved build is worth a few minutes of waiting.
+FETCH_ATTEMPTS = 7
+FETCH_BACKOFF = [5, 15, 30, 60, 90, 120]  # seconds between attempts
 # "Could not read file ... I resolved this to "<path>"" and "Unable to load "<path>""
 RESOLVED = re.compile(r'(?:I resolved this to|Unable to load) "([^"]+)"')
 
@@ -60,11 +65,33 @@ def missing_item(output: str) -> tuple[str, str] | None:
     return None
 
 
+def fetch(url: str, timeout: int) -> bytes:
+    """GET url, retrying rate limits, server errors and dropped connections; 4xx (but 429) fails at once."""
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 and exc.code < 500:
+                raise
+            error: Exception = exc
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            error, retry_after = exc, ""
+        if attempt == FETCH_ATTEMPTS:
+            raise error
+        wait = FETCH_BACKOFF[min(attempt - 1, len(FETCH_BACKOFF) - 1)]
+        if retry_after.isdigit():
+            wait = max(wait, min(int(retry_after), 300))
+        print(f"  {error}; retrying in {wait}s (attempt {attempt + 1} of {FETCH_ATTEMPTS})", flush=True)
+        time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def download_file(rel: str) -> None:
     url = RAW_FILE.format(version=CHROMIUM_VERSION, path=rel)
     log(f"Restoring {rel}")
-    with urllib.request.urlopen(url, timeout=120) as resp:
-        data = base64.b64decode(resp.read())
+    data = base64.b64decode(fetch(url, 120))
     dest = src_dir() / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(data)
@@ -74,8 +101,7 @@ def download_file(rel: str) -> None:
 def download_dir(rel: str) -> None:
     url = ARCHIVE.format(version=CHROMIUM_VERSION, path=rel)
     log(f"Restoring {rel} from {url}")
-    with urllib.request.urlopen(url, timeout=300) as resp:
-        data = resp.read()
+    data = fetch(url, 300)
     dest = src_dir() / rel
     dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
