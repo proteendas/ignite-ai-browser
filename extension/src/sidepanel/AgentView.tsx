@@ -39,7 +39,8 @@ const TOOL_ICON: Record<AgentToolName, string> = {
 function describe(step: AgentStep): string {
   const i = step.input;
   const s = (v: unknown) => String(v ?? '');
-  const el = (fallback: unknown) => (step.target ? `“${step.target}”` : `element [${s(fallback)}]`);
+  const el = (fallback: unknown) =>
+    step.target ? `“${step.target}”` : s(fallback) ? `element [${s(fallback)}]` : 'an element';
   switch (step.tool) {
     case 'click':
       return `Click ${el(i.index)}`;

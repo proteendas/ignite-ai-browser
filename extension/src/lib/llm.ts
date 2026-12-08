@@ -51,6 +51,8 @@ const NON_CHAT =
 const MODEL_CACHE_TTL = 60 * 60 * 1000;
 /** How long a model the provider called retired is skipped by the auto pick. */
 const BAD_MODEL_TTL = 7 * 24 * 60 * 60 * 1000;
+/** How long a model that was overloaded or out of quota is tried last. */
+const BUSY_MODEL_TTL = 10 * 60 * 1000;
 const MAX_ALTERNATES = 4;
 
 function trimSlash(s: string): string {
@@ -106,8 +108,30 @@ function listError(id: ProviderId, status: number, detail: string): string {
   return `${label} couldn't list models (${status})${detail ? `: ${detail}` : ''}.`;
 }
 
-async function errorDetail(res: Response): Promise<string> {
+/**
+ * Provider APIs answer errors in JSON. An HTML body means something between the browser and the
+ * provider (a company proxy, firewall or web filter) answered with its own block page instead.
+ */
+function isBlockPage(res: Response, text: string): boolean {
+  return /text\/html/i.test(res.headers.get('content-type') ?? '') || /<(!doctype|html|head|body|script)[\s>]/i.test(text);
+}
+
+function blockedMessage(id: ProviderId, res: Response): string {
+  let host = '';
+  try {
+    host = new URL(res.url).host;
+  } catch {
+    // keep it generic
+  }
+  return (
+    `${PROVIDER_BY_ID[id].label} never got the request (${res.status}): a proxy, firewall or web filter on this network ` +
+    `answered with its own block page. Try another network, or ask your IT team to allow ${host || 'the provider'}.`
+  );
+}
+
+async function errorDetail(res: Response, id: ProviderId): Promise<string> {
   const text = await res.text().catch(() => '');
+  if (isBlockPage(res, text)) throw new LlmError(blockedMessage(id, res), id);
   try {
     const msg = errorMessageOf(JSON.parse(text));
     if (msg) return msg.slice(0, 200);
@@ -140,7 +164,7 @@ export async function listModels(id: ProviderId, settings: Settings, force = fal
       id
     );
   }
-  if (!res.ok) throw new LlmError(listError(id, res.status, await errorDetail(res)), id);
+  if (!res.ok) throw new LlmError(listError(id, res.status, await errorDetail(res, id)), id);
   type Entry = { id?: string; name?: string; model?: string };
   const body = (await res.json()) as Entry[] | { data?: Entry[]; models?: Entry[]; result?: Entry[] };
   const list: Entry[] = Array.isArray(body) ? body : body.data ?? body.models ?? body.result ?? [];
@@ -196,13 +220,61 @@ async function markModelBad(id: ProviderId, model: string): Promise<void> {
   await idbPut('models', { ...(await badModels(id)), [model]: Date.now() }, `${id}:bad`);
 }
 
-/** Auto pick for a provider: last model that worked, then the ranked list minus retired ones. */
+async function busyModels(id: ProviderId): Promise<Record<string, number>> {
+  const all = (await idbGet<Record<string, number>>('models', `${id}:busy`)) ?? {};
+  return Object.fromEntries(Object.entries(all).filter(([, at]) => Date.now() - at < BUSY_MODEL_TTL));
+}
+
+async function markModelBusy(id: ProviderId, model: string): Promise<void> {
+  await idbPut('models', { ...(await busyModels(id)), [model]: Date.now() }, `${id}:busy`);
+}
+
+/**
+ * Auto pick for a provider: last model that worked, then the ranked list minus
+ * retired ones. Models that were just busy / out of quota go last.
+ */
 async function autoModels(id: ProviderId, settings: Settings): Promise<string[]> {
   const models = await listModels(id, settings);
   const bad = await badModels(id);
+  const busy = await busyModels(id);
   const usable = models.filter((m) => !bad[m]);
+  const ready = [...usable.filter((m) => !busy[m]), ...usable.filter((m) => busy[m])];
   const good = (await idbGet<{ model: string }>('models', `${id}:good`))?.model;
-  return good && usable.includes(good) ? [good, ...usable.filter((m) => m !== good)] : usable;
+  return good && ready.includes(good) && !busy[good] ? [good, ...ready.filter((m) => m !== good)] : ready;
+}
+
+/** Model family without version numbers: gemini-3.6-flash and gemini-3.8-flash share one. */
+function modelFamily(m: string): string {
+  return m
+    .toLowerCase()
+    .replace(/^models\//, '')
+    .replace(/-(preview|exp|experimental|latest|beta)\b.*$/, '')
+    .replace(/[\d.]+/g, '');
+}
+
+/**
+ * Fallbacks for the primary model: the next two in rank order, plus the best
+ * models of other families (a "lite" or "pro" tier). Quotas and overload are
+ * per model, so a different tier is often what still answers when the newest
+ * models of one family are all exhausted.
+ */
+export function pickAlternates(ranked: string[], max = MAX_ALTERNATES): string[] {
+  const [primary, ...rest] = ranked;
+  if (!primary) return [];
+  const chosen = new Set(rest.slice(0, Math.min(2, max)));
+  const families = new Set([primary, ...chosen].map(modelFamily));
+  for (const m of rest) {
+    if (chosen.size >= max) break;
+    if (!families.has(modelFamily(m))) {
+      chosen.add(m);
+      families.add(modelFamily(m));
+    }
+  }
+  for (const m of rest) {
+    if (chosen.size >= max) break;
+    chosen.add(m);
+  }
+  return rest.filter((m) => chosen.has(m));
 }
 
 export async function runtimeFor(id: ProviderId, settings: Settings): Promise<ProviderRuntime | null> {
@@ -215,7 +287,7 @@ export async function runtimeFor(id: ProviderId, settings: Settings): Promise<Pr
     try {
       const ranked = await autoModels(id, settings);
       model = ranked[0] ?? '';
-      alternates = ranked.slice(1, 1 + MAX_ALTERNATES);
+      alternates = pickAlternates(ranked);
     } catch {
       // Listing is best-effort; fall back to the catalogue default below.
     }
@@ -297,6 +369,7 @@ async function postChat(rt: ProviderRuntime, messages: LlmMessage[], opts: ChatO
       const last = i >= models.length - 1;
       if (!(err instanceof LlmError) || !err.modelProblem || last) throw err;
       if (err.modelProblem === 'retired') void markModelBad(rt.id, models[i]);
+      else void markModelBusy(rt.id, models[i]);
     }
   }
 }
@@ -342,6 +415,8 @@ async function postChatOnce(rt: ProviderRuntime, messages: LlmMessage[], opts: C
   }
   if (!res.ok) {
     const text = await res.text().catch(() => '');
+    // Retryable: another provider may be reachable from this network.
+    if (isBlockPage(res, text)) throw new LlmError(blockedMessage(rt.id, res), rt.id, true);
     let detail = text.slice(0, 300);
     try {
       detail = errorMessageOf(JSON.parse(text)) ?? detail;

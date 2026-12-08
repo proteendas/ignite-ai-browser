@@ -111,13 +111,12 @@ export function parseAgentReply(raw: string): Parsed {
         const obj = JSON.parse(text.slice(start, i + 1)) as {
           thought?: unknown;
           final?: unknown;
-          action?: { tool?: unknown; input?: unknown };
+          action?: Record<string, unknown>;
         };
         const thought = typeof obj.thought === 'string' ? obj.thought : '';
         if (typeof obj.final === 'string') return { kind: 'final', thought, final: obj.final };
         if (obj.action && typeof obj.action.tool === 'string') {
-          const input = obj.action.input && typeof obj.action.input === 'object' ? (obj.action.input as Record<string, unknown>) : {};
-          return { kind: 'action', thought, tool: obj.action.tool, input };
+          return { kind: 'action', thought, tool: obj.action.tool, input: actionInput(obj.action) };
         }
       } catch {
         return { kind: 'invalid' };
@@ -126,6 +125,30 @@ export function parseAgentReply(raw: string): Parsed {
     }
   }
   return { kind: 'invalid' };
+}
+
+const INDEX_ALIASES = ['element', 'element_index', 'elementIndex', 'idx', 'id'];
+
+/**
+ * The tool input, accepting the shapes smaller models drift into: arguments under "args" or
+ * "parameters", or set beside "tool" directly; and the element index named "element", "id", etc.
+ */
+function actionInput(action: Record<string, unknown>): Record<string, unknown> {
+  const nested = action.input ?? action.args ?? action.arguments ?? action.parameters ?? action.params;
+  let input: Record<string, unknown>;
+  if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+    input = { ...(nested as Record<string, unknown>) };
+  } else {
+    const { tool: _tool, input: _i, args: _a, arguments: _ar, parameters: _p, params: _pa, ...rest } = action;
+    input = rest;
+  }
+  if (input.index === undefined) {
+    const alias = INDEX_ALIASES.find((k) => input[k] !== undefined && !Number.isNaN(Number(input[k])));
+    if (alias) input.index = Number(input[alias]);
+  } else if (typeof input.index === 'string' && input.index.trim() !== '' && !Number.isNaN(Number(input.index))) {
+    input.index = Number(input.index);
+  }
+  return input;
 }
 
 /** Older snapshots are trimmed so the context holds only the latest full page view. */
