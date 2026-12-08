@@ -147,7 +147,7 @@ async function callModel(
   let lastErr: unknown;
   for (const rt of runtimes) {
     try {
-      return { text: await complete(rt, messages, { temperature: 0.1, maxTokens: 900, signal }), rt };
+      return { text: await complete(rt, messages, { temperature: 0.1, maxTokens: 4000, signal }), rt };
     } catch (err) {
       if ((err as Error).name === 'AbortError') throw err;
       lastErr = err;

@@ -141,7 +141,7 @@ async function suggestRelated(question: string, answer: string, settings: Settin
         },
         { role: 'user', content: `Question: ${question}\n\nAnswer: ${answer.slice(0, 3000)}` },
       ],
-      { temperature: 0.5, maxTokens: 220, signal }
+      { temperature: 0.5, maxTokens: 1024, signal }
     );
     return text
       .split('\n')

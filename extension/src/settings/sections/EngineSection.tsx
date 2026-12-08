@@ -90,7 +90,6 @@ function ProviderCard({
       const rt = await runtimeFor(p.id, settings);
       if (!rt) throw new Error('Not configured yet.');
       const out = await complete(rt, [{ role: 'user', content: 'Reply with the single word: ready' }], {
-        maxTokens: 8,
         signal: AbortSignal.timeout(30_000),
       });
       setStatus({ tone: 'ok', text: `${rt.model || 'Deployment'} answered “${out.trim().slice(0, 24)}” in ${Math.round(performance.now() - t0)} ms.` });

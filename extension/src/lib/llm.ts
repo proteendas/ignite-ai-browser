@@ -24,9 +24,19 @@ export interface ProviderRuntime {
   modelsUrl: string | null;
   headers: Record<string, string>;
   model: string;
+  /**
+   * Auto model only: the next-best models to fall through to when `model` is
+   * retired, overloaded or out of quota (providers list models a key can no
+   * longer use — e.g. Gemini keeps listing gemini-2.5-flash after retiring it
+   * for new keys).
+   */
+  alternates?: string[];
 }
 
 export class LlmError extends Error {
+  /** Set when the failure is specific to the model (try another model of the same provider). */
+  modelProblem?: 'retired' | 'busy';
+
   constructor(
     message: string,
     readonly provider: ProviderId,
@@ -36,8 +46,12 @@ export class LlmError extends Error {
   }
 }
 
-const NON_CHAT = /embed|whisper|tts|audio|transcri|moderation|guard|rerank|dall-?e|image|speech|clip|sdxl|stable-diffusion|flux|ocr|vision-preview/i;
+const NON_CHAT =
+  /embed|whisper|tts|audio|transcri|moderation|guard|rerank|dall-?e|image|speech|clip|sdxl|stable-diffusion|flux|ocr|vision-preview|lyria|robotics|computer-use|deep-research|antigravity|nano-banana|veo|imagen|aqa|customtools/i;
 const MODEL_CACHE_TTL = 60 * 60 * 1000;
+/** How long a model the provider called retired is skipped by the auto pick. */
+const BAD_MODEL_TTL = 7 * 24 * 60 * 60 * 1000;
+const MAX_ALTERNATES = 4;
 
 function trimSlash(s: string): string {
   return s.replace(/\/+$/, '');
@@ -95,8 +109,7 @@ function listError(id: ProviderId, status: number, detail: string): string {
 async function errorDetail(res: Response): Promise<string> {
   const text = await res.text().catch(() => '');
   try {
-    const parsed = JSON.parse(text) as { error?: { message?: string } | string; message?: string };
-    const msg = typeof parsed.error === 'string' ? parsed.error : parsed.error?.message ?? parsed.message;
+    const msg = errorMessageOf(JSON.parse(text));
     if (msg) return msg.slice(0, 200);
   } catch {
     // not JSON
@@ -140,18 +153,56 @@ export async function listModels(id: ProviderId, settings: Settings, force = fal
   return models;
 }
 
-/** Prefer instruction-tuned, larger, newer ids — same heuristic spirit as the studio's modelDiscovery. */
-function rankModels(ids: string[]): string[] {
+/** Error message from a provider's JSON error body (object, string, or Gemini's one-element array). */
+function errorMessageOf(parsed: unknown): string | undefined {
+  const body = (Array.isArray(parsed) ? parsed[0] : parsed) as { error?: { message?: string } | string; message?: string } | undefined;
+  if (!body || typeof body !== 'object') return undefined;
+  return typeof body.error === 'string' ? body.error : body.error?.message ?? body.message;
+}
+
+/** Model family version, e.g. gemini-3.5-flash → 3.5, llama-3.3-70b → 3.3, gpt-4.1-mini → 4.1. */
+function modelVersion(m: string): number {
+  const v = /(?:^|[/-])(?:gemini|gemma|gpt|llama|qwen|mistral|claude|deepseek|phi|command|grok|kimi|glm)[-_]?(\d+(?:\.\d+)?)/i.exec(m);
+  return v ? Number(v[1]) : 0;
+}
+
+/**
+ * Best model first: instruction-tuned, newer, larger, stable over preview —
+ * same heuristic spirit as the studio's modelDiscovery. Newer versions win
+ * because providers retire old models for new keys while still listing them.
+ */
+export function rankModels(ids: string[]): string[] {
   const score = (m: string) => {
     let s = 0;
-    if (/instruct|chat|turbo|versatile|flash|sonnet|gpt-4|command|mistral-(small|medium|large)/i.test(m)) s += 4;
+    if (/instruct|chat|turbo|versatile|flash|sonnet|gpt-4|gpt-5|command|mistral-(small|medium|large)|-it$/i.test(m)) s += 4;
+    s += Math.min(modelVersion(m), 10) * 1.5;
     const size = Number(/(\d+)b\b/i.exec(m)?.[1] ?? 0);
     s += Math.min(size, 120) / 20;
-    if (/preview|exp|beta|deprecated|legacy|vision/i.test(m)) s -= 2;
-    if (/mini|small|8b|instant|nano|flash-lite/i.test(m)) s += 0.5;
+    if (/preview|exp|beta|deprecated|legacy|vision|-latest$/i.test(m)) s -= 2;
+    if (/mini|small|8b|instant|nano|flash-lite|lite/i.test(m)) s += 0.5;
+    // Open-weight Gemma on the Gemini API has much tighter rate limits than Gemini itself.
+    if (/gemma/i.test(m)) s -= 6;
     return s;
   };
   return ids.sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+}
+
+async function badModels(id: ProviderId): Promise<Record<string, number>> {
+  const all = (await idbGet<Record<string, number>>('models', `${id}:bad`)) ?? {};
+  return Object.fromEntries(Object.entries(all).filter(([, at]) => Date.now() - at < BAD_MODEL_TTL));
+}
+
+async function markModelBad(id: ProviderId, model: string): Promise<void> {
+  await idbPut('models', { ...(await badModels(id)), [model]: Date.now() }, `${id}:bad`);
+}
+
+/** Auto pick for a provider: last model that worked, then the ranked list minus retired ones. */
+async function autoModels(id: ProviderId, settings: Settings): Promise<string[]> {
+  const models = await listModels(id, settings);
+  const bad = await badModels(id);
+  const usable = models.filter((m) => !bad[m]);
+  const good = (await idbGet<{ model: string }>('models', `${id}:good`))?.model;
+  return good && usable.includes(good) ? [good, ...usable.filter((m) => m !== good)] : usable;
 }
 
 export async function runtimeFor(id: ProviderId, settings: Settings): Promise<ProviderRuntime | null> {
@@ -159,10 +210,12 @@ export async function runtimeFor(id: ProviderId, settings: Settings): Promise<Pr
   if (!ep) return null;
   const info = PROVIDER_BY_ID[id];
   let model = settings.providers[id]?.model?.trim() || '';
+  let alternates: string[] | undefined;
   if (!model && id !== 'azure-openai') {
     try {
-      const models = await listModels(id, settings);
-      model = (info.fallbackModel && models.includes(info.fallbackModel) ? info.fallbackModel : models[0]) ?? '';
+      const ranked = await autoModels(id, settings);
+      model = ranked[0] ?? '';
+      alternates = ranked.slice(1, 1 + MAX_ALTERNATES);
     } catch {
       // Listing is best-effort; fall back to the catalogue default below.
     }
@@ -176,6 +229,7 @@ export async function runtimeFor(id: ProviderId, settings: Settings): Promise<Pr
     modelsUrl: ep.modelsUrl,
     headers: ep.headers,
     model,
+    alternates,
   };
 }
 
@@ -221,11 +275,33 @@ export async function directCandidates(settings: Settings): Promise<ProviderId[]
   return ordered;
 }
 
-async function postChat(
-  rt: ProviderRuntime,
-  messages: LlmMessage[],
-  opts: { stream: boolean; temperature?: number; maxTokens?: number; json?: boolean; signal?: AbortSignal }
-): Promise<Response> {
+type ChatOpts = { stream: boolean; temperature?: number; maxTokens?: number; json?: boolean; signal?: AbortSignal };
+
+/**
+ * Sends the chat request; in Auto model mode a model the provider retired,
+ * or one that is overloaded / out of quota, falls through to the next-best
+ * model. The model that answered is remembered for next time.
+ */
+async function postChat(rt: ProviderRuntime, messages: LlmMessage[], opts: ChatOpts): Promise<Response> {
+  const models = [rt.model, ...(rt.alternates ?? [])];
+  for (let i = 0; ; i++) {
+    try {
+      const res = await postChatOnce({ ...rt, model: models[i] }, messages, opts);
+      if (i > 0) {
+        rt.model = models[i];
+        rt.alternates = models.slice(i + 1);
+        void idbPut('models', { model: models[i] }, `${rt.id}:good`);
+      }
+      return res;
+    } catch (err) {
+      const last = i >= models.length - 1;
+      if (!(err instanceof LlmError) || !err.modelProblem || last) throw err;
+      if (err.modelProblem === 'retired') void markModelBad(rt.id, models[i]);
+    }
+  }
+}
+
+async function postChatOnce(rt: ProviderRuntime, messages: LlmMessage[], opts: ChatOpts): Promise<Response> {
   const body: Record<string, unknown> = {
     messages,
     stream: opts.stream,
@@ -234,16 +310,28 @@ async function postChat(
   if (rt.model) body.model = rt.model;
   if (opts.maxTokens) body.max_tokens = opts.maxTokens;
   let res: Response;
-  try {
-    res = await fetch(rt.chatUrl, {
+  const send = () =>
+    fetch(rt.chatUrl, {
       method: 'POST',
       headers: rt.headers,
       body: JSON.stringify(body),
       signal: opts.signal,
       credentials: 'omit',
     });
+  try {
+    try {
+      res = await send();
+    } catch (err) {
+      if ((err as Error).name !== 'TypeError') throw err;
+      // A dropped connection (network blip, provider reset) gets one quick retry.
+      console.warn(`IgniteAI: request to ${rt.label} failed (${(err as Error).message}); retrying once`);
+      await new Promise((r) => setTimeout(r, 700));
+      res = await send();
+    }
   } catch (err) {
     if ((err as Error).name === 'AbortError') throw err;
+    if ((err as Error).name === 'TimeoutError') throw new LlmError(`${rt.label} didn't answer in time.`, rt.id, true);
+    console.warn(`IgniteAI: request to ${rt.label} failed:`, err);
     const local = PROVIDER_BY_ID[rt.id].kind === 'local';
     throw new LlmError(
       local
@@ -256,8 +344,7 @@ async function postChat(
     const text = await res.text().catch(() => '');
     let detail = text.slice(0, 300);
     try {
-      const parsed = JSON.parse(text) as { error?: { message?: string } | string };
-      detail = typeof parsed.error === 'string' ? parsed.error : parsed.error?.message ?? detail;
+      detail = errorMessageOf(JSON.parse(text)) ?? detail;
     } catch {
       // Not JSON; keep the raw snippet.
     }
@@ -268,12 +355,26 @@ async function postChat(
     if (res.status === 403) {
       throw new LlmError(listError(rt.id, 403, detail), rt.id, true);
     }
-    if (res.status === 404 && /model/i.test(detail)) {
-      throw new LlmError(
-        `${rt.label} doesn't offer the model "${rt.model}". Pick another in Settings → AI engine.`,
+    if ((res.status === 404 || res.status === 400) && /model/i.test(detail) && /not (found|exist|available|supported)|no longer|retired|deprecat|decommission|invalid model|does not exist/i.test(detail)) {
+      const err = new LlmError(
+        `${rt.label} doesn't offer the model "${rt.model}" to this key. Pick another in Settings → AI engine.`,
         rt.id,
         true
       );
+      err.modelProblem = 'retired';
+      throw err;
+    }
+    if (res.status === 429 || res.status === 503 || res.status === 529) {
+      const quota = /quota|billing|plan/i.test(detail);
+      const err = new LlmError(
+        quota
+          ? `${rt.label}: this key is out of quota for "${rt.model}"${detail ? ` (${detail.slice(0, 120)})` : ''}.`
+          : `${rt.label} is busy right now (${res.status}). Try again in a moment.`,
+        rt.id,
+        true
+      );
+      err.modelProblem = 'busy';
+      throw err;
     }
     throw new LlmError(`${rt.label} error (${res.status}): ${detail || res.statusText}`, rt.id, retryable);
   }
@@ -310,8 +411,15 @@ export async function complete(
   opts: { temperature?: number; maxTokens?: number; signal?: AbortSignal } = {}
 ): Promise<string> {
   const res = await postChat(rt, messages, { ...opts, stream: false });
-  const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-  return body.choices?.[0]?.message?.content ?? '';
+  const body = (await res.json()) as { choices?: { message?: { content?: string | null }; finish_reason?: string }[] };
+  const choice = body.choices?.[0];
+  const text = choice?.message?.content ?? '';
+  if (!text.trim() && choice?.finish_reason === 'length' && opts.maxTokens) {
+    // Thinking models (Gemini 3, o-series, gpt-oss…) spend max_tokens on hidden
+    // reasoning before writing anything; ask again with room for the answer.
+    return complete(rt, messages, { ...opts, maxTokens: undefined });
+  }
+  return text;
 }
 
 /** Resolves the first working direct provider (explicit choice, or candidates in order). */

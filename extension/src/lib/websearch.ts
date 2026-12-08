@@ -33,7 +33,65 @@ function number(list: Omit<Source, 'n'>[]): Source[] {
 }
 
 // ---------------------------------------------------------------------------
+// Query shaping and result checks
+
+const STOP_WORDS = new Set(
+  'the a an and or of in on at to for from by with about into over under is are was were be been being do does did what who whom whose which when where why how this that these those it its i me my we our you your he she they them their there here than then can could would should will shall may might must please tell explain give show find search look up any some much many more most very just also not no yes one two three short sentence sentences word words answer reply briefly using page'.split(
+    ' '
+  )
+);
+
+/**
+ * Turns a chat message into a search-engine query: drops answer-format
+ * framing ("In one short sentence:", "Answer in five words.", "Using this
+ * page:") and filler, so the engine searches for the subject itself.
+ */
+export function searchQueryFrom(message: string): string {
+  let q = message.replace(/\s+/g, ' ').trim();
+  // An answer-format instruction before a colon: "In one short sentence: …", "Using this page: …".
+  q = q.replace(/^(?:in|using|based on|from|with|answer|reply|briefly|quick(?:ly)?|tl;?dr|eli5|summary|short answer)\b[^:?]{0,40}:\s+/i, '');
+  // …and the same tucked at the end: ", in one sentence", "in 5 words", ", briefly".
+  q = q.replace(/,?\s+(?:in (?:one|a|two|three|\d+) (?:short )?(?:sentences?|words?|lines?|paragraphs?)|briefly)\s*([?!.]*)$/i, '$1');
+  // Trailing format instructions: "… Answer in five words." / "Keep it brief."
+  q = q.replace(/([.?!])\s+(?:answer|reply|respond|keep it|be brief|use)\b[^.?!]*[.?!]?\s*$/i, '$1');
+  q = q.replace(/^(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:tell me|explain|search (?:the web )?for|look up|find out|find)\s+/i, '');
+  q = q.replace(/[?!.\s]+$/, '');
+  const words = q.split(' ');
+  if (words.length > 16) q = words.slice(0, 16).join(' ');
+  return q || message.slice(0, 120);
+}
+
+function keyTerms(query: string): string[] {
+  return [...new Set(query.toLowerCase().split(/[^\p{L}\p{N}]+/u))].filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+}
+
+/**
+ * Keyless engines sometimes answer automated requests with unrelated pages
+ * (bot mitigation) — keep only results that mention the query's subject.
+ */
+function relevantTo(query: string, results: Omit<Source, 'n'>[]): Omit<Source, 'n'>[] {
+  const terms = keyTerms(query);
+  if (!terms.length) return results;
+  return results.filter((r) => {
+    const hay = `${r.title} ${r.snippet} ${r.url}`.toLowerCase();
+    return terms.some((t) => hay.includes(t));
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Web search backends
+
+
+/**
+ * Parses a fetched page without its inline event handlers. Nothing in a
+ * DOMParser document ever runs, but Chrome still reports every on*="…"
+ * attribute as a CSP violation of the extension page; stripping them first
+ * keeps search and page reading quiet.
+ */
+function parseHtml(html: string): Document {
+  const inert = html.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  return new DOMParser().parseFromString(inert, 'text/html');
+}
 
 async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<Omit<Source, 'n'>[]> {
   const res = await fetch('https://html.duckduckgo.com/html/', {
@@ -42,8 +100,9 @@ async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<Omi
     body: new URLSearchParams({ q: query, kl: 'wt-wt' }).toString(),
     signal,
   });
-  if (!res.ok) return [];
-  const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+  // 202 = DuckDuckGo's "are you a robot" page, not results.
+  if (res.status !== 200) return [];
+  const doc = parseHtml(await res.text());
   const out: Omit<Source, 'n'>[] = [];
   for (const r of Array.from(doc.querySelectorAll('.result'))) {
     if (r.classList.contains('result--ad')) continue;
@@ -61,7 +120,7 @@ async function searchDuckDuckGo(query: string, signal: AbortSignal): Promise<Omi
 async function searchBing(query: string, signal: AbortSignal): Promise<Omit<Source, 'n'>[]> {
   const res = await fetch(`https://www.bing.com/search?q=${encodeURIComponent(query)}&setlang=en`, { signal });
   if (!res.ok) return [];
-  const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+  const doc = parseHtml(await res.text());
   const out: Omit<Source, 'n'>[] = [];
   for (const li of Array.from(doc.querySelectorAll('li.b_algo'))) {
     const a = li.querySelector<HTMLAnchorElement>('h2 a');
@@ -122,7 +181,7 @@ async function searchSearx(settings: Settings, query: string, signal: AbortSigna
 
 /** Strips page chrome and returns the main readable text plus the preview image. */
 export function extractPage(html: string, baseUrl: string, limit = EXCERPT_CHARS): { text: string; image?: string } {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const doc = parseHtml(html);
   const og =
     doc.querySelector('meta[property="og:image"]')?.getAttribute('content') ??
     doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content') ??
@@ -146,6 +205,7 @@ export function extractReadableText(html: string, limit = EXCERPT_CHARS): string
 }
 
 async function enrich(source: Source, signal: AbortSignal): Promise<Source> {
+  if (source.excerpt) return source;
   try {
     const res = await fetch(source.url, { signal: AbortSignal.any([signal, AbortSignal.timeout(6_000)]), redirect: 'follow' });
     const type = res.headers.get('content-type') ?? '';
@@ -157,17 +217,43 @@ async function enrich(source: Source, signal: AbortSignal): Promise<Source> {
   }
 }
 
-export async function searchWeb(query: string, signal: AbortSignal): Promise<Source[]> {
+/** Wikipedia's open search API: always available, never bot-blocked; intros come back as excerpts. */
+async function searchWikipedia(query: string, signal: AbortSignal): Promise<Omit<Source, 'n'>[]> {
+  const url =
+    'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6' +
+    `&gsrsearch=${encodeURIComponent(query)}&prop=extracts|info&exintro=1&explaintext=1&exlimit=6&inprop=url`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) return [];
+  const body = (await res.json()) as {
+    query?: { pages?: Record<string, { index: number; title: string; fullurl: string; extract?: string }> };
+  };
+  return Object.values(body.query?.pages ?? {})
+    .sort((a, b) => a.index - b.index)
+    .filter((p) => p.extract && !/may refer to:?$/.test(p.extract.trim()))
+    .map((p) => ({
+      title: `${p.title} — Wikipedia`,
+      url: p.fullurl,
+      snippet: p.extract!.replace(/\s+/g, ' ').slice(0, 280),
+      excerpt: p.extract!.slice(0, EXCERPT_CHARS),
+    }));
+}
+
+export async function searchWeb(message: string, signal: AbortSignal): Promise<Source[]> {
   const settings = await getSettings();
+  const query = searchQueryFrom(message);
   const attempts: (() => Promise<Omit<Source, 'n'>[]>)[] = [];
   if (settings.searchProvider === 'brave-api') attempts.push(() => searchBrave(query, signal));
   if (settings.searchProvider === 'searxng') attempts.push(() => searchSearx(settings, query, signal));
-  attempts.push(() => searchDuckDuckGo(query, signal), () => searchBing(query, signal));
+  attempts.push(
+    () => searchDuckDuckGo(query, signal),
+    () => searchBing(query, signal),
+    () => searchWikipedia(query, signal)
+  );
 
   let results: Source[] = [];
   for (const attempt of attempts) {
     try {
-      results = number(await attempt());
+      results = number(relevantTo(query, await attempt()));
     } catch (err) {
       if ((err as Error).name === 'AbortError') throw err;
       results = [];

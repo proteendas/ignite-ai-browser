@@ -118,7 +118,7 @@ export const PROVIDERS: ProviderInfo[] = [
     kind: 'cloud',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
     needsKey: true,
-    fallbackModel: 'gemini-2.5-flash',
+    fallbackModel: 'gemini-3.5-flash',
     inStudio: true,
     keyUrl: 'https://aistudio.google.com/apikey',
   },
