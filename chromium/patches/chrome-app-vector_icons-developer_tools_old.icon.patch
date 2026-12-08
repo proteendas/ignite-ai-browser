@@ -1,0 +1,53 @@
+diff --git a/chrome/app/vector_icons/developer_tools_old.icon b/chrome/app/vector_icons/developer_tools_old.icon
+--- a/chrome/app/vector_icons/developer_tools_old.icon
++++ b/chrome/app/vector_icons/developer_tools_old.icon
+@@ -1,21 +1,30 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "code-slash" (MIT, the IgniteAI Studio icon
++// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
++// matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 5.54, 12.13,
+-LINE_TO, 1.41, 8,
+-R_LINE_TO, 4.13, -4.13,
+-R_LINE_TO, 0.98, 0.98,
+-R_LINE_TO, -3.15, 3.15,
+-R_LINE_TO, 3.15, 3.15,
++FILL_RULE_NONZERO,
++MOVE_TO, 10.168f, 2.441f,
++ARC_TO, 0.438f, 0.438f, 0, 1, 0, 9.332f, 2.184f,
++LINE_TO, 5.832f, 13.559f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 6.668f, 13.816f,
+ CLOSE,
+-R_MOVE_TO, 4.92, 0,
+-R_LINE_TO, -0.98, -0.98,
+-R_LINE_TO, 3.15, -3.15,
+-R_LINE_TO, -3.15, -3.15,
+-R_LINE_TO, 0.98, -0.98,
+-LINE_TO, 14.59, 8,
+-CLOSE,
+-R_MOVE_TO, 0, 0,
+-CLOSE
+\ No newline at end of file
++MOVE_TO, 5.247f, 4.628f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.247f, 5.247f,
++LINE_TO, 2.494f, 8,
++LINE_TO, 5.247f, 10.753f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 4.628f, 11.372f,
++LINE_TO, 1.565f, 8.31f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 1.565f, 7.69f,
++LINE_TO, 4.628f, 4.628f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 5.247f, 4.628f,
++MOVE_TO, 10.753f, 4.628f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 10.753f, 5.247f,
++LINE_TO, 13.506f, 8,
++LINE_TO, 10.753f, 10.753f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 11.372f, 11.372f,
++LINE_TO, 14.435f, 8.31f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 14.435f, 7.69f,
++LINE_TO, 11.372f, 4.628f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 10.753f, 4.628f

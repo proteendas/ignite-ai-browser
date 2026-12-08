@@ -1,0 +1,57 @@
+diff --git a/components/omnibox/browser/vector_icons/bookmark_chrome_refresh_old.icon b/components/omnibox/browser/vector_icons/bookmark_chrome_refresh_old.icon
+--- a/components/omnibox/browser/vector_icons/bookmark_chrome_refresh_old.icon
++++ b/components/omnibox/browser/vector_icons/bookmark_chrome_refresh_old.icon
+@@ -1,31 +1,26 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "bookmark" (MIT, the IgniteAI Studio icon
++// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
++// matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+-MOVE_TO, 5.94, 11.81,
+-LINE_TO, 8, 10.59,
+-R_LINE_TO, 2.07, 1.22,
+-R_LINE_TO, -0.55, -2.31,
+-R_LINE_TO, 1.79, -1.53,
+-R_LINE_TO, -2.36, -0.21,
+-LINE_TO, 8, 5.57,
+-LINE_TO, 7.05, 7.77,
+-R_LINE_TO, -2.36, 0.2,
+-R_LINE_TO, 1.8, 1.52,
++FILL_RULE_NONZERO,
++MOVE_TO, 2.75f, 2.75f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 4.5f, 1,
++LINE_TO, 11.5f, 1,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 13.25f, 2.75f,
++LINE_TO, 13.25f, 14.562f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 12.57f, 14.927f,
++LINE_TO, 8, 12.463f,
++LINE_TO, 3.43f, 14.927f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 2.75f, 14.562f,
+ CLOSE,
+-R_MOVE_TO, -2.09, 2.87,
+-R_LINE_TO, 1.11, -4.66,
+-R_LINE_TO, -3.68, -3.14,
+-R_LINE_TO, 4.83, -0.41,
+-LINE_TO, 8, 2.06,
+-R_LINE_TO, 1.89, 4.42,
+-R_LINE_TO, 4.83, 0.4,
+-R_LINE_TO, -3.68, 3.14,
+-R_LINE_TO, 1.11, 4.66,
+-LINE_TO, 8, 12.2,
+-CLOSE,
+-MOVE_TO, 8, 8.86,
+-CLOSE,
+-R_MOVE_TO, 0, 0,
++MOVE_TO, 4.5f, 1.875f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 3.625f, 2.75f,
++LINE_TO, 3.625f, 13.745f,
++LINE_TO, 7.758f, 11.573f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 8.242f, 11.573f,
++LINE_TO, 12.375f, 13.745f,
++LINE_TO, 12.375f, 2.75f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 11.5f, 1.875f,
+ CLOSE

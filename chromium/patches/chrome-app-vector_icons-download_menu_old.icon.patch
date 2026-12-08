@@ -1,0 +1,63 @@
+diff --git a/chrome/app/vector_icons/download_menu_old.icon b/chrome/app/vector_icons/download_menu_old.icon
+--- a/chrome/app/vector_icons/download_menu_old.icon
++++ b/chrome/app/vector_icons/download_menu_old.icon
+@@ -1,29 +1,34 @@
+-// Copyright 2024 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "download" (MIT, the IgniteAI Studio icon
++// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
++// matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 16,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 8, 10.35,
+-LINE_TO, 4.61, 6.96,
+-R_LINE_TO, 0.98, -0.97,
+-R_LINE_TO, 1.72, 1.72,
+-V_LINE_TO, 2.27,
+-H_LINE_TO, 8.69,
+-V_LINE_TO, 7.71,
+-R_LINE_TO, 1.72, -1.72,
+-R_LINE_TO, 0.98, 0.97,
+-CLOSE,
+-R_MOVE_TO, -3.56, 2.58,
+-R_CUBIC_TO, -0.38, 0, -0.71, -0.13, -0.98, -0.4,
+-R_ARC_TO, 1.35, 1.35, 0, 0, 1, -0.4, -0.98,
+-R_V_LINE_TO, -1.2,
+-H_LINE_TO, 4.45,
+-R_V_LINE_TO, 1.2,
+-R_H_LINE_TO, 7.1,
+-R_V_LINE_TO, -1.2,
+-R_H_LINE_TO, 1.38,
+-R_V_LINE_TO, 1.2,
+-R_CUBIC_TO, 0, 0.38, -0.13, 0.71, -0.4, 0.98,
+-R_CUBIC_TO, -0.27, 0.27, -0.6, 0.4, -0.98, 0.4,
++MOVE_TO, 1.438f, 9.662f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 1.875f, 10.1f,
++LINE_TO, 1.875f, 12.287f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 2.75f, 13.162f,
++LINE_TO, 13.25f, 13.162f,
++ARC_TO, 0.875f, 0.875f, 0, 0, 0, 14.125f, 12.287f,
++LINE_TO, 14.125f, 10.1f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 15, 10.1f,
++LINE_TO, 15, 12.287f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 13.25f, 14.037f,
++LINE_TO, 2.75f, 14.037f,
++ARC_TO, 1.75f, 1.75f, 0, 0, 1, 1, 12.287f,
++LINE_TO, 1, 10.1f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 1, 1.438f, 9.662f,
++NEW_PATH,
++FILL_RULE_NONZERO,
++MOVE_TO, 7.69f, 11.372f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 8.31f, 11.372f,
++LINE_TO, 10.935f, 8.747f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 10.315f, 8.128f,
++LINE_TO, 8.438f, 10.006f,
++LINE_TO, 8.438f, 2.312f,
++ARC_TO, 0.438f, 0.438f, 0, 0, 0, 7.562f, 2.312f,
++LINE_TO, 7.562f, 10.006f,
++LINE_TO, 5.685f, 8.128f,
++ARC_TO, 0.438f, 0.438f, 0, 1, 0, 5.065f, 8.747f,
+ CLOSE

@@ -1,0 +1,72 @@
+diff --git a/components/omnibox/browser/vector_icons/star_chrome_refresh_old.icon b/components/omnibox/browser/vector_icons/star_chrome_refresh_old.icon
+--- a/components/omnibox/browser/vector_icons/star_chrome_refresh_old.icon
++++ b/components/omnibox/browser/vector_icons/star_chrome_refresh_old.icon
+@@ -1,32 +1,41 @@
+-// Copyright 2023 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "star" (MIT, the IgniteAI Studio icon
++// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
++// matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 20,
+ FILL_RULE_NONZERO,
+-MOVE_TO, 7.33f, 13.9f,
+-LINE_TO, 10, 12.31f,
+-R_LINE_TO, 2.69f, 1.58f,
+-R_LINE_TO, -0.71f, -3,
+-R_LINE_TO, 2.31f, -1.98f,
+-R_LINE_TO, -3.06f, -0.27f,
+-LINE_TO, 10, 5.79f,
+-LINE_TO, 8.77f, 8.65f,
+-R_LINE_TO, -3.06f, 0.27f,
+-R_LINE_TO, 2.34f, 1.98f,
++MOVE_TO, 4.866f, 16.85f,
++CUBIC_TO, 4.788f, 17.294f, 5.226f, 17.641f, 5.612f, 17.443f,
++LINE_TO, 10.002f, 15.187f,
++LINE_TO, 14.391f, 17.443f,
++CUBIC_TO, 14.777f, 17.641f, 15.215f, 17.294f, 15.137f, 16.851f,
++LINE_TO, 14.307f, 12.121f,
++LINE_TO, 17.829f, 8.765f,
++CUBIC_TO, 18.159f, 8.451f, 17.989f, 7.877f, 17.547f, 7.815f,
++LINE_TO, 12.649f, 7.119f,
++LINE_TO, 10.465f, 2.792f,
++ARC_TO, 0.513f, 0.513f, 0, 0, 0, 9.538f, 2.792f,
++LINE_TO, 7.354f, 7.12f,
++LINE_TO, 2.456f, 7.816f,
++CUBIC_TO, 2.015f, 7.878f, 1.844f, 8.452f, 2.173f, 8.766f,
++LINE_TO, 5.696f, 12.122f,
++LINE_TO, 4.866f, 16.852f,
+ CLOSE,
+-MOVE_TO, 5.06f, 17,
+-R_LINE_TO, 1.31f, -5.54f,
+-LINE_TO, 2, 7.73f,
+-R_LINE_TO, 5.75f, -0.5f,
+-LINE_TO, 10, 2,
+-R_LINE_TO, 2.25f, 5.25f,
+-R_LINE_TO, 5.75f, 0.48f,
+-R_LINE_TO, -4.37f, 3.73f,
+-LINE_TO, 14.94f, 17,
+-LINE_TO, 10, 14.06f,
+-CLOSE,
+-MOVE_TO, 10, 10.06f,
+-CLOSE,
+-R_MOVE_TO, 0, 0,
++MOVE_TO, 9.771f, 14.083f,
++LINE_TO, 6.085f, 15.977f,
++LINE_TO, 6.779f, 12.02f,
++ARC_TO, 0.56f, 0.56f, 0, 0, 0, 6.616f, 11.515f,
++LINE_TO, 3.71f, 8.745f,
++LINE_TO, 7.762f, 8.169f,
++ARC_TO, 0.53f, 0.53f, 0, 0, 0, 8.155f, 7.881f,
++LINE_TO, 10, 4.223f,
++LINE_TO, 11.847f, 7.881f,
++ARC_TO, 0.53f, 0.53f, 0, 0, 0, 12.24f, 8.169f,
++LINE_TO, 16.292f, 8.744f,
++LINE_TO, 13.386f, 11.514f,
++ARC_TO, 0.56f, 0.56f, 0, 0, 0, 13.223f, 12.02f,
++LINE_TO, 13.917f, 15.977f,
++LINE_TO, 10.231f, 14.083f,
++ARC_TO, 0.5f, 0.5f, 0, 0, 0, 9.77f, 14.083f,
+ CLOSE

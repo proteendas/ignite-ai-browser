@@ -1,0 +1,45 @@
+diff --git a/chrome/app/vector_icons/account_circle_old.icon b/chrome/app/vector_icons/account_circle_old.icon
+--- a/chrome/app/vector_icons/account_circle_old.icon
++++ b/chrome/app/vector_icons/account_circle_old.icon
+@@ -1,25 +1,19 @@
+-// Copyright 2021 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "person-circle" (MIT, the IgniteAI Studio icon
++// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
++// matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-MOVE_TO, 12, 2,
+-CUBIC_TO, 6.48, 2, 2, 6.48, 2, 12,
+-R_CUBIC_TO, 0, 5.52, 4.48, 10, 10, 10,
+-R_CUBIC_TO, 5.52, 0, 10, -4.48, 10, -10,
+-CUBIC_TO_SHORTHAND, 17.52, 2, 12, 2,
+-CLOSE,
+-R_MOVE_TO, 6.14, 15.12,
+-R_ARC_TO, 9.95, 9.95, 0, 0, 0, -12.28, 0,
+-ARC_TO, 7.96, 7.96, 0, 0, 1, 4, 12,
+-R_CUBIC_TO, 0, -4.42, 3.58, -8, 8, -8,
+-R_CUBIC_TO, 4.42, 0, 8, 3.58, 8, 8,
+-R_CUBIC_TO, 0, 1.95, -0.7, 3.73, -1.86, 5.12,
+-CLOSE,
++FILL_RULE_NONZERO,
++MOVE_TO, 15.6f, 9.6f,
++ARC_TO, 3.6f, 3.6f, 0, 1, 1, 8.4f, 9.6f,
++ARC_TO, 3.6f, 3.6f, 0, 0, 1, 15.6f, 9.6f,
+ NEW_PATH,
+-MOVE_TO, 12, 6,
+-R_CUBIC_TO, -1.93, 0, -3.5, 1.57, -3.5, 3.5,
+-CUBIC_TO_SHORTHAND, 10.07, 13, 12, 13,
+-R_CUBIC_TO, 1.93, 0, 3.5, -1.57, 3.5, -3.5,
+-CUBIC_TO_SHORTHAND, 13.93, 6, 12, 6,
+-CLOSE
++MOVE_TO, 2.4f, 12,
++ARC_TO, 9.6f, 9.6f, 0, 1, 1, 21.6f, 12,
++ARC_TO, 9.6f, 9.6f, 0, 0, 1, 2.4f, 12,
++MOVE_TO, 12, 3.6f,
++ARC_TO, 8.4f, 8.4f, 0, 0, 0, 5.438f, 17.244f,
++CUBIC_TO, 6.29f, 15.871f, 8.166f, 14.4f, 12, 14.4f,
++CUBIC_TO, 15.834f, 14.4f, 17.708f, 15.87f, 18.562f, 17.244f,
++ARC_TO, 8.4f, 8.4f, 0, 0, 0, 12, 3.6f

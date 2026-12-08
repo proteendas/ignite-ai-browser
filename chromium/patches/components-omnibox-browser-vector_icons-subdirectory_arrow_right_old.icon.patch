@@ -1,0 +1,42 @@
+diff --git a/components/omnibox/browser/vector_icons/subdirectory_arrow_right_old.icon b/components/omnibox/browser/vector_icons/subdirectory_arrow_right_old.icon
+--- a/components/omnibox/browser/vector_icons/subdirectory_arrow_right_old.icon
++++ b/components/omnibox/browser/vector_icons/subdirectory_arrow_right_old.icon
+@@ -1,18 +1,22 @@
+-// Copyright 2025 The Chromium Authors
+-// Use of this source code is governed by a BSD-style license that can be
+-// found in the LICENSE file.
++// Copyright 2026 IgniteAI. All rights reserved.
++// IgniteAI Browser: Bootstrap Icons "arrow-return-right" (MIT, the IgniteAI Studio icon
++// set), converted from SVG. Replaces Chromium's glyph so the native toolbar
++// matches IgniteAI Studio.
+ 
+ CANVAS_DIMENSIONS, 24,
+-FILL_RULE_NONZERO,
+-R_MOVE_TO, 14, 21,
+-R_LINE_TO, -1.43, -1.43,
+-LINE_TO, 16.18, 16,
+-H_LINE_TO, 5,
+-V_LINE_TO, 4,
+-R_H_LINE_TO, 2,
+-R_V_LINE_TO, 10,
+-R_H_LINE_TO, 9.18,
+-R_LINE_TO, -3.6, -3.6,
+-R_LINE_TO, 1.4, -1.42,
+-LINE_TO, 20, 15,
+-CLOSE
++MOVE_TO, 4.2f, 4.2f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 3.6f, 4.8f,
++LINE_TO, 3.6f, 10.56f,
++ARC_TO, 3, 3, 0, 0, 0, 6.6f, 13.56f,
++LINE_TO, 18.352f, 13.56f,
++LINE_TO, 14.335f, 17.575f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 15.185f, 18.425f,
++LINE_TO, 20.225f, 13.385f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 20.225f, 12.535f,
++LINE_TO, 15.425f, 7.735f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 14.575f, 8.585f,
++LINE_TO, 18.352f, 12.36f,
++LINE_TO, 6.6f, 12.36f,
++ARC_TO, 1.8f, 1.8f, 0, 0, 1, 4.8f, 10.56f,
++LINE_TO, 4.8f, 4.8f,
++ARC_TO, 0.6f, 0.6f, 0, 0, 0, 4.2f, 4.2f
