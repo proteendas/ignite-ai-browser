@@ -1,0 +1,35 @@
+diff --git a/ui/views/layout/layout_provider.cc b/ui/views/layout/layout_provider.cc
+--- a/ui/views/layout/layout_provider.cc
++++ b/ui/views/layout/layout_provider.cc
+@@ -199,7 +199,9 @@
+     case Emphasis::kHigh:
+       return 8;
+     case Emphasis::kMaximum:
+-      return std::min(size.width(), size.height()) / 2;
++      // IgniteAI Browser: IgniteAI Studio's crisp 8 DIP corners instead of
++      // pills; small controls (16 DIP and under) stay round.
++      return std::min({size.width() / 2, size.height() / 2, 8});
+   }
+ }
+ 
+@@ -250,14 +252,16 @@
+       return 4;
+     case ShapeSysTokens::kSmall:
+       return 8;
++    // IgniteAI Browser: IgniteAI Studio's tighter radii (cards and dialogs are
++    // rounded-lg/xl there) and no full pills above 16 DIP.
+     case ShapeSysTokens::kMediumSmall:
+-      return 12;
++      return 10;
+     case ShapeSysTokens::kMedium:
+-      return 16;
++      return 12;
+     case ShapeSysTokens::kLarge:
+-      return 24;
++      return 16;
+     case ShapeSysTokens::kFull:
+-      return std::min(size.width(), size.height()) / 2;
++      return std::min({size.width() / 2, size.height() / 2, 8});
+     default:
+       return 0;
+   }

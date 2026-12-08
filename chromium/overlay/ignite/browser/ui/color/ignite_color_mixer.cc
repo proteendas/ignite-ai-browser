@@ -4,6 +4,7 @@
 
 #include <cstdint>
 
+#include "chrome/browser/ui/color/chrome_color_id.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "ui/color/color_id.h"
 #include "ui/color/color_mixer.h"
@@ -100,6 +101,37 @@ constexpr Token kTokens[] = {
     {ui::kColorSysStateTextHighlight, {Rgb(0x6B1414), Rgb(0xFFD0D0)}},
     {ui::kColorSysStateOnTextHighlight, {Rgb(0xFFFFFF), Rgb(0x121214)}},
 };
+
+// Chrome-level colours that shape the IgniteAI Studio look of the tab strip
+// and omnibox (see the tab/omnibox patches in chromium/patches):
+//  - the active tab is a floating pill tinted Ignite Red with a red ring and
+//    red title, like Studio's active navigation item (nav-active);
+//  - tab separators take the frame colour, i.e. disappear, as in Studio's nav;
+//  - the omnibox has Studio's input border (surface-3).
+constexpr Token kChromeTokens[] = {
+    {kColorTabBackgroundActiveFrameActive, {Rgb(0x210B0B), Rgb(0xFEE8E8)}},
+    {kColorTabBackgroundActiveFrameInactive, {Rgb(0x170A0A), Rgb(0xFBEFEF)}},
+    {kColorTabForegroundActiveFrameActive, {Rgb(0xFF4D4D), Rgb(0xD20C0C)}},
+    {kColorTabForegroundActiveFrameInactive, {Rgb(0xC24545), Rgb(0xA83A3A)}},
+    {kColorTabStrokeFrameActive, {Rgb(0x5C0A0A), Rgb(0xF5B5B5)}},
+    {kColorTabStrokeFrameInactive, {Rgb(0x3A0A0A), Rgb(0xF8D0D0)}},
+    {kColorTabBackgroundInactiveHoverFrameActive, {Rgb(0x1A1A1A), Rgb(0xEBEBEB)}},
+    {kColorTabBackgroundInactiveHoverFrameInactive, {Rgb(0x141414), Rgb(0xF0F0F0)}},
+    {kColorTabBackgroundSelectedFrameActive, {Rgb(0x1A1A1A), Rgb(0xEBEBEB)}},
+    {kColorTabBackgroundSelectedFrameInactive, {Rgb(0x141414), Rgb(0xF0F0F0)}},
+    {kColorTabBackgroundSelectedHoverFrameActive, {Rgb(0x202020), Rgb(0xE5E5E5)}},
+    {kColorTabBackgroundSelectedHoverFrameInactive, {Rgb(0x1A1A1A), Rgb(0xEBEBEB)}},
+    {kColorTabForegroundInactiveFrameActive, {Rgb(0xA3A3A3), Rgb(0x5A5A5A)}},
+    {kColorTabForegroundInactiveFrameInactive, {Rgb(0x808080), Rgb(0x737373)}},
+    {kColorTabForegroundInactiveHoverFrameActive, {Rgb(0xF5F5F5), Rgb(0x0A0A0A)}},
+    {kColorTabForegroundInactiveHoverFrameInactive, {Rgb(0xA3A3A3), Rgb(0x5A5A5A)}},
+    // Same as kColorSysHeader / kColorSysHeaderInactive above.
+    {kColorTabDividerFrameActive, {Rgb(0x000000), Rgb(0xF5F5F5)}},
+    {kColorTabDividerFrameInactive, {Rgb(0x0A0A0A), Rgb(0xEBEBEB)}},
+    {kColorLocationBarBackground, {Rgb(0x1A1A1A), Rgb(0xF5F5F5)}},
+    {kColorLocationBarBackgroundHovered, {Rgb(0x202020), Rgb(0xEBEBEB)}},
+    {kColorLocationBarBorder, {Rgb(0x262626), Rgb(0xD4D4D4)}},
+};
 // clang-format on
 
 }  // namespace
@@ -119,6 +151,9 @@ void AddIgniteColorMixer(ui::ColorProvider* provider,
   const bool dark = key.color_mode == ui::ColorProviderKey::ColorMode::kDark;
   ui::ColorMixer& mixer = provider->AddMixer();
   for (const Token& token : kTokens) {
+    mixer[token.id] = {dark ? token.tone.dark : token.tone.light};
+  }
+  for (const Token& token : kChromeTokens) {
     mixer[token.id] = {dark ? token.tone.dark : token.tone.light};
   }
 }

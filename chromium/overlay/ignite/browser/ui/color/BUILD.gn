@@ -9,6 +9,7 @@ source_set("color") {
     "ignite_color_mixer.h",
   ]
   deps = [
+    "//chrome/browser/ui/color:color_headers",
     "//skia",
     "//ui/color",
     "//ui/color:color_provider_key",

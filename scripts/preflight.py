@@ -51,6 +51,15 @@ SOURCES = [
     "ignite_browser_private",
     "chrome_api_permissions",
     "generated_api_registration",
+    # Native IgniteAI Studio look: floating tab pills, omnibox border, Studio
+    # corner radii, and the Bootstrap toolbar icons (compiled into the
+    # generated vector_icons.cc files).
+    "horizontal_tab_style_views",
+    "tab_style",
+    "location_bar_view",
+    "layout_provider",
+    "layout_constants",
+    "vector_icons",
 ]
 # Generated outputs of our grit target.
 GRIT_OUTPUTS = ["ignite_extension_resources.pak", "ignite_extension_resources_map"]

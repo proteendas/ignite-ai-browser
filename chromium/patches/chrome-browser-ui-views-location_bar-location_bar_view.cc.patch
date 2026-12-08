@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/ui/views/location_bar/location_bar_view.cc b/chrome/browser/ui/views/location_bar/location_bar_view.cc
+--- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
++++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
+@@ -1497,6 +1497,11 @@
+     // but still contains in-progress user input, a unique border color will be
+     // applied.
+     border_color = color_provider->GetColor(kColorLocationBarBorderOnMismatch);
++  } else {
++    // IgniteAI Browser: a hairline border like IgniteAI Studio's inputs, which
++    // turns Ignite Red while the omnibox has focus.
++    border_color = color_provider->GetColor(
++        is_caret_visible ? ui::kColorSysPrimary : kColorLocationBarBorder);
+   }
+ 
+   if (is_popup_mode_) {

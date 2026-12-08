@@ -1,0 +1,13 @@
+diff --git a/chrome/browser/ui/tabs/tab_style.cc b/chrome/browser/ui/tabs/tab_style.cc
+--- a/chrome/browser/ui/tabs/tab_style.cc
++++ b/chrome/browser/ui/tabs/tab_style.cc
+@@ -95,7 +95,8 @@
+ }
+ 
+ int TabStyle::GetTopCornerRadius() const {
+-  return 10;
++  // IgniteAI Browser: IgniteAI Studio's 8 DIP corners (rounded-lg).
++  return 8;
+ }
+ 
+ int TabStyle::GetBottomCornerRadius() const {
