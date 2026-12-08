@@ -105,7 +105,8 @@ export function Widgets({ prefs }: { prefs: NtpPrefs }) {
 }
 
 function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <div className={`glass relative h-[132px] overflow-hidden rounded-[20px] p-4 ${className}`}>{children}</div>;
+  // IgniteAI Studio's Card: #0a0a0a with a #262626 hairline.
+  return <div className={`panel relative h-[132px] overflow-hidden rounded-lg p-4 ${className}`}>{children}</div>;
 }
 
 function ClockWidget() {

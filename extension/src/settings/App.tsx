@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { refreshAccount } from '@/lib/studio';
 import { Avatar } from '@/ui/components/Account';
-import { Backdrop, Logo } from '@/ui/components/Glass';
+import { Backdrop, IgniteMark } from '@/ui/components/Glass';
 import { useAccount, useApplyTheme, useKeyPreviews, useSettings, useSyncState } from '@/ui/hooks';
 import { AccountSection } from './sections/AccountSection';
 import { EngineSection } from './sections/EngineSection';
@@ -47,33 +47,34 @@ export function App() {
   return (
     <div className="relative flex h-full overflow-hidden">
       <Backdrop />
-      <aside className="relative z-10 hidden w-[248px] shrink-0 flex-col border-r border-content/[0.07] bg-surface-1/60 md:flex">
-        <div className="flex flex-1 flex-col p-3">
-          <div className="flex items-center gap-2.5 px-2 pb-4 pt-1">
-            <Logo size={26} />
+      <aside className="relative z-10 hidden w-[248px] shrink-0 flex-col border-r border-surface-3 bg-surface-1 md:flex">
+        <div className="flex flex-1 flex-col p-4">
+          {/* Brand block, as in IgniteAI Studio's sidebar. */}
+          <div className="mb-7 flex items-center gap-2 px-2">
+            <IgniteMark className="text-[26px] text-ignite" />
             <div>
-              <div className="text-[15px] font-semibold leading-tight text-content">Settings</div>
-              <div className="text-[11px] text-content-muted">IgniteAI Browser</div>
+              <div className="text-[15px] font-semibold leading-tight text-content">IgniteAI Browser</div>
+              <div className="text-[10.5px] leading-tight text-content-muted">Settings</div>
             </div>
           </div>
-          <nav className="space-y-0.5" aria-label="Settings sections">
+          <nav className="space-y-1" aria-label="Settings sections">
             {SECTIONS.map((s) => (
               <button
                 key={s.id}
                 onClick={() => go(s.id)}
                 aria-current={section === s.id ? 'page' : undefined}
-                className={`focus-ignite flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] transition-colors ${
-                  section === s.id ? 'selected font-medium' : 'text-content/75 hover:bg-content/[0.05] hover:text-content'
+                className={`focus-ignite flex h-9 w-full items-center gap-3 rounded-md px-3 text-left text-[13.5px] font-medium transition-colors ${
+                  section === s.id ? 'selected' : 'text-content-muted hover:bg-surface-2 hover:text-content'
                 }`}
               >
-                <Icon name={s.icon} className="text-[15px] text-content-muted" />
+                <Icon name={s.icon} className="text-[15px]" />
                 {s.label}
               </button>
             ))}
           </nav>
           <div className="flex-1" />
           {account.signedIn && (
-            <button onClick={() => go('account')} className="focus-ignite flex items-center gap-2.5 rounded-[10px] px-2 py-2 text-left hover:bg-content/[0.05]">
+            <button onClick={() => go('account')} className="focus-ignite flex items-center gap-2.5 rounded-md px-2 py-2 text-left hover:bg-content/[0.05]">
               <Avatar account={account} size={28} />
               <span className="min-w-0">
                 <span className="block truncate text-[12.5px] font-semibold text-content">{account.user?.name || account.user?.email}</span>

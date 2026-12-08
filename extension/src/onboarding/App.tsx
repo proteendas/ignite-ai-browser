@@ -254,7 +254,7 @@ function Copy({
         <ul className="mt-6 space-y-3">
           {points.map(([icon, text], i) => (
             <li key={i} className="flex items-center gap-3 text-[14px] text-content/90">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] glass-chip text-[15px] text-content">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md glass-chip text-[15px] text-content">
                 <Icon name={icon} />
               </span>
               <span>{text}</span>
@@ -423,7 +423,8 @@ function AccountStep({ account, sync, onBack, onNext }: { account: AccountState;
       body="Use your IgniteAI Studio account to bring your chats, AI setup and API keys into the browser — and keep them in sync."
     >
       <form
-        className="w-full space-y-3"
+        // IgniteAI Studio's sign-in card: bordered, with the faint red halo of its /login page.
+        className="w-full space-y-3 rounded-lg border border-ignite/25 bg-surface-1 p-6 shadow-[0_0_0_1px_rgba(237,21,21,0.08),0_0_40px_-12px_rgba(237,21,21,0.35)]"
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
@@ -503,7 +504,7 @@ function Stage({ step, account }: { step: StepId; account: AccountState }) {
 /** A browser window frame in the IgniteAI theme. */
 function Frame({ children, url = 'New Tab', panel }: { children: ReactNode; url?: string; panel?: ReactNode }) {
   return (
-    <div className="glass glass-pop overflow-hidden rounded-[22px]">
+    <div className="glass glass-pop overflow-hidden rounded-lg">
       <div className="flex h-10 items-center gap-2 bg-black/30 px-4">
         <span className="h-2.5 w-2.5 rounded-full bg-content/20" />
         <span className="h-2.5 w-2.5 rounded-full bg-content/20" />
@@ -567,7 +568,7 @@ function AskArt() {
     <Frame>
       <div className="mx-auto max-w-[440px]">
         <div className="text-[19px] font-semibold tracking-[-0.01em] text-content">Best laptops for programming under ₹1 lakh</div>
-        <div className="mt-3 flex gap-3 border-b border-content/[0.07] pb-2 text-[12px]">
+        <div className="mt-3 flex gap-3 border-b border-surface-3 pb-2 text-[12px]">
           <span className="border-b-2 border-ignite pb-2 font-medium text-content">Answer</span>
           <span className="text-content-muted">Images</span>
           <span className="text-content-muted">Videos</span>
@@ -603,7 +604,7 @@ function AssistantArt() {
     <Frame
       url="wikipedia.org"
       panel={
-        <div className="w-[44%] border-l border-content/[0.07] bg-content/[0.03] p-4">
+        <div className="w-[44%] border-l border-surface-3 bg-content/[0.03] p-4">
           <div className="mb-3 flex items-center gap-2 text-[12.5px] font-semibold text-content">
             <IgniteMark className="text-ignite" /> Assistant
           </div>
@@ -638,7 +639,7 @@ function AgentArt() {
     <Frame
       url="irctc.co.in"
       panel={
-        <div className="w-[46%] border-l border-content/[0.07] bg-content/[0.03] p-4">
+        <div className="w-[46%] border-l border-surface-3 bg-content/[0.03] p-4">
           <div className="mb-3 flex items-center gap-2 text-[12.5px] font-semibold text-content">
             <Icon name="pointer" className="text-ignite-light" /> Agent
           </div>
@@ -689,7 +690,7 @@ function ModelsArt() {
   const local = PROVIDERS.filter((p) => p.kind === 'local' && p.id !== 'custom');
   const cloud = PROVIDERS.filter((p) => p.kind === 'cloud').slice(0, 9);
   return (
-    <div className="glass glass-pop rounded-[22px] p-6">
+    <div className="glass glass-pop rounded-lg p-6">
       <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-content">
         <IgniteMark className="text-ignite" /> IgniteAI account
         <span className="ml-auto rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-medium text-success">Default</span>
@@ -722,7 +723,7 @@ function ModelsArt() {
 function AccountArt({ account }: { account: AccountState }) {
   return (
     <div className="mx-auto max-w-[420px]">
-      <div className="glass glass-pop rounded-[22px] p-6">
+      <div className="glass glass-pop rounded-lg p-6">
         <div className="flex items-center gap-3">
           {account.signedIn ? (
             <Avatar account={account} size={44} />

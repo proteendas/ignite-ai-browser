@@ -67,7 +67,7 @@ function ActionButton({ icon, label, onClick, active }: { icon: string; label: s
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={`press focus-ignite inline-flex h-8 w-8 items-center justify-center rounded-lg text-[15px] hover:bg-content/[0.07] ${
+      className={`press focus-ignite inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[15px] hover:bg-surface-3 ${
         active ? 'text-content' : 'text-content-muted hover:text-content'
       }`}
     >
@@ -110,7 +110,7 @@ function AnswerActions({ answer, question, isLast, actions }: { answer: ChatMess
     });
   const sources = answer.sources ?? [];
   return (
-    <div className="mt-4 flex items-center gap-0.5">
+    <div className="-mx-1 -mb-1 mt-3 flex flex-wrap items-center gap-0.5 border-t border-surface-3/60 pt-1.5">
       <ActionButton icon={copied ? 'check2' : 'copy'} label={copied ? 'Copied' : 'Copy'} onClick={() => copy(answer.content)} />
       <Menu
         label="Share answer"
@@ -125,7 +125,7 @@ function AnswerActions({ answer, question, isLast, actions }: { answer: ChatMess
             onClick={toggle}
             aria-label="Share"
             title="Share"
-            className="press focus-ignite inline-flex h-8 w-8 items-center justify-center rounded-lg text-[15px] text-content-muted hover:bg-content/[0.07] hover:text-content"
+            className="press focus-ignite inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[15px] text-content-muted hover:bg-surface-3 hover:text-content"
           >
             <Icon name="share" />
           </button>
@@ -141,7 +141,7 @@ function AnswerActions({ answer, question, isLast, actions }: { answer: ChatMess
       {sources.length > 0 && (
         <button
           onClick={() => actions.onShowSources?.(sources)}
-          className="press focus-ignite ml-1.5 inline-flex h-8 items-center gap-2 rounded-lg px-2 text-[12.5px] text-content-muted hover:bg-content/[0.07] hover:text-content"
+          className="press focus-ignite ml-1.5 inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-2 text-[12.5px] text-content-muted hover:bg-surface-3 hover:text-content"
         >
           <Favicons sources={sources} />
           {sources.length} source{sources.length === 1 ? '' : 's'}
@@ -151,12 +151,12 @@ function AnswerActions({ answer, question, isLast, actions }: { answer: ChatMess
         <button
           onClick={() => actions.onAct!(question, answer)}
           title="Hand this to the agent to do it in your browser"
-          className="press focus-ignite ml-1.5 inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-content-muted hover:bg-content/[0.07] hover:text-content"
+          className="press focus-ignite ml-1.5 inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[12.5px] font-medium text-content-muted hover:bg-surface-3 hover:text-content"
         >
           <Icon name="magic" className="text-[14px]" /> Act on this
         </button>
       )}
-      <span className="ml-auto truncate pl-3 text-[11.5px] text-content-muted/80">
+      <span className="ml-auto min-w-0 truncate pl-3 text-[11.5px] text-content-muted/80">
         {answer.provider}
         {answer.model ? ` · ${answer.model}` : ''}
       </span>
@@ -170,7 +170,7 @@ function Related({ questions, onAsk }: { questions: string[]; onAsk: (q: string)
       <div className="mb-1 flex items-center gap-2 text-[13px] font-medium text-content">
         <Icon name="related" className="text-content-muted" /> Related
       </div>
-      <ul className="divide-y divide-content/[0.07]">
+      <ul className="divide-y divide-surface-3">
         {questions.map((q) => (
           <li key={q}>
             <button
@@ -214,8 +214,8 @@ function Thinking({ trail, status }: { trail: string[]; status: string | null })
 }
 
 /**
- * Perplexity-style thread: each question is a heading, followed by the
- * answer, an action row (copy · share · 👍/👎 · rewrite · sources) and, for
+ * IgniteAI Studio-style thread: each question is a red bubble, followed by
+ * the answer card, an action row (copy · share · 👍/👎 · rewrite · sources) and, for
  * the latest answer, related follow-up questions.
  */
 export function MessageList({
@@ -245,53 +245,58 @@ export function MessageList({
         const isStreaming = last && streaming;
         const sources = answer?.sources ?? user.sources;
         return (
-          <section
-            key={user.id}
-            className={`animate-fade-up ${i > 0 ? (compact ? 'mt-6 border-t border-content/[0.07] pt-6' : 'mt-10 border-t border-content/[0.07] pt-10') : ''}`}
-          >
-            <h2 className={`font-display font-semibold tracking-[-0.01em] text-content ${compact ? 'text-[15px] leading-snug' : 'text-[24px] leading-tight'}`}>
-              {user.content}
-            </h2>
-            {(user.page || user.attachments?.length || user.tabs?.length) && (
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {user.tabs?.map((t) => (
-                  <span key={t.url} className="glass-chip inline-flex max-w-[220px] items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] text-content-muted">
-                    <img src={faviconUrl(t.url, 16)} alt="" className="h-3.5 w-3.5" />
-                    <span className="truncate">{t.title || hostOf(t.url)}</span>
-                  </span>
-                ))}
-                {user.page && (
-                  <span className="glass-chip inline-flex max-w-full items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] text-content-muted">
-                    <img src={faviconUrl(user.page.url, 16)} alt="" className="h-3.5 w-3.5" />
-                    <span className="truncate">{user.page.title || hostOf(user.page.url)}</span>
-                  </span>
+          <section key={user.id} className={`animate-fade-up ${i > 0 ? (compact ? 'mt-5' : 'mt-8') : ''}`}>
+            <div className="flex flex-col items-end">
+              <div
+                className={`max-w-[85%] whitespace-pre-wrap rounded-lg bg-ignite text-white shadow-glow-sm ${
+                  compact ? 'px-3.5 py-2.5 text-[13.5px] leading-snug' : 'px-4 py-3 text-[15px] leading-relaxed'
+                }`}
+              >
+                {user.content}
+              </div>
+              {(user.page || user.attachments?.length || user.tabs?.length) && (
+                <div className="mt-2 flex max-w-[85%] flex-wrap justify-end gap-1.5">
+                  {user.tabs?.map((t) => (
+                    <span key={t.url} className="inline-flex max-w-[220px] items-center gap-1.5 rounded-full bg-surface-3 px-2 py-0.5 text-[11.5px] text-content-muted">
+                      <img src={faviconUrl(t.url, 16)} alt="" className="h-3.5 w-3.5" />
+                      <span className="truncate">{t.title || hostOf(t.url)}</span>
+                    </span>
+                  ))}
+                  {user.page && (
+                    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-surface-3 px-2 py-0.5 text-[11.5px] text-content-muted">
+                      <img src={faviconUrl(user.page.url, 16)} alt="" className="h-3.5 w-3.5" />
+                      <span className="truncate">{user.page.title || hostOf(user.page.url)}</span>
+                    </span>
+                  )}
+                  {user.attachments?.map((a) => (
+                    <span key={a.name} className="inline-flex items-center gap-1.5 rounded-full bg-surface-3 px-2 py-0.5 text-[11.5px] text-content-muted">
+                      <Icon name="file" /> {a.name}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+            {(answer?.content || isStreaming) && (
+              <div className={`mt-3 rounded-lg border border-surface-3 bg-surface-2 shadow-sm ${compact ? 'px-3.5 py-3' : 'px-5 py-4'}`}>
+                {compact && sources && sources.length > 0 && (
+                  <button
+                    onClick={() => actions.onShowSources?.(sources)}
+                    className="press focus-ignite mb-2.5 inline-flex items-center gap-2 rounded-full bg-surface-3 px-2 py-0.5 text-[12px] text-content-muted hover:text-content"
+                  >
+                    <Favicons sources={sources} /> {sources.length} sources
+                  </button>
                 )}
-                {user.attachments?.map((a) => (
-                  <span key={a.name} className="glass-chip inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] text-content-muted">
-                    <Icon name="file" /> {a.name}
-                  </span>
-                ))}
+                {answer?.content ? (
+                  <Markdown text={answer.content} sources={sources} streaming={isStreaming} />
+                ) : (
+                  <Thinking trail={trail} status={status} />
+                )}
+                {answer?.content && !isStreaming && <AnswerActions answer={answer} question={user.content} isLast={last} actions={actions} />}
               </div>
             )}
-            {compact && sources && sources.length > 0 && (
-              <button
-                onClick={() => actions.onShowSources?.(sources)}
-                className="press focus-ignite glass-chip mt-3 inline-flex items-center gap-2 rounded-lg px-2 py-1 text-[12px] text-content-muted"
-              >
-                <Favicons sources={sources} /> {sources.length} sources
-              </button>
-            )}
-            <div className={compact ? 'mt-3' : 'mt-5'}>
-              {answer?.content ? (
-                <Markdown text={answer.content} sources={sources} streaming={isStreaming} />
-              ) : isStreaming ? (
-                <Thinking trail={trail} status={status} />
-              ) : null}
-              {answer?.content && !isStreaming && <AnswerActions answer={answer} question={user.content} isLast={last} actions={actions} />}
-              {last && !isStreaming && answer?.related?.length && actions.onRelated ? (
-                <Related questions={answer.related} onAsk={actions.onRelated} />
-              ) : null}
-            </div>
+            {last && !isStreaming && answer?.related?.length && actions.onRelated ? (
+              <Related questions={answer.related} onAsk={actions.onRelated} />
+            ) : null}
           </section>
         );
       })}

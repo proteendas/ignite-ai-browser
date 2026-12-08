@@ -115,7 +115,7 @@ export function AppearanceSection({ settings }: { settings: Settings }) {
             <div className="h-12 w-20 rounded-lg bg-[linear-gradient(135deg,#10b981,#0ea5e9)]" />
           </div>
         </div>
-        <div className="glass absolute bottom-4 left-1/2 flex w-[78%] -translate-x-1/2 items-center gap-2 rounded-[16px] p-2.5">
+        <div className="glass absolute bottom-4 left-1/2 flex w-[78%] -translate-x-1/2 items-center gap-2 rounded-lg p-2.5">
           <span className="flex-1 px-1.5 text-[13px] text-content-muted">Ask anything…</span>
           <span className="accent inline-flex h-7 w-7 items-center justify-center rounded-full text-[13px]">
             <Icon name="arrow-up" strokeWidth={2.25} />
@@ -168,7 +168,7 @@ export function SearchSection({ settings }: { settings: Settings }) {
     <div className="space-y-5">
       <SectionHeader title="Search & new tab" subtitle="Every new tab is an IgniteAI chat. Type “ai” then Space in the address bar to ask from anywhere." />
       <Card>
-        <Row label="Search the web by default" description="New chats look up live sources and cite them, Perplexity-style. Toggle per chat with the Web chip.">
+        <Row label="Search the web by default" description="New chats look up live sources and cite them. Toggle per chat with the Web chip.">
           <Toggle label="Web search by default" checked={settings.webSearch} onChange={(webSearch) => void updateSettings({ webSearch })} />
         </Row>
         <Row label="Search backend" description="Where sourced answers and the Images / Videos tabs get results. DuckDuckGo needs no key; Brave Search API is the most reliable.">

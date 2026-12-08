@@ -136,15 +136,17 @@ export function AskView({
           <div className="flex h-full flex-col justify-end pb-4">
             <h2 className="font-display text-[19px] font-semibold tracking-[-0.015em] text-content">Ask about this page</h2>
             <p className="mt-1 text-[12.5px] text-content-muted">Or anything else — the page is only used when the chip below is on.</p>
-            <ul className="mt-4 space-y-0.5">
+            <ul className="mt-4 space-y-2">
               {QUICK.map((q) => (
                 <li key={q.text}>
                   <button
                     disabled={!canUsePage}
                     onClick={() => void send(q.text)}
-                    className="focus-ignite flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] text-content/85 hover:bg-content/[0.05] hover:text-content disabled:opacity-40"
+                    className="panel hover-glow press focus-ignite flex w-full items-center gap-2.5 rounded-lg p-2 text-left text-[13px] font-medium text-content disabled:opacity-40 disabled:shadow-none"
                   >
-                    <Icon name={q.icon} className="text-[14px] text-content-muted" />
+                    <span className="icon-tile h-8 w-8 text-[14px]">
+                      <Icon name={q.icon} />
+                    </span>
                     {q.text}
                   </button>
                 </li>

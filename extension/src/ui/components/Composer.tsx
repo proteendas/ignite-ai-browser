@@ -71,7 +71,7 @@ function ModeSwitch({ mode, onMode, showDocs, compact }: { mode: ComposerMode; o
   ];
   if (showDocs) items.push({ id: 'docs', label: compact ? 'Docs' : 'Documents', icon: 'file-earmark-text', hint: 'Answer from documents in your IgniteAI account' });
   return (
-    <div role="radiogroup" aria-label="Answer mode" className="inline-flex rounded-[10px] bg-content/[0.05] p-0.5">
+    <div role="radiogroup" aria-label="Answer mode" className="inline-flex rounded-md border border-surface-3 bg-surface-2 p-0.5">
       {items.map((it) => (
         <button
           key={it.id}
@@ -80,8 +80,8 @@ function ModeSwitch({ mode, onMode, showDocs, compact }: { mode: ComposerMode; o
           aria-checked={mode === it.id}
           title={it.hint}
           onClick={() => onMode(it.id)}
-          className={`press focus-ignite inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium ${
-            mode === it.id ? 'bg-surface-1 text-content shadow-[0_0_0_1px_rgb(var(--c-line)/0.08),0_1px_2px_rgb(0_0_0/0.12)]' : 'text-content-muted hover:text-content'
+          className={`press focus-ignite inline-flex h-7 items-center gap-1.5 rounded px-2.5 text-[12.5px] font-medium transition-colors ${
+            mode === it.id ? 'segment-on' : 'text-content-muted hover:bg-surface-3 hover:text-content'
           }`}
         >
           <Icon name={it.icon} className="text-[13px]" />
@@ -264,7 +264,7 @@ export function Composer({
         e.preventDefault();
         onAttach(e.dataTransfer.files);
       }}
-      className={`glass relative w-full ${hero ? 'rounded-[22px] p-3' : 'rounded-[18px] p-2.5'}`}
+      className={`glass relative w-full rounded-lg ${hero ? 'p-3' : 'p-2.5'}`}
     >
       {showPicker && tabs && (
         <TabPicker
@@ -381,20 +381,22 @@ export function Composer({
             type="button"
             onClick={onStop}
             aria-label="Stop generating"
-            className="press focus-ignite inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-content text-[12px] text-base"
+            className="press focus-ignite inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md bg-content px-3 text-[12.5px] font-medium text-base"
           >
             <Icon name="stop-fill" />
+            {!panel && 'Stop'}
           </button>
         ) : (
           <button
             type="submit"
             disabled={!canSend}
             aria-label="Send"
-            className={`press focus-ignite inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[15px] ${
-              canSend ? 'accent' : 'cursor-not-allowed bg-content/[0.08] text-content-muted/60'
+            className={`press focus-ignite inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md text-[13px] font-medium ${panel ? 'w-8' : 'px-3.5'} ${
+              canSend ? 'accent' : 'cursor-not-allowed bg-ignite/25 text-white/60'
             }`}
           >
-            <Icon name="arrow-up" strokeWidth={2.25} />
+            <Icon name="send" />
+            {!panel && 'Send'}
           </button>
         )}
       </div>

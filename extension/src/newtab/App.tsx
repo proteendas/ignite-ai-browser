@@ -332,7 +332,7 @@ export function App() {
                                 onClick={() => setContextTabs((sel) => (on ? sel.filter((x) => x.id !== t.id) : [...sel, t]))}
                                 aria-pressed={on}
                                 title={on ? 'Attached — click to remove' : 'Attach this tab to your next question'}
-                                className={`press focus-ignite inline-flex h-8 max-w-[230px] items-center gap-2 rounded-[10px] px-2.5 text-[12.5px] ${
+                                className={`press focus-ignite inline-flex h-8 max-w-[230px] items-center gap-2 rounded-md px-2.5 text-[12.5px] ${
                                   on ? 'chip-on' : 'glass-chip text-content/85'
                                 }`}
                               >
@@ -348,9 +348,7 @@ export function App() {
 
                     {threads.length > 0 ? (
                       <section aria-labelledby="recent-h">
-                        <h2 id="recent-h" className="mb-2.5 flex items-center gap-1.5 text-[12.5px] font-medium text-content-muted">
-                          <Icon name="arrow-counterclockwise" /> Pick up where you left off
-                        </h2>
+                        <h2 id="recent-h" className="eyebrow mb-3">Pick up where you left off</h2>
                         <div className="grid gap-2 sm:grid-cols-3">
                           {threads.slice(0, 3).map((t) => (
                             <button
@@ -359,7 +357,7 @@ export function App() {
                                 setTab('answer');
                                 void chat.open(t);
                               }}
-                              className="panel press focus-ignite flex min-h-[84px] flex-col justify-between rounded-xl p-3 text-left hover:bg-content/[0.03]"
+                              className="panel hover-glow press focus-ignite flex min-h-[84px] flex-col justify-between rounded-lg p-3.5 text-left"
                             >
                               <span className="line-clamp-2 text-[13px] font-medium leading-snug text-content">{t.title}</span>
                               <span className="mt-2 flex items-center gap-1.5 text-[11.5px] text-content-muted">
@@ -372,19 +370,25 @@ export function App() {
                       </section>
                     ) : (
                       openTabs.length === 0 && (
-                        <ul className="grid gap-0.5 sm:grid-cols-2">
-                          {SUGGESTIONS.map((sg) => (
-                            <li key={sg.text}>
-                              <button
-                                onClick={() => void ask(sg.text)}
-                                className="focus-ignite flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] text-content/80 hover:bg-content/[0.05] hover:text-content"
-                              >
-                                <Icon name={sg.icon} className="text-[15px] text-content-muted" />
-                                <span className="truncate">{sg.text}</span>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
+                        <section aria-labelledby="try-h">
+                          <h2 id="try-h" className="eyebrow mb-3">Quick actions</h2>
+                          <ul className="grid gap-3 sm:grid-cols-2">
+                            {SUGGESTIONS.map((sg) => (
+                              <li key={sg.text}>
+                                <button
+                                  onClick={() => void ask(sg.text)}
+                                  className="panel hover-glow press focus-ignite group flex w-full items-center gap-3 rounded-lg p-3 text-left"
+                                >
+                                  <span className="icon-tile h-9 w-9 text-[16px]">
+                                    <Icon name={sg.icon} />
+                                  </span>
+                                  <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-content">{sg.text}</span>
+                                  <Icon name="arrow-right" className="shrink-0 text-content-muted transition-transform group-hover:translate-x-0.5" />
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
                       )
                     )}
                   </div>
@@ -396,7 +400,7 @@ export function App() {
                     <button
                       onClick={() => setCustomizing((c) => !c)}
                       aria-expanded={customizing}
-                      className="press focus-ignite glass-chip inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-content"
+                      className="press focus-ignite glass-chip inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium text-content"
                     >
                       <Icon name="sliders" /> Customize
                     </button>
@@ -410,7 +414,7 @@ export function App() {
           </>
         ) : (
           <>
-            <header className="flex h-12 shrink-0 items-center gap-1 border-b border-content/[0.07] px-3">
+            <header className="flex h-12 shrink-0 items-center gap-1 border-b border-surface-3 px-3">
               {!sidebar && <IconButton icon="layout-sidebar" label="Show sidebar" onClick={() => toggleSidebar(true)} />}
               <IconButton icon="arrow-left" label="New chat" onClick={newChat} />
               <nav role="tablist" aria-label="Result views" className="ml-1 flex h-full items-stretch">
@@ -496,7 +500,7 @@ export function App() {
                   },
                 ]}
                 trigger={({ toggle, ref }) => (
-                  <button ref={ref} onClick={toggle} className="press focus-ignite ml-1 inline-flex h-8 items-center gap-1.5 rounded-[10px] bg-content px-3 text-[12.5px] font-medium text-base hover:opacity-90">
+                  <button ref={ref} onClick={toggle} className="press focus-ignite ml-1 inline-flex h-8 items-center gap-1.5 rounded-md bg-content px-3 text-[12.5px] font-medium text-base hover:opacity-90">
                     <Icon name="share" /> Share
                   </button>
                 )}
@@ -558,7 +562,7 @@ export function App() {
               </div>
 
               {sourcesOpen && (
-                <aside className="hidden w-[320px] shrink-0 border-l border-content/[0.07] lg:flex lg:flex-col">
+                <aside className="hidden w-[320px] shrink-0 border-l border-surface-3 lg:flex lg:flex-col">
                   <div className="flex h-11 items-center justify-between px-4">
                     <span className="text-[13px] font-medium text-content">Sources · {panelSources!.length}</span>
                     <IconButton icon="x-lg" label="Close sources" onClick={() => setPanelSources(null)} />

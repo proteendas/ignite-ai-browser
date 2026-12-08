@@ -38,9 +38,20 @@ export default {
         success: 'rgb(var(--c-success) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI Variable"', '"Segoe UI"', 'system-ui', 'sans-serif'],
-        display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI Variable Display"', '"Segoe UI"', 'system-ui', 'sans-serif'],
-        mono: ['"SF Mono"', '"JetBrains Mono"', 'ui-monospace', 'Menlo', 'monospace'],
+        sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      // IgniteAI Studio's crisper corners (its cards are rounded-lg, controls rounded-md).
+      borderRadius: {
+        xl: '10px',
+        '2xl': '12px',
+        '3xl': '16px',
+      },
+      boxShadow: {
+        // Studio's red glow (ai-rag/tailwind.config.ts).
+        glow: '0 0 0 1px rgba(237,21,21,0.35), 0 0 18px -2px rgba(237,21,21,0.45)',
+        'glow-sm': '0 0 12px -3px rgba(237,21,21,0.5)',
       },
       transitionTimingFunction: {
         liquid: 'cubic-bezier(0.22, 1, 0.36, 1)',

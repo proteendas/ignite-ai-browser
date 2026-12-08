@@ -3,7 +3,7 @@ import { pinThread, removeThread, renameThread } from '@/lib/engine';
 import { studioPageUrl } from '@/lib/studio';
 import type { AccountState, SyncState, ThreadSummary } from '@/shared/types';
 import { AccountChip, openSettings } from '@/ui/components/Account';
-import { Kbd, Logo } from '@/ui/components/Glass';
+import { IgniteMark } from '@/ui/components/Glass';
 import { IconButton, Menu } from '@/ui/components/controls';
 import { Icon } from '@/ui/icons';
 
@@ -56,8 +56,8 @@ function ThreadRow({ t, active, onOpen, onChanged }: { t: ThreadSummary; active:
       <button
         onClick={onOpen}
         title={t.title}
-        className={`focus-ignite flex h-8 w-full items-center gap-2 rounded-lg pl-2.5 pr-8 text-left text-[13px] ${
-          active ? 'selected' : 'text-content/80 hover:bg-content/[0.05] hover:text-content'
+        className={`focus-ignite flex h-9 w-full items-center gap-2 rounded-md pl-3 pr-8 text-left text-[13.5px] font-medium transition-colors ${
+          active ? 'selected' : 'text-content-muted hover:bg-surface-2 hover:text-content'
         }`}
       >
         <span className="truncate">{t.title}</span>
@@ -154,10 +154,14 @@ export function Sidebar({
   }, [threads, query]);
 
   return (
-    <aside className="relative z-10 flex w-[264px] shrink-0 flex-col border-r border-content/[0.07] bg-surface-1/60">
-      <div className="flex h-12 items-center gap-1.5 px-3">
-        <Logo size={24} />
-        <span className="ml-1 flex-1 text-[15px] font-semibold tracking-[-0.01em] text-content">IgniteAI</span>
+    <aside className="relative z-10 flex w-[264px] shrink-0 flex-col border-r border-surface-3 bg-surface-1">
+      {/* Brand block, as in IgniteAI Studio's sidebar. */}
+      <div className="flex items-center gap-2 px-4 pb-5 pt-4">
+        <IgniteMark className="text-[26px] text-ignite" />
+        <div className="min-w-0 flex-1">
+          <div className="text-[15px] font-semibold leading-tight text-content">IgniteAI</div>
+          <div className="text-[10.5px] leading-tight text-content-muted">Spark intelligence from any page</div>
+        </div>
         <IconButton
           icon="search"
           label="Search chats"
@@ -171,14 +175,14 @@ export function Sidebar({
         <IconButton icon="layout-sidebar" label="Hide sidebar" onClick={onCollapse} />
       </div>
 
-      <div className="space-y-2 px-2.5 pb-2">
+      <div className="space-y-2 px-3 pb-3">
         <button
           onClick={onNew}
-          className="press focus-ignite flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium text-content hover:bg-content/[0.06]"
+          title={`New chat (${MOD_KEY.trim()}K)`}
+          className="accent press focus-ignite flex h-9 w-full items-center justify-center gap-2 rounded-md text-[13.5px] font-medium"
         >
-          <Icon name="plus-lg" className="text-[16px]" />
-          <span className="flex-1 text-left">New chat</span>
-          <Kbd>{MOD_KEY}K</Kbd>
+          <Icon name="plus-lg" className="text-[15px]" />
+          New chat
         </button>
         {searching && (
           <div className="field flex h-8 items-center gap-2 rounded-lg px-2.5">
@@ -196,7 +200,7 @@ export function Sidebar({
         )}
       </div>
 
-      <nav className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-3" aria-label="Chat history">
+      <nav className="min-h-0 flex-1 overflow-y-auto border-t border-surface-3 px-3 pb-3 pt-1" aria-label="Chat history">
         {accountError && <div className="mb-2 rounded-lg bg-ignite/10 px-2.5 py-2 text-[11.5px] text-ignite-light">{accountError}</div>}
         {groups.length === 0 && (
           <div className="px-2.5 py-8 text-[12.5px] leading-relaxed text-content-muted">
@@ -209,8 +213,8 @@ export function Sidebar({
         )}
         {groups.map(([label, items]) => (
           <div key={label} className="mt-3 first:mt-1">
-            <div className="px-2.5 pb-1 text-[11.5px] font-medium text-content-muted">{label}</div>
-            <ul className="space-y-px">
+            <div className="eyebrow px-3 pb-1.5 text-[10.5px]">{label}</div>
+            <ul className="space-y-1">
               {items.map((t) => (
                 <ThreadRow key={`${t.source}:${t.id}`} t={t} active={t.id === activeId} onOpen={() => onOpen(t)} onChanged={onChanged} />
               ))}
@@ -219,7 +223,7 @@ export function Sidebar({
         ))}
       </nav>
 
-      <div className="flex items-center gap-1 border-t border-content/[0.07] p-2">
+      <div className="flex items-center gap-1 border-t border-surface-3 p-2">
         <div className="min-w-0 flex-1">
           <AccountChip account={account} sync={sync} />
         </div>

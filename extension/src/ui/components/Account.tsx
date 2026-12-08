@@ -43,7 +43,7 @@ export function AccountChip({ account, sync }: { account: AccountState; sync: Sy
     return (
       <button
         onClick={() => openSettings('account')}
-        className="press focus-ignite flex h-10 w-full items-center gap-2.5 rounded-[10px] px-2 text-left hover:bg-content/[0.05]"
+        className="press focus-ignite flex h-10 w-full items-center gap-2.5 rounded-md px-2 text-left hover:bg-content/[0.05]"
       >
         <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-content/[0.08] text-[15px] text-content-muted">
           <Icon name="person-circle" />
@@ -79,7 +79,7 @@ export function AccountChip({ account, sync }: { account: AccountState; sync: Sy
           ref={ref}
           onClick={toggle}
           aria-expanded={open}
-          className="press focus-ignite flex h-10 w-full items-center gap-2.5 rounded-[10px] px-2 text-left hover:bg-content/[0.05]"
+          className="press focus-ignite flex h-10 w-full items-center gap-2.5 rounded-md px-2 text-left hover:bg-content/[0.05]"
         >
           <Avatar account={account} />
           <span className="min-w-0 flex-1">

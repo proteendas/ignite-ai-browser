@@ -1,23 +1,27 @@
+/* IgniteAI type, same as the IgniteAI site and Studio: Plus Jakarta Sans for
+   everything, JetBrains Mono for code. Bundled (latin + extended subsets via
+   unicode-range), so no page ever requests a font from the network. */
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
- * Design tokens. Same names and RGB-triplet mechanism as IgniteAI Studio
- * (ai-rag/app/globals.css) so utilities like bg-surface-1 / text-content /
- * bg-ignite/15 mean the same thing in both products. Values are tuned for a
- * browser: calm near-black neutrals (dark) and clean whites (light), with
- * Ignite Red reserved for accents — primary actions, focus, selection.
+ * Design tokens: IgniteAI Studio's own values (ai-rag/app/globals.css), so the
+ * browser and the Studio are one product — black canvas, #0a0a0a cards with
+ * #262626 hairlines, Ignite Red for actions, selection and focus.
  */
 :root {
-  --c-base: 250 250 250;
-  --c-surface-1: 255 255 255;
-  --c-surface-2: 244 244 245;
-  --c-surface-3: 228 228 231;
-  --c-content: 18 18 20;
-  --c-content-muted: 107 107 115;
+  --c-base: 255 255 255;
+  --c-surface-1: 245 245 245;
+  --c-surface-2: 235 235 235;
+  --c-surface-3: 212 212 212;
+  --c-content: 10 10 10;
+  --c-content-muted: 90 90 90;
   --c-ignite: 237 21 21;
-  --c-ignite-dark: 196 14 14;
+  --c-ignite-dark: 179 15 15;
   --c-ignite-light: 210 12 12;
   --c-success: 21 128 61;
   --c-line: 18 18 20;
@@ -36,22 +40,22 @@
 }
 
 html.dark {
-  --c-base: 12 12 14;
-  --c-surface-1: 20 20 22;
-  --c-surface-2: 28 28 31;
-  --c-surface-3: 40 40 44;
-  --c-content: 237 237 240;
-  --c-content-muted: 142 142 150;
+  --c-base: 0 0 0;
+  --c-surface-1: 10 10 10;
+  --c-surface-2: 26 26 26;
+  --c-surface-3: 38 38 38;
+  --c-content: 245 245 245;
+  --c-content-muted: 128 128 128;
   --c-ignite: 237 21 21;
-  --c-ignite-dark: 196 14 14;
-  --c-ignite-light: 255 92 92;
-  --c-success: 74 222 128;
+  --c-ignite-dark: 179 15 15;
+  --c-ignite-light: 255 77 77;
+  --c-success: 52 211 153;
   --c-line: 255 255 255;
-  --ignite-red-light: #ff5c5c;
+  --ignite-red-light: #ff4d4d;
 
-  --glass-tint: 30 30 33;
-  --glass-alpha: 0.62;
-  --glass-rim: 255 255 255 / 0.09;
+  --glass-tint: 14 14 14;
+  --glass-alpha: 0.7;
+  --glass-rim: 38 38 38 / 1;
   --glass-spec: 255 255 255 / 0.14;
   --glass-sheen: 0.045;
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.5);
@@ -98,13 +102,41 @@ body {
   /* Surfaces                                                          */
   /* ---------------------------------------------------------------- */
 
-  /* Opaque panel: sidebars, cards, settings sections. */
+  /* Opaque panel: sidebars, cards, settings sections — the Studio's Card. */
   .panel {
     background: rgb(var(--c-surface-1));
-    box-shadow: 0 0 0 1px rgb(var(--c-line) / 0.07);
+    box-shadow: 0 0 0 1px rgb(var(--c-surface-3)), 0 1px 2px rgb(0 0 0 / 0.05);
   }
-  html:not(.dark) .panel {
-    box-shadow: 0 0 0 1px rgb(var(--c-line) / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
+
+  /* Studio's red hover glow for interactive cards and buttons. */
+  .hover-glow {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 0 1px rgba(237, 21, 21, 0.35), 0 0 18px -2px rgba(237, 21, 21, 0.45);
+  }
+
+  /* Studio's icon tile: a red glyph on a red-tinted square. */
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: rgb(var(--c-ignite) / 0.15);
+    color: rgb(var(--c-ignite));
+  }
+  html.dark .icon-tile {
+    box-shadow: 0 0 12px -3px rgba(237, 21, 21, 0.5);
+  }
+
+  /* Studio's uppercase section label ("QUICK ACTIONS"). */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(var(--c-content-muted));
   }
 
   /*
@@ -132,55 +164,65 @@ body {
       var(--shadow-pop);
   }
 
-  /* Opaque floating surface for menus/popovers that sit over text (glass there hurts legibility). */
+  /* Opaque floating surface for menus/popovers that sit over text — the Studio's Select menu. */
   .popover {
-    background: rgb(var(--c-surface-2));
-    box-shadow:
-      inset 0 0 0 1px rgb(var(--glass-rim)),
-      inset 0 1px 0 0 rgb(var(--glass-spec)),
-      var(--shadow-pop);
+    background: rgb(var(--c-surface-1));
+    box-shadow: inset 0 0 0 1px rgb(var(--c-surface-3)), var(--shadow-pop);
   }
 
-  /* Small translucent controls (chips, inputs, secondary buttons). */
+  /* Secondary controls — the Studio's secondary Button: surface-2 with a surface-3 border. */
   .glass-chip {
-    background: rgb(var(--c-content) / 0.055);
-    box-shadow: inset 0 0 0 1px rgb(var(--c-line) / 0.07);
+    background: rgb(var(--c-surface-2));
+    box-shadow: inset 0 0 0 1px rgb(var(--c-surface-3));
   }
   .glass-chip:hover {
-    background: rgb(var(--c-content) / 0.085);
+    background: rgb(var(--c-surface-3));
   }
 
-  /* Text inputs. */
+  /* Text inputs — the Studio's fields. */
   .field {
-    background: rgb(var(--c-surface-1));
-    box-shadow: inset 0 0 0 1px rgb(var(--c-line) / 0.12);
+    background: rgb(var(--c-surface-2));
+    box-shadow: inset 0 0 0 1px rgb(var(--c-surface-3));
     transition: box-shadow 0.15s ease;
-  }
-  html.dark .field {
-    background: rgb(var(--c-content) / 0.04);
   }
   .field:focus,
   .field:focus-within {
-    box-shadow: inset 0 0 0 1px rgb(var(--c-ignite) / 0.7), 0 0 0 3px rgb(var(--c-ignite) / 0.15);
+    box-shadow: inset 0 0 0 1px rgb(var(--c-ignite) / 0.8), 0 0 0 3px rgb(var(--c-ignite) / 0.18);
   }
 
-  /* Solid accent — the one red button per view. */
+  /* Primary action — the Studio's red Button, with its hover glow. */
   .accent {
     background: rgb(var(--c-ignite));
     color: #fff;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.2);
+    transition: background-color 0.15s ease, box-shadow 0.2s ease;
   }
-  .accent:hover {
+  .accent:hover:not(:disabled) {
     background: rgb(var(--c-ignite-dark));
+    box-shadow: 0 0 0 1px rgba(237, 21, 21, 0.35), 0 0 18px -2px rgba(237, 21, 21, 0.45);
   }
   .accent:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
   }
 
-  /* Selected item in a list (sidebar rows, settings nav). */
+  /* Selected item in a list (sidebar rows, settings nav) — the Studio's .nav-active. */
   .selected {
-    background: rgb(var(--c-content) / 0.08);
-    color: rgb(var(--c-content));
+    background: rgb(var(--c-ignite) / 0.15);
+    color: rgb(var(--c-ignite-light));
+    box-shadow: 0 0 12px -3px rgba(237, 21, 21, 0.5);
+  }
+  html:not(.dark) .selected {
+    background: rgb(var(--c-ignite) / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(var(--c-ignite));
+  }
+
+  /* Active segment of a segmented control (mode toggles) — solid red, like the Studio's ModeToggle. */
+  .segment-on {
+    background: rgb(var(--c-ignite));
+    color: #fff;
+    box-shadow: 0 0 12px -3px rgba(237, 21, 21, 0.5);
+  }
+  html:not(.dark) .segment-on {
+    box-shadow: none;
   }
 
   /* Pressed/on state for toggles chips (Web, Documents). */
@@ -216,14 +258,14 @@ body {
     background: radial-gradient(38% 46% at 74% 52%, rgb(var(--c-ignite) / 0.075), transparent 70%);
   }
 
-  /* Page backdrop: flat, with a faint top light for depth (no color). */
+  /* Page backdrop: the Studio's black canvas with a faint ember glow at the top. */
   .backdrop {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
     background:
-      radial-gradient(120% 60% at 50% -10%, rgb(var(--c-line) / 0.035), transparent 60%),
+      radial-gradient(70% 45% at 50% -12%, rgb(var(--c-ignite) / 0.09), transparent 70%),
       rgb(var(--c-base));
   }
   html:not(.dark) .backdrop {
@@ -347,18 +389,17 @@ body {
     height: 18px;
     margin: 0 1px;
     padding: 0 5px;
-    border-radius: 6px;
+    border-radius: 4px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     vertical-align: 2px;
     text-decoration: none;
-    color: rgb(var(--c-content-muted));
-    background: rgb(var(--c-content) / 0.08);
+    color: rgb(var(--c-ignite-light));
+    background: rgb(var(--c-ignite) / 0.15);
     transition: background-color 0.15s ease, color 0.15s ease;
   }
   .prose-ignite .cite:hover {
-    color: #fff;
-    background: rgb(var(--c-ignite));
+    background: rgb(var(--c-ignite) / 0.25);
   }
 
   .caret::after {

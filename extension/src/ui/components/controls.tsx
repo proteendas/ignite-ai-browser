@@ -22,7 +22,7 @@ export function Button({
   return (
     <button
       {...rest}
-      className={`press focus-ignite inline-flex items-center justify-center whitespace-nowrap rounded-[10px] font-medium disabled:cursor-not-allowed disabled:opacity-50 ${v[variant]} ${s} ${className}`}
+      className={`press focus-ignite inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium disabled:cursor-not-allowed disabled:opacity-50 ${v[variant]} ${s} ${className}`}
     >
       {icon && <Icon name={icon} />}
       {children}
@@ -200,7 +200,7 @@ export function Select<T extends string>({
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onKey}
-        className={`press focus-ignite inline-flex items-center justify-between gap-1.5 rounded-[10px] text-left ${
+        className={`press focus-ignite inline-flex items-center justify-between gap-1.5 rounded-md text-left ${
           bare ? 'text-content-muted hover:bg-content/[0.06] hover:text-content' : 'glass-chip text-content'
         } ${
           size === 'sm' ? 'h-8 px-2.5 text-[12.5px]' : 'h-9 px-3 text-[13px]'
@@ -270,7 +270,7 @@ export function Field({ label, hint, children, htmlFor }: { label: string; hint?
 }
 
 export const inputClass =
-  'field h-9 w-full rounded-[10px] px-3 text-[13px] text-content placeholder:text-content-muted/70 outline-none';
+  'field h-9 w-full rounded-md px-3 text-[13px] text-content placeholder:text-content-muted/70 outline-none';
 
 export interface MenuItem {
   icon: string;

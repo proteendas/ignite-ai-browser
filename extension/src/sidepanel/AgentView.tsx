@@ -448,7 +448,7 @@ export function AgentView({ tab, settings, keys, seed }: { tab: ActiveTabInfo | 
       </div>
 
       <div className="shrink-0 px-3 pb-3">
-        <div className="glass rounded-[18px] p-2.5">
+        <div className="glass rounded-lg p-2.5">
           {tab && (
             <div className="mb-1 ml-1 inline-flex max-w-full items-center gap-1.5 rounded-full px-1 py-0.5 text-[11.5px] text-content-muted">
               {blocked ? <Icon name="slash-circle" /> : <img src={faviconUrl(tab.url, 16)} alt="" className="h-3.5 w-3.5" />}

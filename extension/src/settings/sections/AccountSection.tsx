@@ -97,7 +97,7 @@ export function AccountSection({ settings, account, sync }: { settings: Settings
         </Card>
       ) : (
         <Card>
-          <div className="mb-4 inline-grid grid-cols-2 rounded-[10px] bg-content/[0.05] p-0.5">
+          <div className="mb-4 inline-grid grid-cols-2 rounded-md bg-content/[0.05] p-0.5">
             {(['signin', 'register'] as const).map((t) => (
               <button
                 key={t}

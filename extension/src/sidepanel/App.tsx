@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { STORAGE_KEYS } from '@/shared/defaults';
 import { openSettings } from '@/ui/components/Account';
 import { IconButton } from '@/ui/components/controls';
-import { Backdrop, Logo } from '@/ui/components/Glass';
+import { Backdrop, IgniteMark } from '@/ui/components/Glass';
 import { useAccount, useApplyTheme, useKeyPreviews, useSettings } from '@/ui/hooks';
 import { useChat } from '@/ui/useChat';
 import { AgentView } from './AgentView';
@@ -20,17 +20,17 @@ interface PendingPrompt {
   at: number;
 }
 
-/** Segmented control with a sliding glass indicator. */
+/** Segmented control with a sliding red indicator — IgniteAI Studio's mode toggle. */
 function Segmented({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
   const items: { id: Mode; label: string; icon: string }[] = [
     { id: 'ask', label: 'Ask', icon: 'chat-dots' },
     { id: 'agent', label: 'Agent', icon: 'magic' },
   ];
   return (
-    <div role="tablist" aria-label="Assistant mode" className="relative grid grid-cols-2 rounded-[10px] bg-content/[0.05] p-0.5">
+    <div role="tablist" aria-label="Assistant mode" className="relative grid grid-cols-2 rounded-md border border-surface-3 bg-surface-2 p-0.5">
       <span
         aria-hidden="true"
-        className="absolute bottom-0.5 top-0.5 w-[calc(50%-2px)] rounded-lg bg-surface-1 shadow-[0_0_0_1px_rgb(var(--c-line)/0.08),0_1px_3px_rgb(0_0_0/0.15)] transition-transform duration-300 ease-liquid"
+        className="segment-on absolute bottom-0.5 top-0.5 w-[calc(50%-2px)] rounded transition-transform duration-300 ease-liquid"
         style={{ transform: `translateX(${value === 'ask' ? '0' : '100%'})`, left: 2 }}
       />
       {items.map((it) => (
@@ -39,8 +39,8 @@ function Segmented({ value, onChange }: { value: Mode; onChange: (m: Mode) => vo
           role="tab"
           aria-selected={value === it.id}
           onClick={() => onChange(it.id)}
-          className={`focus-ignite relative inline-flex h-7 items-center justify-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium transition-colors ${
-            value === it.id ? 'text-content' : 'text-content-muted hover:text-content'
+          className={`focus-ignite relative inline-flex h-7 items-center justify-center gap-1.5 rounded px-3 text-[12.5px] font-medium transition-colors ${
+            value === it.id ? 'text-white' : 'text-content-muted hover:text-content'
           }`}
         >
           <Icon name={it.icon} className="text-[13px]" />
@@ -94,8 +94,8 @@ export function App() {
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
       <Backdrop />
-      <header className="relative z-10 flex h-12 shrink-0 items-center gap-2 border-b border-content/[0.07] px-3">
-        <Logo size={22} />
+      <header className="relative z-10 flex h-12 shrink-0 items-center gap-2 border-b border-surface-3 bg-surface-1 px-3">
+        <IgniteMark className="text-[22px] text-ignite" label="IgniteAI" />
         <div className="min-w-0 flex-1">
           <Segmented value={mode} onChange={setMode} />
         </div>
