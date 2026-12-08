@@ -61,6 +61,22 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return run(["git", *args], cwd=src_dir(), check=check)
 
 
+def git_checkout(paths: list[str], check: bool = True) -> None:
+    """`git checkout -- <paths>` in batches: with hundreds of patched files
+    (the Studio icon set) one command line would exceed cmd.exe's 8191-char
+    limit on Windows."""
+    batch: list[str] = []
+    size = 0
+    for path in paths:
+        if batch and size + len(path) + 1 > 6000:
+            git("checkout", "--", *batch, check=check)
+            batch, size = [], 0
+        batch.append(path)
+        size += len(path) + 1
+    if batch:
+        git("checkout", "--", *batch, check=check)
+
+
 def patches() -> list[Path]:
     return sorted(PATCHES_DIR.glob("*.patch"))
 
@@ -76,12 +92,10 @@ def restore() -> None:
     src = src_dir()
     targets = sorted({t for p in patches() for t in patch_targets(p)})
     tracked = [t for t in targets if (src / t).exists()]
-    if tracked:
-        git("checkout", "--", *tracked)
+    git_checkout(tracked)
     git("checkout", "--", str(THEME_DIR), check=False)
     strings = [str(p.relative_to(src)) for p in string_files(src)]
-    if strings:
-        git("checkout", "--", *strings, check=False)
+    git_checkout(strings, check=False)
     shutil.rmtree(src / "ignite", ignore_errors=True)
 
 
